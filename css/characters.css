@@ -1,0 +1,421 @@
+/* ==========================================================================
+   Drawn elements: the water world behind the page, the opening illustration and the divers.
+   Their movement lives in animations.css.
+   ========================================================================== */
+
+/* ---------- The water world behind the page (layers, waves, light) ---------- */
+
+.world {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.world__water,
+.world__rays,
+.world__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.world__water {
+  background: linear-gradient(180deg, var(--water-top), var(--water-bottom));
+}
+
+.world__rays {
+  background:
+    conic-gradient(from 188deg at 70% -20%, transparent 0 6deg, rgb(255 255 255 / 16%) 9deg, transparent 13deg 20deg, rgb(255 255 255 / 11%) 23deg, transparent 27deg 34deg, rgb(255 255 255 / 14%) 37deg, transparent 42deg);
+  opacity: calc(1 - var(--depth-ratio) * 2.2);
+}
+
+.surface__crest {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--wave-band);
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.surface__crest path {
+  vector-effect: non-scaling-stroke;
+}
+
+.logbook__waves {
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 5rem;
+  overflow: hidden;
+  pointer-events: none;
+  transform: scaleY(-1);
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wave--paper {
+  fill: var(--water-bottom);
+}
+
+.world__far,
+.world__near {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.world__far {
+  transform: translate3d(0, calc(var(--depth-ratio) * -160vh), 0);
+}
+
+.world__near {
+  transform: translate3d(0, calc(var(--depth-ratio) * -420vh), 0);
+}
+
+.drift {
+  position: absolute;
+  width: 70vw;
+  height: 40vw;
+  fill: none;
+  stroke: rgb(255 255 255 / 26%);
+  stroke-width: 2;
+}
+
+.drift--1 {
+  top: 40vh;
+  left: -22vw;
+}
+
+.drift--2 {
+  top: 105vh;
+  right: -25vw;
+}
+
+.drift--3 {
+  top: 165vh;
+  left: -10vw;
+  width: 110vw;
+  height: 62vw;
+}
+
+.drift--4 {
+  top: 230vh;
+  right: -20vw;
+}
+
+.blob {
+  position: absolute;
+  width: 34vw;
+  height: 34vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(97 189 175 / 22%), transparent 70%);
+}
+
+.blob--1 {
+  top: 90vh;
+  right: -12vw;
+}
+
+.blob--2 {
+  top: 240vh;
+  left: -14vw;
+}
+
+.blob--3 {
+  top: 400vh;
+  right: 8vw;
+}
+
+/* ---------- Opening illustration (SVG fills) ---------- */
+
+.art-ink {
+  fill: var(--ink);
+}
+
+.art-indigo {
+  fill: var(--indigo);
+}
+
+.art-mint {
+  fill: var(--mint);
+}
+
+.art-cyan {
+  fill: var(--cyan);
+}
+
+.art-title {
+  fill: var(--white);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.art-cable {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.art-plug {
+  fill: var(--paper);
+  stroke: var(--blue);
+  stroke-width: 6;
+}
+
+.art-back {
+  fill: var(--indigo);
+}
+
+.art-card {
+  fill: var(--paper);
+  stroke: var(--indigo);
+  stroke-width: 2;
+}
+
+.art-card--main {
+  fill: var(--white);
+  stroke: var(--cyan);
+  stroke-width: 4;
+}
+
+.art-file {
+  fill: var(--ink);
+  font-family: var(--font-code);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.art-file--main {
+  font-size: 24px;
+}
+
+.art-stop-a {
+  stop-color: var(--cyan);
+}
+
+.art-stop-b {
+  stop-color: var(--blue);
+}
+
+.art-front {
+  fill: url("#art-folder");
+}
+
+.art-name {
+  fill: var(--ink);
+  font-family: var(--font-code);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* ---------- The divers: depth gauge, track cards and the jump ---------- */
+
+/* Each track has its own colour (fins and mask): cyan for the first track, mint for the refresh track.
+   The rail diver takes the colour of the chosen track, so the diver that jumped is the one that rides the rail. */
+.track-card__diver {
+  position: absolute;
+  bottom: 1rem;
+  inset-inline-end: 1.25rem;
+  width: 2.75rem;
+  height: 4.4rem;
+  transform: rotate(180deg);
+  filter: drop-shadow(0 0 10px var(--glow));
+  pointer-events: none;
+}
+
+/* The chosen track's diver is in the water (on the rail), not on its card. */
+.track-card[aria-pressed="true"] .track-card__diver {
+  visibility: hidden;
+}
+
+.depth-hud {
+  position: fixed;
+  top: 50%;
+  left: 1.5em;
+  z-index: 10;
+  gap: 0.75em;
+  height: 50vh;
+  direction: ltr;
+  transform: translateY(-40%);
+  color: var(--white);
+  font-size: 16px; /* decorative gauge: fixed size at every text level, like the top bar */
+  opacity: clamp(0, calc(var(--depth-ratio) * 40), 1);
+}
+
+.depth-hud__rail {
+  position: relative;
+  width: 2px;
+  background: rgb(255 255 255 / 50%);
+}
+
+/* A small diver rides the rail: head down on the way in, head up on the way back. */
+.depth-hud__diver {
+  position: absolute;
+  top: calc(var(--depth-ratio) * 100%);
+  left: 50%;
+  width: 1.75em;
+  height: 2.75em;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 8px var(--glow));
+}
+
+.depth-hud__figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+}
+
+.depth-hud.is-ascending .depth-hud__figure {
+  transform: rotate(180deg);
+}
+
+.diver__suit {
+  fill: var(--indigo);
+  stroke: var(--white);
+  stroke-width: 1.4;
+}
+
+.diver__fin {
+  fill: var(--cyan);
+}
+
+.diver__tank {
+  fill: var(--signal);
+}
+
+.diver__skin {
+  fill: var(--skin);
+}
+
+.diver__mask {
+  fill: var(--cyan);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.depth-hud__bubble {
+  position: absolute;
+  left: 60%;
+  bottom: 0;
+  width: 0.4em;
+  height: 0.4em;
+  border: 1.5px solid var(--white);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.depth-hud.is-ascending .depth-hud__bubble {
+  top: 0;
+  bottom: auto;
+}
+
+.depth-hud__readout {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  align-items: flex-start;
+  gap: 0.25em;
+  padding: 0.5em 0.75em;
+  font-variant-numeric: tabular-nums;
+  border-radius: 1rem;
+  background: var(--panel-bg);
+}
+
+.depth-hud__path {
+  max-width: 11em;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+
+/* Depth gauge over the white form: blue rail and diver so they stay visible. */
+.depth-hud.is-light .depth-hud__rail {
+  background: var(--blue);
+}
+
+.depth-hud.is-light .depth-hud__diver {
+  filter: none;
+}
+
+.depth-hud.is-light .diver__suit {
+  fill: var(--blue);
+  stroke: var(--indigo);
+}
+
+.depth-hud.is-light .diver__fin,
+.depth-hud.is-light .diver__mask {
+  fill: var(--indigo);
+}
+
+.depth-hud.is-light .depth-hud__bubble {
+  border-color: var(--blue);
+}
+
+.track-card--refresh .diver__fin,
+.track-card--refresh .diver__mask,
+.dive-jump--refresh .diver__fin,
+.dive-jump--refresh .diver__mask,
+[data-track="refresh"] .depth-hud .diver__fin,
+[data-track="refresh"] .depth-hud .diver__mask {
+  fill: var(--mint);
+}
+
+.dive-jump {
+  position: fixed;
+  inset: 0;
+  z-index: 1035;
+  pointer-events: none;
+}
+
+.dive-jump__diver {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 10px var(--glow));
+  will-change: transform;
+}
+
+.dive-jump__splash {
+  position: absolute;
+  width: 120px;
+  height: 36px;
+  border: 2px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* While the jumping diver swims to the rail, the rail one waits, so there is only ever one diver. */
+.is-diver-flying .depth-hud__diver {
+  visibility: hidden;
+}
+
+/* ---------- Screen sizes and preferences (one block per breakpoint) ---------- */
+
+@media (max-width: 575.98px) {
+  /* On a narrow screen, space is trimmed first so names fit on one line; a line then breaks only at a space or
+     a hyphen. A break inside a word stays only as a last resort (break-word), so nothing runs off the screen.
+     Wider screens keep their layout. */
+  .depth-hud__path,
+  .fname,
+  .file-chip,
+  .fields code,
+  .desc-line code,
+  .cable__line,
+  .pathbreak__line {
+    overflow-wrap: break-word;
+  }
+}

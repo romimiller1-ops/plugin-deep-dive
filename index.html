@@ -13,31 +13,37 @@
   <meta property="og:locale" content="he_IL">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.rtl.min.css">
-  <link rel="stylesheet" href="css/main.css?v=20261204k">
-  <script src="js/core/display-preferences.js?v=20261204k"></script>
+  <link rel="stylesheet" href="css/main.css?v=20261204n">
+  <link rel="stylesheet" href="css/activities.css?v=20261204n">
+  <link rel="stylesheet" href="css/logbook.css?v=20261204n">
+  <link rel="stylesheet" href="css/characters.css?v=20261204n">
+  <link rel="stylesheet" href="css/animations.css?v=20261204n">
+  <link rel="stylesheet" href="css/print.css?v=20261204n" media="print">
+  <script src="js/core/display-preferences.js?v=20261204n"></script>
   <script defer src="assets/vendor/bootstrap/bootstrap.min.js"></script>
   <script defer src="js/vendor/scorm-api-wrapper.js"></script>
-  <script defer src="js/core/lms-connection.js?v=20261204k"></script>
-  <script defer src="js/data/learning-content.js?v=20261204k"></script>
-  <script defer src="js/core/scoring.js?v=20261204k"></script>
-  <script defer src="js/core/learner-state.js?v=20261204k"></script>
-  <script defer src="js/motion/scroll-engine.js?v=20261204k"></script>
-  <script defer src="js/motion/background-animation.js?v=20261204k"></script>
-  <script defer src="js/motion/dive-jump.js?v=20261204k"></script>
-  <script defer src="js/ui/glossary.js?v=20261204k"></script>
-  <script defer src="js/ui/tooltip.js?v=20261204k"></script>
-  <script defer src="js/ui/text-size-buttons.js?v=20261204k"></script>
-  <script defer src="js/ui/menu-fit.js?v=20261204k"></script>
-  <script defer src="js/activities/scratch-cards.js?v=20261204k"></script>
-  <script defer src="js/activities/folder-exploration.js?v=20261204k"></script>
-  <script defer src="js/activities/refresh-checks.js?v=20261204k"></script>
-  <script defer src="js/activities/file-sorting.js?v=20261204k"></script>
-  <script defer src="js/activities/development-stages.js?v=20261204k"></script>
-  <script defer src="js/form/final-form.js?v=20261204k"></script>
-  <script defer src="js/form/lms-report.js?v=20261204k"></script>
-  <script defer src="js/form/results-board.js?v=20261204k"></script>
-  <script defer src="js/core/learning-track.js?v=20261204k"></script>
-  <script defer src="js/app.js?v=20261204k"></script>
+  <script defer src="js/core/lms-connection.js?v=20261204n"></script>
+  <script defer src="js/data/learning-content.js?v=20261204n"></script>
+  <script defer src="js/core/scoring.js?v=20261204n"></script>
+  <script defer src="js/core/learner-state.js?v=20261204n"></script>
+  <script defer src="js/motion/scroll-engine.js?v=20261204n"></script>
+  <script defer src="js/motion/background-animation.js?v=20261204n"></script>
+  <script defer src="js/motion/dive-jump.js?v=20261204n"></script>
+  <script defer src="js/ui/glossary.js?v=20261204n"></script>
+  <script defer src="js/ui/tooltip.js?v=20261204n"></script>
+  <script defer src="js/ui/text-size-buttons.js?v=20261204n"></script>
+  <script defer src="js/ui/menu-fit.js?v=20261204n"></script>
+  <script defer src="js/activities/scratch-cards.js?v=20261204n"></script>
+  <script defer src="js/activities/folder-exploration.js?v=20261204n"></script>
+  <script defer src="js/activities/refresh-checks.js?v=20261204n"></script>
+  <script defer src="js/activities/file-sorting.js?v=20261204n"></script>
+  <script defer src="js/activities/development-stages.js?v=20261204n"></script>
+  <script defer src="js/form/matching-game.js?v=20261204n"></script>
+  <script defer src="js/form/final-form.js?v=20261204n"></script>
+  <script defer src="js/form/lms-report.js?v=20261204n"></script>
+  <script defer src="js/form/results-board.js?v=20261204n"></script>
+  <script defer src="js/core/learning-track.js?v=20261204n"></script>
+  <script defer src="js/app.js?v=20261204n"></script>
 </head>
 <body>
   <!-- Skip link and the live region that announces feedback to screen readers. -->
@@ -171,7 +177,7 @@
             <li class="nav-item" data-track-only="first refresh"><a class="nav-link" href="#logbook" data-nav="logbook">בדיקת הבנה</a></li>
           </ul>
           <!-- On narrow screens these two live in the menu, with their names written out. -->
-          <div class="site-nav__menu-tools">
+          <div class="site-nav__menu-tools d-flex d-md-none">
             <button type="button" class="btn btn-outline-light js-track-change" id="track-chip-menu" hidden>
               <svg class="bi" aria-hidden="true"><use href="#arrow-repeat"></use></svg><span>שינוי מסלול</span>
             </button>
@@ -198,7 +204,7 @@
             <div id="resume" class="resume" role="region" aria-labelledby="resume-text" hidden>
               <p id="resume-text" class="resume__text"></p>
               <p class="resume__note">המקום נשמר, התשובות בתרגולים מתחילות מחדש.</p>
-              <div class="resume__actions">
+              <div class="resume__actions d-flex flex-wrap gap-2">
                 <button type="button" class="btn btn-action" id="resume-go">ממשיכים משם</button>
                 <button type="button" class="btn btn-outline-light" id="resume-skip">מתחילים מההתחלה</button>
               </div>
@@ -245,7 +251,7 @@
                   </span>
                   <span class="track-card__kicker">עוד לא בניתי פלאגין</span>
                   <strong class="track-card__title">התנסות ראשונה</strong>
-                  <span class="track-card__desc" id="track-first-desc">נכיר כל קובץ ואת התפקיד שלו, ונסדר את הפלאגין יחד, שכבה אחרי שכבה.</span>
+                  <span class="track-card__desc d-none d-sm-block" id="track-first-desc">נכיר כל קובץ ואת התפקיד שלו, ונסדר את הפלאגין יחד, שכבה אחרי שכבה.</span>
                   <span class="track-card__cta" aria-hidden="true">צוללים פנימה<svg class="bi"><use href="#chevron-down"></use></svg></span>
                   <svg class="track-card__diver" aria-hidden="true"><use href="#diver"></use></svg>
                 </button>
@@ -256,7 +262,7 @@
                   </span>
                   <span class="track-card__kicker">כבר בניתי דוגמה פשוטה</span>
                   <strong class="track-card__title">ריענון לאחר התנסות</strong>
-                  <span class="track-card__desc" id="track-refresh-desc">נבדוק פלאגין שמישהו כבר בנה, נמצא מה התקלקל ונתקן.</span>
+                  <span class="track-card__desc d-none d-sm-block" id="track-refresh-desc">נבדוק פלאגין שמישהו כבר בנה, נמצא מה התקלקל ונתקן.</span>
                   <span class="track-card__cta" aria-hidden="true">יוצאים לבדיקה<svg class="bi"><use href="#chevron-down"></use></svg></span>
                   <svg class="track-card__diver" aria-hidden="true"><use href="#diver"></use></svg>
                 </button>
@@ -349,7 +355,7 @@
           <div class="mission" data-track-only="refresh">
             <h3 class="mission__title">עמית מהצוות בנה את <code class="fname" dir="ltr" lang="en">quiz-plugin</code>, אבל הוא לא עובד כמו שצריך</h3>
             <p>נבדוק אותו בשלושה שלבים, באותו סדר שבו בודקים כל <span data-term="plugin">פלאגין</span> קיים:</p>
-            <ol class="mission__steps">
+            <ol class="mission__steps list-unstyled m-0 d-grid gap-2">
               <li><span class="mission__n" aria-hidden="true">1</span><span><strong>בדיקת הסידור:</strong> כל קובץ בתיקייה שלו?</span></li>
               <li><span class="mission__n" aria-hidden="true">2</span><span><strong>בדיקת הנתיבים וההפעלה:</strong> ההוראות מוצאות את הקבצים? המיומנות מתעוררת בזמן?</span></li>
               <li><span class="mission__n" aria-hidden="true">3</span><span><strong>בדיקת התוצר:</strong> השאלות שיצאו באמת תקינות?</span></li>
@@ -514,7 +520,7 @@
                 <button type="button" class="cable__line" aria-pressed="false" data-targets="template" data-note="השורה Template מפנה לתבנית [question-template.md] שבתיקייה [assets/]. כך התוצר תמיד ייבנה לפי אותו שלד."><b>Template:</b> assets/question-template.md</button>
                 <button type="button" class="cable__line" aria-pressed="false" data-targets="input output" data-note="השורה Examples מפנה לשתי דוגמאות שבתיקייה [references/]: דוגמת קלט ודוגמת פלט. כך ChatGPT רואה איך נראה תוצר תקין."><b>Examples:</b> references/sample-input.txt, sample-output.md</button>
               </div>
-              <ul class="cable__tree" dir="ltr" lang="en" aria-hidden="true">
+              <ul class="code-tree cable__tree" dir="ltr" lang="en" aria-hidden="true">
                 <li data-node="skill">quiz-maker/</li>
                 <li class="l1" data-node="assets">assets/</li>
                 <li class="l2" data-node="template">question-template.md</li>
@@ -620,7 +626,7 @@
           <div id="wreck-area" class="wreck">
             <div class="wreck__tray" id="wreck-tray-box">
               <h3>קבצים לשיבוץ</h3>
-              <div id="wreck-tray" class="wreck__chips"></div>
+              <div id="wreck-tray" class="wreck__chips d-flex flex-wrap gap-2"></div>
             </div>
             <div class="wreck__tree" id="wreck-tree"></div>
           </div>
@@ -658,7 +664,7 @@
             <div class="pathbreak" id="pathbreak">
               <p class="task"><svg class="bi" aria-hidden="true"><use href="#i-search"></use></svg><span><strong>מה עושים כאן?</strong> בגרסה ישנה של הפלאגין של עמית, התבנית לא נמצאה. הנה מה שכתוב בהוראות, ומתחתיו מה שהיה בתיקיות בפועל. ענו על שאלה 1.</span></p>
               <p class="pathbreak__line" dir="ltr" lang="en"><b>Template:</b> quiz-maker/assets/question-template.md</p>
-              <ul class="pathbreak__tree" dir="ltr" lang="en" aria-label="מה יש בתיקיות בפועל">
+              <ul class="code-tree pathbreak__tree" dir="ltr" lang="en" aria-label="מה יש בתיקיות בפועל">
                 <li>quiz-maker/ <span>SKILL.md</span></li>
                 <li class="l1">assets/ <span class="pathbreak__empty" lang="he" dir="rtl">(ריקה)</span></li>
                 <li class="l1">references/ <span>question-template.md</span> <span>sample-input.txt</span> <span>sample-output.md</span></li>
@@ -847,7 +853,7 @@
           <fieldset class="question" aria-describedby="r-pick-tree fb-r-pick">
             <legend>4. לפניכם סידור של הפלאגין. איזה קובץ טעון תיקון?</legend>
             <p class="question__hint">עברו על העץ ובחרו קובץ אחד.</p>
-            <ul class="mini-tree" id="r-pick-tree" dir="ltr" lang="en" aria-label="הסידור לבדיקה">
+            <ul class="code-tree mini-tree" id="r-pick-tree" dir="ltr" lang="en" aria-label="הסידור לבדיקה">
               <li>quiz-plugin/ <span>plugin.json</span> <span>README.md</span></li>
               <li class="l1">skills/quiz-maker/ <span>SKILL.md</span></li>
               <li class="l2">assets/ <span>question-template.md</span> <span>sample-input.txt</span></li>
@@ -956,7 +962,7 @@
               <div class="checklist" data-track-only="refresh">
                 <h4 class="chain__title">רשימת בדיקה לפלאגין הבא שלכם</h4>
                 <p>חמש בדיקות קצרות שאפשר לעשות על כל פלאגין שכבר בניתם:</p>
-                <ul class="checklist__list" id="refresh-checklist"></ul>
+                <ul class="checklist__list list-unstyled m-0 d-grid gap-2" id="refresh-checklist"></ul>
               </div>
             </div>
           </div>

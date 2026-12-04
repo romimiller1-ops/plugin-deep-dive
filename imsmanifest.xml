@@ -43,6 +43,11 @@
       <file href="assets/vendor/bootstrap/bootstrap.min.js"/>
       <file href="assets/vendor/bootstrap/bootstrap.rtl.min.css"/>
       <file href="css/main.css"/>
+      <file href="css/activities.css"/>
+      <file href="css/logbook.css"/>
+      <file href="css/characters.css"/>
+      <file href="css/animations.css"/>
+      <file href="css/print.css"/>
       <file href="js/app.js"/>
       <file href="js/core/display-preferences.js"/>
       <file href="js/core/lms-connection.js"/>
@@ -50,6 +55,7 @@
       <file href="js/core/learner-state.js"/>
       <file href="js/core/learning-track.js"/>
       <file href="js/data/learning-content.js"/>
+      <file href="js/form/matching-game.js"/>
       <file href="js/form/final-form.js"/>
       <file href="js/form/lms-report.js"/>
       <file href="js/form/results-board.js"/>

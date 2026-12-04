@@ -117,7 +117,7 @@ Dive.results = (function () {
       (wreckValid ? wreckState.result.score + " מתוך 6 במקום" : "עדיין לא נבדק") + "</strong>";
     var wreckGo = wreckValid && wreckState.result.score === 6 ? "" :
       ' <button type="button" class="btn btn-outline-dark btn-sm" data-goto="#wreck">לתרגול</button>';
-    var lines = '<ul class="summary__list"><li>' + wreckLine + wreckGo + "</li>" +
+    var lines = '<ul class="summary__list list-unstyled m-0 d-grid gap-2"><li>' + wreckLine + wreckGo + "</li>" +
       "<li>בדיקת ההבנה: <strong>" + percent() + " מתוך 100</strong></li></ul>";
 
     /* No message until the sorting practice is checked: the line above already says it was not. */

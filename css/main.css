@@ -1,10 +1,19 @@
 /* ==========================================================================
-   Deep Dive learning unit: all site styles.
-   Order: fonts, tokens, base and Bootstrap overrides, header, scenes, world layers,
-   sections and interactions, learning tracks, top-bar tools, track picker, contrast.
+   Deep Dive learning unit: main styles.
+   The content of the page: tokens, base elements, layout, the opening, the top bar,
+   buttons, text blocks, the glossary and popups.
+   The other style files load after this one, in this order:
+     activities.css  the interactive practices
+     logbook.css     the final form, the results board and the dive log
+     characters.css  drawn elements: the water world, the opening art and the divers
+     animations.css  motion: scroll scenes, keyframes and .is-motion effects
+     print.css       printing the dive log (media="print")
+   Every file keeps its screen-size rules at its end, one block per breakpoint.
    At normal size all text stays between 16px and 30px (design guide); the larger
    text-size levels go beyond it on purpose (WCAG 1.4.4).
    ========================================================================== */
+
+/* ---------- Fonts and design tokens ---------- */
 
 @font-face {
   font-family: "Assistant";
@@ -13,7 +22,6 @@
   font-display: swap;
 }
 
-/* ---------- Tokens ---------- */
 :root {
   color-scheme: dark;
   --ink: #191834;
@@ -75,15 +83,12 @@
   --wide-zoom: 1;
 }
 
-/* ---------- Base ---------- */
+/* ---------- Base elements, focus, text size and track visibility ---------- */
+
 html {
   scroll-padding-top: calc(var(--nav-height) + 1rem);
   scroll-behavior: auto;
   font-size: clamp(100%, 1.1111vw, 160%);
-}
-
-.is-motion {
-  scroll-behavior: smooth;
 }
 
 html,
@@ -143,20 +148,6 @@ pre {
   fill: currentcolor;
 }
 
-.logo-mark {
-  width: 2rem;
-  height: 2rem;
-  flex: none;
-}
-
-.logo-mark__top {
-  fill: var(--cyan);
-}
-
-.logo-mark__wave {
-  fill: var(--mint);
-}
-
 .skip-link {
   position: fixed;
   top: 0.5rem;
@@ -168,355 +159,53 @@ pre {
   color: var(--ink);
 }
 
-/* ---------- Fixed depth world ---------- */
-.world {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
+/* Every size in this file is in rem, so changing the root size scales all the text.
+   At normal size the design guide's 16–30px range holds; the larger levels exceed it on purpose (WCAG 1.4.4). */
+   /* Proportional on every screen: up to 1440px wide the root size is the browser's (16px by default);
+   beyond it, the root grows with the screen (1.111vw = 16px at 1440px), so a large monitor or a TV
+   shows the same layout, just bigger, instead of a narrow column in a sea of empty space. Every size
+   is in rem, so text, spacing and column widths all grow together. Capped at 160%. */
+html[data-text-size="medium"] {
+  font-size: clamp(118.75%, 1.3194vw, 190%);
 }
 
-.world__water,
-.world__rays,
-.world__canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+html[data-text-size="large"] {
+  font-size: clamp(137.5%, 1.5278vw, 220%);
 }
 
-.world__water {
-  background: linear-gradient(180deg, var(--water-top), var(--water-bottom));
-}
-
-.world__rays {
-  background:
-    conic-gradient(from 188deg at 70% -20%, transparent 0 6deg, rgb(255 255 255 / 16%) 9deg, transparent 13deg 20deg, rgb(255 255 255 / 11%) 23deg, transparent 27deg 34deg, rgb(255 255 255 / 14%) 37deg, transparent 42deg);
-  opacity: calc(1 - var(--depth-ratio) * 2.2);
-}
-
-/* ---------- Depth gauge ---------- */
+.nav-tools,
 .depth-hud {
-  position: fixed;
-  top: 50%;
-  left: 1.5em;
-  z-index: 10;
-  gap: 0.75em;
-  height: 50vh;
-  direction: ltr;
-  transform: translateY(-40%);
-  color: var(--white);
-  font-size: 16px; /* decorative gauge: fixed size at every text level, like the top bar */
-  opacity: clamp(0, calc(var(--depth-ratio) * 40), 1);
+  zoom: var(--wide-zoom);
 }
 
-.depth-hud__rail {
-  position: relative;
-  width: 2px;
-  background: rgb(255 255 255 / 50%);
+/* data-track-only lists the states an element belongs to: "first", "refresh" or "none" (before a choice).
+   Without JavaScript the first track shows, as the unit did before. */
+html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-only~="none"]),
+.js:not([data-track]) [data-track-only]:not([data-track-only~="none"]),
+[data-track="first"] [data-track-only]:not([data-track-only~="first"]),
+[data-track="refresh"] [data-track-only]:not([data-track-only~="refresh"]) {
+  display: none !important;
 }
 
-/* A small diver rides the rail: head down on the way in, head up on the way back. */
-.depth-hud__diver {
-  position: absolute;
-  top: calc(var(--depth-ratio) * 100%);
-  left: 50%;
-  width: 1.75em;
-  height: 2.75em;
-  transform: translate(-50%, -50%);
-  filter: drop-shadow(0 0 8px var(--glow));
+/* Until a track is chosen, only the opening (greeting + picker) is shown. */
+.js:not([data-track]) main,
+.js:not([data-track]) .depth-hud {
+  display: none !important;
 }
 
-.depth-hud__figure {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.6s ease;
+/* Before a choice there is nothing below the opening: no footer, no scrolling. */
+.js:not([data-track]) .site-footer {
+  display: none;
 }
 
-.depth-hud.is-ascending .depth-hud__figure {
-  transform: rotate(180deg);
+h1,
+h2 {
+  font-weight: 800;
+  letter-spacing: -0.015em;
 }
 
-.diver__suit {
-  fill: var(--indigo);
-  stroke: var(--white);
-  stroke-width: 1.4;
-}
+/* ---------- Page layout: sections, panels, light areas, footer ---------- */
 
-.diver__fin {
-  fill: var(--cyan);
-}
-
-.diver__tank {
-  fill: var(--signal);
-}
-
-.diver__skin {
-  fill: var(--skin);
-}
-
-.diver__mask {
-  fill: var(--cyan);
-  stroke: var(--ink);
-  stroke-width: 1;
-}
-
-.depth-hud__bubble {
-  position: absolute;
-  left: 60%;
-  bottom: 0;
-  width: 0.4em;
-  height: 0.4em;
-  border: 1.5px solid var(--white);
-  border-radius: 50%;
-  opacity: 0;
-}
-
-.depth-hud.is-ascending .depth-hud__bubble {
-  top: 0;
-  bottom: auto;
-}
-
-.depth-hud__readout {
-  display: flex;
-  flex-direction: column;
-  align-self: center;
-  align-items: flex-start;
-  gap: 0.25em;
-  padding: 0.5em 0.75em;
-  font-variant-numeric: tabular-nums;
-  border-radius: 1rem;
-  background: var(--panel-bg);
-}
-
-.depth-hud__path {
-  max-width: 11em;
-  overflow-wrap: anywhere;
-  unicode-bidi: plaintext;
-}
-
-/* ---------- Navigation ---------- */
-
-.site-nav .nav-link,
-.site-nav .btn {
-  min-height: 2.75rem;
-  display: flex;
-  align-items: center;
-}
-
-/* The section in view is marked in the menu. */
-
-.site-nav__progress {
-  position: absolute;
-  inset: auto 0 -3px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--cyan), var(--mint));
-  clip-path: inset(0 0 0 calc((1 - var(--progress)) * 100%));
-}
-
-.btn-dive {
-  --bs-btn-bg: var(--ink);
-  --bs-btn-color: var(--white);
-  --bs-btn-hover-bg: var(--indigo);
-  --bs-btn-hover-color: var(--white);
-  --bs-btn-active-bg: var(--indigo);
-  --bs-btn-active-color: var(--white);
-  --bs-btn-font-weight: 700;
-  --bs-btn-font-size: 1.25rem;
-  --bs-btn-padding-x: 2rem;
-  --bs-btn-padding-y: 0.75rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  --bs-btn-border-radius: 2rem;
-  --bs-btn-border-color: transparent;
-  --bs-btn-hover-border-color: transparent;
-  --bs-btn-active-border-color: transparent;
-  background-image: var(--grad-cta);
-  box-shadow: 0 10px 24px -12px rgb(25 24 52 / 70%);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-/* ---------- Surface (hero) ---------- */
-/* The wave lives in a band of fixed height at the bottom of the opening (--wave-band), not in a share of its
-   height, so the bottom padding can always keep the text above it, whatever the screen and text size. */
-.surface {
-  --wave-band: 6rem;
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 100svh;
-  padding-block: calc(var(--nav-height) + 2rem) max(18vh, calc(var(--wave-band) + 1rem));
-  color: var(--ink);
-}
-
-/* The sky: a full rectangle above the band, and inside the band only the part above the wave
-   (the same curve as .surface__crest, in the band's own 0-1 coordinates). */
-.surface__sky {
-  --sky-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1V0.5C0.83 0.1 0.67 0.1 0.5 0.5C0.33 0.9 0.17 0.9 0 0.44Z'/%3E%3C/svg%3E");
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, var(--paper), var(--sky-bottom));
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave-band) + 1px) no-repeat,
-    var(--sky-wave) bottom / 100% var(--wave-band) no-repeat;
-  mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave-band) + 1px) no-repeat,
-    var(--sky-wave) bottom / 100% var(--wave-band) no-repeat;
-}
-
-.surface__crest {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  width: 100%;
-  height: var(--wave-band);
-  fill: none;
-  stroke: var(--white);
-  stroke-width: 3;
-  pointer-events: none;
-}
-
-.surface__crest path {
-  vector-effect: non-scaling-stroke;
-}
-
-.surface__content {
-  position: relative;
-}
-
-.learner-greeting {
-  margin: 0 0 0.5rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--indigo);
-}
-
-/* Shown outside the LMS or in review mode: answers will not be stored. */
-.lms-notice {
-  max-width: 34rem;
-  margin: 0 0 1rem;
-  padding: 0.75rem 1rem;
-  border: 2px solid var(--partial-ink);
-  border-radius: 0.75rem;
-  background: var(--notice-bg);
-  color: var(--partial-ink);
-  font-size: var(--text-min);
-  font-weight: 600;
-}
-
-.lead-text {
-  max-width: 34rem;
-  margin-block: 1rem 1.75rem;
-  font-size: 1.25rem;
-}
-
-.hero-art {
-  display: block;
-  width: min(100%, 34rem);
-  height: auto;
-  margin-inline: auto;
-  filter: drop-shadow(0 22px 34px rgb(25 24 52 / 22%));
-}
-
-.art-ink {
-  fill: var(--ink);
-}
-
-.art-indigo {
-  fill: var(--indigo);
-}
-
-.art-mint {
-  fill: var(--mint);
-}
-
-.art-cyan {
-  fill: var(--cyan);
-}
-
-.art-title {
-  fill: var(--white);
-  font-size: 24px;
-  font-weight: 700;
-}
-
-.art-cable {
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 9;
-  stroke-linecap: round;
-}
-
-.art-plug {
-  fill: var(--paper);
-  stroke: var(--blue);
-  stroke-width: 6;
-}
-
-.art-back {
-  fill: var(--indigo);
-}
-
-.art-card {
-  fill: var(--paper);
-  stroke: var(--indigo);
-  stroke-width: 2;
-}
-
-.art-card--main {
-  fill: var(--white);
-  stroke: var(--cyan);
-  stroke-width: 4;
-}
-
-.art-file {
-  fill: var(--ink);
-  font-family: var(--font-code);
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.art-file--main {
-  font-size: 24px;
-}
-
-.art-stop-a {
-  stop-color: var(--cyan);
-}
-
-.art-stop-b {
-  stop-color: var(--blue);
-}
-
-.art-front {
-  fill: url("#art-folder");
-}
-
-.art-name {
-  fill: var(--ink);
-  font-family: var(--font-code);
-  font-size: 30px;
-  font-weight: 700;
-}
-
-.logbook__waves {
-  position: absolute;
-  inset: -1px 0 auto;
-  height: 5rem;
-  overflow: hidden;
-  pointer-events: none;
-  transform: scaleY(-1);
-}
-
-.wave {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* ---------- Generic scenes and panels ---------- */
 .scene,
 .dive,
 .ascent {
@@ -580,6 +269,10 @@ pre {
   overflow-wrap: anywhere;
 }
 
+.logbook .fname {
+  color: var(--indigo);
+}
+
 .key-line {
   margin: 1rem 0 0;
   color: var(--white);
@@ -587,28 +280,6 @@ pre {
   font-weight: 700;
 }
 
-/* Logbook returns to the bright surface. */
-.logbook {
-  --bs-body-color: var(--ink);
-  --bs-body-bg: var(--white);
-  --bs-border-color: var(--indigo);
-  position: relative;
-  padding-block: 9rem 5rem;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.wave--paper {
-  fill: var(--water-bottom);
-}
-
-.logbook h2 {
-  padding: 0;
-  background: none;
-  color: var(--ink);
-}
-
-/* ---------- Footer ---------- */
 .site-footer {
   padding-block: 3rem;
   background: var(--ink);
@@ -626,7 +297,757 @@ pre {
   font-weight: 700;
 }
 
-/* ---------- Bootstrap components on dark panels ---------- */
+.scene--tight {
+  padding-block: 0 var(--scene-space);
+}
+
+.eyebrow {
+  margin-bottom: 0.25rem;
+  color: var(--mint);
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+/* "Folder" / "File" / "Field" tag in front of a name, so the kind is never a guess. */
+.kind {
+  display: inline-block;
+  margin-inline-end: 0.25rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--mint);
+  border-radius: 1rem;
+  color: var(--mint);
+  font-size: var(--text-min);
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.kind--file {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* "What is it / why do we need it" pairs at every stop. */
+.why {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.why > div {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: rgb(43 44 104 / 75%);
+}
+
+.why dt {
+  color: var(--mint);
+  font-weight: 700;
+}
+
+.why dd {
+  margin: 0;
+}
+
+.sub-title {
+  margin-top: 1.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.small-note {
+  margin-top: 0.75rem;
+  font-size: var(--text-min);
+  opacity: 0.85;
+}
+
+.dive__intro {
+  margin-top: 1.5rem;
+}
+
+.ascent__intro {
+  margin-top: 1.25rem;
+}
+
+/* Inline code inside dark panels uses the unit's mint instead of Bootstrap pink. */
+.panel code {
+  color: var(--mint);
+}
+
+.stop--branches {
+  padding-bottom: 0;
+}
+
+.branch-cue {
+  margin: 1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--panel-border);
+  color: var(--mint);
+  font-weight: 600;
+}
+
+.siblings {
+  position: relative;
+  padding-block: 2.5rem clamp(2rem, 8vh, 5rem);
+}
+
+.siblings__track {
+  display: grid;
+  gap: 1.25rem;
+  position: relative;
+}
+
+/* A fork: one line down from the panel above, splitting to both folders. */
+.siblings__track::before {
+  content: "";
+  position: absolute;
+  top: -2.5rem;
+  right: 50%;
+  width: 0;
+  height: 2.5rem;
+  border-right: 3px dashed var(--mint);
+}
+
+/* ---------- Opening (hero) ---------- */
+
+/* The wave lives in a band of fixed height at the bottom of the opening (--wave-band), not in a share of its
+   height, so the bottom padding can always keep the text above it, whatever the screen and text size. */
+.surface {
+  --wave-band: 6rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--nav-height) + 2rem) max(18vh, calc(var(--wave-band) + 1rem));
+  color: var(--ink);
+}
+
+/* Before a track is chosen the opening fits one screen. The bottom padding clears the wave's highest point
+   (10% into the band), so the note under the cards never touches it. */
+.js:not([data-track]) .surface {
+  padding-block: calc(var(--nav-height) + 0.75rem) calc(var(--wave-band) * 0.9 + 0.75rem);
+}
+
+/* The sky: a full rectangle above the band, and inside the band only the part above the wave
+   (the same curve as .surface__crest, in the band's own 0-1 coordinates). */
+.surface__sky {
+  --sky-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1V0.5C0.83 0.1 0.67 0.1 0.5 0.5C0.33 0.9 0.17 0.9 0 0.44Z'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--paper), var(--sky-bottom));
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave-band) + 1px) no-repeat,
+    var(--sky-wave) bottom / 100% var(--wave-band) no-repeat;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave-band) + 1px) no-repeat,
+    var(--sky-wave) bottom / 100% var(--wave-band) no-repeat;
+}
+
+.surface__content {
+  position: relative;
+}
+
+.surface .row {
+  --bs-gutter-y: 0.75rem;
+}
+
+.surface h1 {
+  margin-bottom: 0.25rem;
+}
+
+.learner-greeting {
+  margin: 0 0 0.25rem;
+  color: var(--indigo);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Shown outside the LMS or in review mode: answers will not be stored. */
+.lms-notice {
+  max-width: 34rem;
+  margin: 0 0 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 2px solid var(--partial-ink);
+  border-radius: 0.75rem;
+  background: var(--notice-bg);
+  color: var(--partial-ink);
+  font-size: var(--text-min);
+  font-weight: 600;
+}
+
+.lead-text {
+  max-width: 34rem;
+  margin-block: 0.25rem 0;
+  font-size: 1.25rem;
+}
+
+.hero-art {
+  display: block;
+  width: min(100%, 34rem);
+  height: auto;
+  max-height: 13rem;
+  margin-inline: auto;
+  filter: drop-shadow(0 22px 34px rgb(25 24 52 / 22%));
+}
+
+/* "Continue from where you stopped" */
+.resume {
+  max-width: 34rem;
+  margin: 0 0 1rem;
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--panel-bg);
+  color: var(--white);
+  box-shadow: var(--shadow-deep);
+}
+
+.resume__text {
+  margin: 0;
+  font-weight: 700;
+}
+
+.resume__note {
+  margin: 0.25rem 0 0.75rem;
+  font-size: var(--text-min);
+}
+
+/* ---------- Track picker: two cards, side by side from tablet width ---------- */
+.track-picker {
+  margin-top: 0;
+}
+
+.track-picker:focus {
+  outline: none;
+}
+
+.track-picker__legend {
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.track-picker__options {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.track-picker__note {
+  margin: 0.625rem 0 0;
+  color: var(--indigo);
+  font-size: var(--text-min);
+  font-weight: 600;
+}
+
+/* Solid dark backgrounds: every text on the cards keeps 7:1 or more. */
+.track-card {
+  /* The diver stands in the card's bottom corner; this keeps every line of text beside it, not under it. */
+  --diver-room: 3.5rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  width: 100%;
+  margin: 0;
+  padding: 1.125rem 1.25rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.75rem;
+  background: radial-gradient(120% 90% at 100% 0%, rgb(38 183 205 / 35%), transparent 60%),
+    linear-gradient(160deg, #23245a, #191834);
+  color: var(--white);
+  text-align: start;
+  box-shadow: 0 24px 50px -22px rgb(25 24 52 / 70%);
+  cursor: pointer;
+}
+
+.track-card--refresh {
+  background: radial-gradient(120% 90% at 100% 0%, rgb(97 189 175 / 35%), transparent 60%),
+    linear-gradient(160deg, #173052, #14283f);
+}
+
+.track-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 0.25rem;
+}
+
+.track-card__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  background: var(--grad-accent);
+  color: var(--ink);
+}
+
+.track-card__icon .bi {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+/* "For whom": a solid label, dark text on mint. */
+.track-card__kicker {
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem;
+  background: var(--mint);
+  color: var(--ink);
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+.track-card[aria-pressed="true"] .track-card__kicker::after {
+  content: " · המסלול שלכם";
+  color: var(--ink);
+}
+
+.track-card__title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.track-card__desc {
+  flex: 1;
+  color: var(--white);
+  font-size: var(--text-min);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.track-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--white);
+  border-radius: 1rem;
+  color: var(--white);
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+.track-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1.125rem;
+  border-radius: 2rem;
+  background: var(--grad-accent);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Room for the diver: text and the call to action never run into its corner, at every text size. */
+.track-card__kicker,
+.track-card__title,
+.track-card__desc,
+.track-card__cta {
+  margin-inline-end: var(--diver-room);
+}
+
+/* The refresh track's colour is mint. */
+.track-card--refresh .track-card__icon,
+.track-card--refresh .track-card__cta {
+  background: var(--mint);
+}
+
+.track-card:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.track-card[aria-pressed="true"] {
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--cyan), 0 16px 36px rgb(25 24 52 / 30%);
+}
+
+.track-card:disabled {
+  cursor: default;
+}
+
+/* Hover keeps the dark card (text stays readable) and lifts it with a glow. */
+.track-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px rgb(25 24 52 / 40%), 0 0 0 4px rgb(38 183 205 / 30%);
+}
+
+.track-card--refresh:hover {
+  box-shadow: 0 22px 44px rgb(25 24 52 / 40%), 0 0 0 4px rgb(97 189 175 / 30%);
+}
+
+.track-card:hover .track-card__cta {
+  background: var(--white);
+}
+
+/* After submitting, the track is fixed: the other card fades. */
+.is-locked .track-card:not([aria-pressed="true"]) {
+  opacity: 0.55;
+}
+
+/* ---------- Top bar ---------- */
+
+/* The bar: solid dark background and white text, through Bootstrap's navbar variables. */
+.site-nav {
+  --bs-navbar-active-color: var(--mint);
+  --bs-navbar-brand-font-size: 1.25rem;
+  --bs-nav-link-font-size: var(--text-min);
+  --bs-nav-link-font-weight: 600;
+  --bs-navbar-color: var(--white);
+  --bs-navbar-hover-color: var(--white);
+  background: var(--ink);
+}
+
+/* The bar spans the full window width, so the logo sits at the right edge and the menu gets the room. */
+.site-nav > .container-xxl {
+  max-width: none;
+  padding-inline: 12px;
+}
+
+/* The section in view is marked in the menu; this line under the bar shows how far the reader got. */
+.site-nav__progress {
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--mint));
+  clip-path: inset(0 0 0 calc((1 - var(--progress)) * 100%));
+}
+
+/* The logo: the mark (also in the footer) and the unit name in two short lines. */
+.logo-mark {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.logo-mark__top {
+  fill: var(--cyan);
+}
+
+.logo-mark__wave {
+  fill: var(--mint);
+}
+
+.site-nav .navbar-brand {
+  margin-inline-end: 8px;
+  padding-block: 0;
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* The top bar is interface, not reading text: its controls keep a fixed size (px) at every text level,
+   so the bar stays one row on a phone. (Browser zoom still scales it.) The menu items themselves grow. */
+.site-nav .navbar-brand .logo-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.site-nav__name > span {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* Menu links and the bar's buttons: at least a 44px touch target. */
+.site-nav .nav-link,
+.site-nav .btn {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.site-nav .nav-link {
+  position: relative;
+  justify-content: center;
+  padding-inline: 0.875rem;
+  border-radius: 2rem;
+  color: var(--white);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible {
+  background: rgb(255 255 255 / 12%);
+  color: var(--white);
+}
+
+/* The current section: dark text on mint, with a dot under it. */
+.site-nav .nav-link.active {
+  background: var(--mint);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.site-nav .nav-link.active::after {
+  content: "";
+  position: absolute;
+  inset: auto 50% -0.375rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--white);
+  transform: translateX(50%);
+}
+
+/* Before a track is chosen nothing below is visible, so no menu item is "current". */
+.js:not([data-track]) .site-nav .nav-link.active {
+  background: none;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.js:not([data-track]) .site-nav .nav-link.active::after {
+  display: none;
+}
+
+.site-nav__links {
+  gap: 4px;
+}
+
+/* When the full menu fits in one row (js/ui/menu-fit.js adds .navbar-expand), the links sit together in the
+   middle of the bar, a little closer to each other than to the brand and the tools.
+   When it does not fit, it folds behind the menu button. */
+.site-nav.navbar-expand .nav-tools {
+  order: 3;
+  margin-inline: 0.75rem 0;
+}
+
+.site-nav.navbar-expand .navbar-collapse {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.site-nav.navbar-expand .site-nav__links {
+  flex: 1 1 auto;
+  /* "safe": if the links ever get wider than the bar they overflow on one side only, so menu-fit.js sees it and folds the menu. */
+  justify-content: safe center;
+  /* The gap does not grow with the text size (the links do), so larger text still fits in one row. */
+  gap: calc(40px * var(--wide-zoom));
+  padding-inline: 1rem;
+}
+
+/* Middle step before folding: the links come closer so the full menu still fits in one row. */
+.site-nav.navbar-expand.is-tight .site-nav__links {
+  gap: calc(16px * var(--wide-zoom));
+  padding-inline: 0;
+}
+
+.site-nav .navbar-toggler {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border-color: var(--white);
+  font-size: 20px;
+}
+
+/* ---------- Top bar tools: track, text size, glossary, motion ---------- */
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline: auto 8px;
+}
+
+/* Wide screens show the tools in the bar; narrow ones move the track button into the folded menu. */
+.nav-tools__wide {
+  display: none;
+}
+
+.site-nav__menu-tools {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 8px 12px;
+}
+
+.site-nav__menu-tools .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 2rem;
+}
+
+.site-nav .collapse .btn + .btn,
+.site-nav .collapse .track-chip + .btn {
+  margin-inline-start: 0;
+}
+
+/* "Change track": an outlined pill. */
+.site-nav .track-chip {
+  gap: 6px;
+  min-height: 44px;
+  margin-block: 0;
+  padding: 6px 14px;
+  border-color: var(--white);
+  border-radius: 2rem;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.site-nav .track-chip:hover {
+  border-color: var(--mint);
+  background: rgb(97 189 175 / 22%);
+  color: var(--white);
+}
+
+/* Text size: three letters in one pill. They grow in fixed steps, so each button shows its own size. */
+.text-size {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 3px;
+  border: 1px solid var(--white);
+  border-radius: 2rem;
+  direction: rtl;
+}
+
+.text-size__btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--white);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.text-size__btn--normal {
+  font-size: 14px;
+}
+
+.text-size__btn--medium {
+  font-size: 17px;
+}
+
+.text-size__btn--large {
+  font-size: 21px;
+}
+
+.text-size__btn:hover {
+  background: rgb(97 189 175 / 22%);
+}
+
+.text-size__btn[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgb(16 15 36 / 55%);
+}
+
+/* Round icon buttons (glossary, motion): the same outline as the text-size pill. */
+.site-nav .nav-icon {
+  display: inline-flex;
+  place-items: center;
+  justify-content: center;
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  border: 1px solid var(--white);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--white);
+}
+
+.site-nav .nav-icon .bi {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.site-nav .nav-icon:hover,
+.site-nav .nav-icon:focus-visible {
+  border-color: var(--mint);
+  background: rgb(97 189 175 / 22%);
+  color: var(--white);
+}
+
+.site-nav .nav-icon[aria-pressed="true"] {
+  border-color: var(--mint);
+  background: var(--mint);
+  color: var(--ink);
+}
+
+/* Tooltips for the icon buttons (js/ui/tooltip.js). Hoverable and selectable: an invisible bridge
+   covers the gap, so the pointer can reach the text. */
+.tip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 1100;
+  display: none;
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-base);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgb(16 15 36 / 35%);
+  transform: translateX(-50%);
+  user-select: text;
+  cursor: text;
+}
+
+.tip::before {
+  content: "";
+  position: absolute;
+  inset: -10px 0 100%;
+}
+
+.tip-wrap.is-tip-open .tip {
+  display: block;
+}
+
+/* The left-most tool sits near the screen edge: its tooltip opens inward. */
+.nav-tools > :last-child .tip,
+.nav-tools .tip-wrap:last-child .tip {
+  left: 0;
+  transform: none;
+}
+
+/* ---------- Buttons, answer buttons and result statuses ---------- */
+
+.btn-dive {
+  --bs-btn-bg: var(--ink);
+  --bs-btn-color: var(--white);
+  --bs-btn-hover-bg: var(--indigo);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-active-bg: var(--indigo);
+  --bs-btn-active-color: var(--white);
+  --bs-btn-font-weight: 700;
+  --bs-btn-font-size: 1.25rem;
+  --bs-btn-padding-x: 2rem;
+  --bs-btn-padding-y: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  --bs-btn-border-radius: 2rem;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-border-color: transparent;
+  background-image: var(--grad-cta);
+  box-shadow: 0 10px 24px -12px rgb(25 24 52 / 70%);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
 .form-check-input:checked {
   border-color: var(--cyan);
   background-color: var(--cyan);
@@ -685,11 +1106,12 @@ pre {
   color: var(--partial);
 }
 
-.logbook .status--ok {
+/* On the light form and the quick-check cards, the dark shades keep the contrast. */
+:is(.logbook, .quick-check) .status--ok {
   color: var(--ok-ink);
 }
 
-.logbook .status--bad {
+:is(.logbook, .quick-check) .status--bad {
   color: var(--bad-ink);
 }
 
@@ -717,108 +1139,9 @@ pre {
   color: var(--partial-ink);
 }
 
-/* ---------- Submit (SCORM) ---------- */
-.logbook__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-/* Same size as the check button, outlined so the two actions read as different steps. */
-#logbook-submit {
-  --bs-btn-font-weight: 700;
-  --bs-btn-font-size: 1.25rem;
-  --bs-btn-padding-x: 2rem;
-  --bs-btn-padding-y: 0.75rem;
-  --bs-btn-border-radius: 3rem;
-  border-width: 2px;
-}
-
-/* Outlined while it is the second option; the dark text applies only then.
-   As the main next step (.btn-dive) it keeps the white text of every main button. */
-#logbook-submit.btn-outline-dark {
-  --bs-btn-color: var(--ink);
-  --bs-btn-border-color: var(--ink);
-  --bs-btn-hover-bg: var(--ink);
-  --bs-btn-hover-color: var(--white);
-  --bs-btn-disabled-color: var(--indigo);
-  --bs-btn-disabled-border-color: var(--indigo);
-}
-
-.char-count,
-.submit-hint {
-  margin-block: 0.5rem 0;
-  font-size: var(--text-min);
-  color: var(--indigo);
-}
-
-.submit-status {
-  width: fit-content;
-  margin-block: 1rem;
-  padding: 0.75rem 1rem;
-  border: 2px solid var(--indigo);
-  border-radius: 0.75rem;
-  background: var(--white);
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.submit-status.is-ok {
-  border-color: var(--ok-ink);
-  color: var(--ok-ink);
-}
-
-.submit-status.is-error,
-.submit-status.is-failed {
-  border-color: var(--bad-ink);
-  color: var(--bad-ink);
-}
-
-.submit-status.is-failed {
-  background: var(--bad-tint);
-}
-
-.submit-status.is-local {
-  border-color: var(--partial-ink);
-  background: var(--notice-bg);
-  color: var(--partial-ink);
-}
-
-/* Keep content clear of the depth gauge on wide screens. The gauge has a fixed size,
-   so its space is fixed too: bigger text never squeezes the content column. */
-@media (min-width: 1200px) {
-  main .container-xxl {
-    padding-inline-end: calc(272px * var(--wide-zoom));
-  }
-}
-
-/* The page width grows with the text size (82.5rem = Bootstrap's 1320px at normal size),
-   so larger text gets a wider content area and the line length stays the same. */
-@media (min-width: 1400px) {
-  .container-xxl {
-    max-width: 82.5rem;
-  }
-}
-
 .form-select,
 .form-control {
   min-height: 2.75rem;
-}
-
-/* ---------- Instructions and answer buttons ---------- */
-.task {
-  display: flex;
-  gap: 0.625rem;
-  margin-block: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-inline-start: 4px solid var(--mint);
-  border-radius: 0.5rem;
-  background: rgb(97 189 175 / 16%);
-}
-
-.task .bi {
-  margin-top: 0.25rem;
-  color: var(--mint);
 }
 
 .option-btn {
@@ -881,7 +1204,50 @@ pre {
   outline-offset: 2px;
 }
 
-/* ---------- Video ---------- */
+.btn-outline-dark {
+  min-height: 2.75rem;
+}
+
+.btn-dive:hover,
+.btn-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -12px rgb(38 183 205 / 70%);
+}
+
+.btn-action:hover {
+  background-image: none;
+}
+
+/* Answer buttons on the dark panels (the form keeps its own original dark buttons). */
+.panel .option-btn {
+  --bs-btn-border-radius: 0.875rem;
+  border-color: transparent;
+  box-shadow: 0 4px 14px -8px rgb(10 12 40 / 60%);
+}
+
+/* File names inside answer buttons take the button's own text colour (contrast on light, green and red). */
+.option-btn .fname,
+.option-btn code {
+  color: inherit;
+}
+
+/* ---------- Content blocks: instructions, video, example, route, mission, code trees ---------- */
+
+.task {
+  display: flex;
+  gap: 0.625rem;
+  margin-block: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--mint);
+  border-radius: 0.5rem;
+  background: rgb(97 189 175 / 16%);
+}
+
+.task .bi {
+  margin-top: 0.25rem;
+  color: var(--mint);
+}
+
 .video-wrap {
   max-width: 46rem;
 }
@@ -981,679 +1347,6 @@ pre {
   border-top: 1px solid var(--panel-border);
 }
 
-/* ---------- Scratch cards ---------- */
-.scratch-list {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0.75rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.scratch__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.btn-action--small {
-  margin-inline-start: auto;
-  min-width: 5rem;
-  justify-content: center;
-}
-
-.scratch__surface {
-  position: relative;
-  overflow: hidden;
-  border-radius: 0.75rem;
-  background: var(--indigo);
-}
-
-.scratch__surface p {
-  margin: 0;
-  padding: 1rem;
-}
-
-.scratch__foil {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: grab;
-  touch-action: pan-y;
-  transition: opacity 0.4s;
-}
-
-.is-revealed .scratch__foil {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* ---------- Wreck practice ---------- */
-.wreck {
-  display: grid;
-  gap: 1.5rem;
-  margin-top: 1rem;
-}
-
-@media (min-width: 992px) {
-  .wreck {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  }
-}
-
-.wreck__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.file-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 2.75rem;
-  padding: 0.25rem 0.75rem;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-code);
-  font-size: var(--text-min);
-  overflow-wrap: anywhere;
-  touch-action: none;
-  cursor: grab;
-  border: 0;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 12px -6px rgb(10 12 40 / 60%);
-}
-
-.file-chip[aria-pressed="true"] {
-  outline: 3px solid var(--cyan);
-  outline-offset: 1px;
-}
-
-.file-chip--ghost {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1500;
-  pointer-events: none;
-  transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) rotate(-3deg);
-}
-
-.dock {
-  padding: 0.5rem;
-  border: 1px solid var(--panel-border);
-  direction: ltr;
-  border-color: transparent;
-  border-radius: 1rem;
-  background: rgb(255 255 255 / 9%);
-}
-
-.dock + .dock {
-  margin-top: 0.5rem;
-}
-
-.dock--level-1 {
-  margin-left: 1rem;
-}
-
-.dock--level-2 {
-  margin-left: 2rem;
-}
-
-.dock--level-3 {
-  margin-left: 3rem;
-}
-
-.dock__head {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding-inline: 0.5rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: none;
-  color: var(--white);
-  font-family: var(--font-code);
-  font-size: var(--text-min);
-  font-weight: 700;
-}
-
-.dock__head:hover {
-  background: var(--indigo);
-}
-
-/* In step 1 of the refresh check the folder names are labels only. */
-.dock__head--label,
-.dock__head--label:hover {
-  background: none;
-  cursor: default;
-}
-
-.dock__files {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.wreck__hint {
-  min-height: 1.6em;
-  margin: 0;
-  color: var(--mint);
-  font-weight: 700;
-}
-
-.is-picking .dock {
-  border: 2px dashed var(--mint);
-  background: var(--indigo);
-}
-
-.is-picking .dock__head {
-  text-decoration: underline;
-}
-
-.dock.is-hit {
-  border-color: var(--mint);
-  box-shadow: 0 0 18px var(--glow);
-}
-
-.dock.is-broken {
-  border: 2px dashed var(--signal);
-}
-
-/* After a check every file shows its own verdict, with a mark so it does not rely on colour alone. */
-.file-chip.is-right {
-  border-color: var(--ok);
-  box-shadow: 0 0 0 2px var(--ok);
-}
-
-.file-chip.is-wrong {
-  border-color: var(--bad);
-  border-style: dashed;
-  box-shadow: 0 0 0 2px var(--bad);
-}
-
-.file-chip.is-right::before,
-.file-chip.is-wrong::before {
-  content: "\2713";
-  font-weight: 700;
-  color: var(--ok-ink);
-}
-
-.file-chip.is-wrong::before {
-  content: "\2717";
-  color: var(--bad-ink);
-}
-
-.wreck__details {
-  display: grid;
-  gap: 0.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-.wreck__details p {
-  margin: 0.25rem 0 0;
-}
-
-.wreck__details.is-stale {
-  opacity: 0.75;
-}
-
-.is-solved .panel {
-  box-shadow: 0 0 60px var(--glow);
-}
-
-/* ---------- Ascent activities ---------- */
-.lens__text {
-  font-size: var(--text-h3);
-  font-weight: 700;
-  color: var(--mint);
-}
-
-.lens-ring {
-  margin-top: 0.75rem;
-}
-
-.lens-ring legend {
-  float: none;
-  margin-bottom: 0.25rem;
-  font-size: var(--text-min);
-  font-weight: 700;
-}
-
-.lens__label,
-.saboteur-title {
-  margin-bottom: 0.25rem;
-  font-size: var(--text-min);
-  font-weight: 700;
-}
-
-.saboteur-output {
-  min-height: 14rem;
-  padding: 1rem;
-  border-radius: 0.75rem;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.saboteur-output dl {
-  margin-bottom: 0.75rem;
-}
-
-.saboteur-output dd {
-  margin: 0;
-}
-
-.saboteur-output p {
-  margin: 0;
-}
-
-/* ---------- Logbook ---------- */
-.question {
-  max-width: 48rem;
-  margin-bottom: 1.5rem;
-  padding: 1.25rem;
-  border: 1px solid var(--indigo);
-  border-radius: var(--radius);
-  background: var(--white);
-}
-
-.question legend,
-.question__title {
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.question__number {
-  max-width: 8rem;
-}
-
-.feedback {
-  margin-top: 0.5rem;
-}
-
-/* Old feedback fades after an answer changes; the buttons under it stay crisp and clickable. */
-.feedback.is-stale > :not(.feedback__nav) {
-  opacity: 0.7;
-}
-
-.question__hint {
-  margin-bottom: 0.75rem;
-}
-
-.question .form-check {
-  min-height: 2.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  margin-bottom: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--indigo);
-  border-radius: 0.625rem;
-}
-
-.question .form-check-input {
-  float: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin: 0;
-}
-
-.question .form-check-label {
-  flex: 1;
-  cursor: pointer;
-}
-
-.match__progress {
-  margin-bottom: 0.25rem;
-  font-weight: 600;
-}
-
-.match__file {
-  margin-bottom: 0.75rem;
-  font-size: var(--text-h3);
-  font-weight: 700;
-}
-
-.logbook .fname {
-  color: var(--indigo);
-}
-
-.match__roles {
-  display: grid;
-  gap: 0.5rem;
-}
-
-@media (min-width: 576px) {
-  .match__roles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.logbook .option-btn {
-  --bs-btn-bg: var(--ink);
-  --bs-btn-color: var(--white);
-  --bs-btn-border-color: var(--ink);
-  --bs-btn-hover-bg: var(--indigo);
-  --bs-btn-hover-color: var(--white);
-  --bs-btn-hover-border-color: var(--indigo);
-  --bs-btn-active-bg: var(--indigo);
-  --bs-btn-active-color: var(--white);
-  --bs-btn-active-border-color: var(--indigo);
-  box-shadow: none;
-}
-
-.match__done {
-  display: grid;
-  gap: 0.375rem;
-  margin: 1rem 0 0;
-  padding: 0.75rem 0 0;
-  border-top: 1px solid var(--indigo);
-  list-style: none;
-}
-
-.match__done li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
-}
-
-.match__done .btn {
-  margin-inline-start: auto;
-  min-height: 2.75rem;
-}
-
-.modal {
-  --bs-modal-color: var(--ink);
-  --bs-modal-bg: var(--white);
-}
-
-/* Bootstrap gives the dialog a fixed 500px. In rem it grows with the text (and with large screens),
-   so the buttons keep their place side by side instead of wrapping under each other. */
-@media (min-width: 576px) {
-  .modal {
-    --bs-modal-width: 31.25rem;
-    --bs-modal-margin: 1.75rem;
-  }
-}
-
-.modal-title {
-  font-size: var(--text-h3);
-}
-
-.btn-outline-dark {
-  min-height: 2.75rem;
-}
-
-/* ==========================================================================
-   World layers (the water behind the page). Their movement runs only under
-   .is-motion; page text never moves on its own, only background layers do.
-   ========================================================================== */
-.world__far,
-.world__near {
-  position: absolute;
-  inset: 0;
-  display: none;
-}
-
-.is-motion .world__far,
-.is-motion .world__near {
-  display: block;
-}
-
-.world__far {
-  transform: translate3d(0, calc(var(--depth-ratio) * -160vh), 0);
-}
-
-.world__near {
-  transform: translate3d(0, calc(var(--depth-ratio) * -420vh), 0);
-}
-
-.drift {
-  position: absolute;
-  width: 70vw;
-  height: 40vw;
-  fill: none;
-  stroke: rgb(255 255 255 / 26%);
-  stroke-width: 2;
-}
-
-.drift--1 {
-  top: 40vh;
-  left: -22vw;
-}
-
-.drift--2 {
-  top: 105vh;
-  right: -25vw;
-}
-
-.drift--3 {
-  top: 165vh;
-  left: -10vw;
-  width: 110vw;
-  height: 62vw;
-}
-
-.drift--4 {
-  top: 230vh;
-  right: -20vw;
-}
-
-.blob {
-  position: absolute;
-  width: 34vw;
-  height: 34vw;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(97 189 175 / 22%), transparent 70%);
-}
-
-.blob--1 {
-  top: 90vh;
-  right: -12vw;
-}
-
-.blob--2 {
-  top: 240vh;
-  left: -14vw;
-}
-
-.blob--3 {
-  top: 400vh;
-  right: 8vw;
-}
-
-.is-motion .lens__text {
-  filter: blur(calc((1 - var(--focus, 0)) * 4px));
-  transition: filter 0.3s;
-}
-
-/* Rich scroll scenes need room; narrow or short screens keep the static layout. */
-.portal,
-.descent {
-  display: none;
-}
-
-@media (min-width: 768px) and (min-height: 600px) {
-  .is-motion .descent {
-    display: block;
-    position: relative;
-    height: 180vh;
-  }
-
-  .is-motion .descent__stage {
-    position: sticky;
-    top: 0;
-    display: grid;
-    place-items: center;
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  .is-motion .deep-folder {
-    --rise: var(--p, 0);
-    grid-area: 1 / 1;
-    width: 100vw;
-    height: 100vh;
-    fill: rgb(25 24 52 / 12%);
-    stroke: var(--white);
-    stroke-width: 2;
-    opacity: clamp(0, calc(var(--rise) * 3), 1);
-    transform: translate3d(0, calc((1 - var(--rise)) * 60vh), 0) scale(calc(var(--start) + var(--rise) * var(--grow)));
-  }
-
-  .is-motion .deep-folder--1 {
-    --start: 0.5;
-    --grow: 3.4;
-  }
-
-  .is-motion .deep-folder--2 {
-    --start: 0.3;
-    --grow: 2;
-    stroke: var(--mint);
-  }
-
-  .is-motion .deep-folder--3 {
-    --start: 0.15;
-    --grow: 1;
-    stroke: var(--cyan);
-  }
-
-  .is-motion .portal {
-    display: block;
-    position: relative;
-    height: 250vh;
-  }
-
-  .is-motion .portal__stage {
-    position: sticky;
-    top: 0;
-    display: grid;
-    place-items: center;
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  .is-motion .portal__ring {
-    --ring-start: 1;
-    grid-area: 1 / 1;
-    width: 100vw;
-    height: 100vh;
-    fill: rgb(25 24 52 / 16%);
-    stroke: var(--white);
-    stroke-width: 2;
-    transform: scale(calc(var(--ring-start) + var(--pe, 0) * 12));
-    opacity: calc(1 - var(--pe, 0) * 1.25);
-    will-change: transform, opacity;
-  }
-
-  .is-motion .portal__ring--2 {
-    --ring-start: 0.62;
-    stroke: var(--mint);
-  }
-
-  .is-motion .portal__ring--3 {
-    --ring-start: 0.34;
-    stroke: var(--cyan);
-  }
-
-  .is-motion .portal__next {
-    grid-area: 1 / 1;
-    color: var(--white);
-    font-family: var(--font-code);
-    font-size: 1.875rem;
-    font-weight: 700;
-    text-shadow: 0 2px 16px var(--ink);
-    transform: scale(calc(0.7 + var(--p, 0) * 0.3));
-    opacity: calc(var(--p, 0) * 1.6);
-  }
-}
-
-@media (min-width: 768px) {
-  .siblings__track {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* ==========================================================================
-   Sections and interactions: example, folder stops, practices, ascent, form.
-   ========================================================================== */
-
-/* ---------- Shared pieces ---------- */
-.scene--tight {
-  padding-block: 0 var(--scene-space);
-}
-
-.eyebrow {
-  margin-bottom: 0.25rem;
-  color: var(--mint);
-  font-size: var(--text-min);
-  font-weight: 700;
-}
-
-/* "Folder" / "File" / "Field" tag in front of a name, so the kind is never a guess. */
-.kind {
-  display: inline-block;
-  margin-inline-end: 0.25rem;
-  padding: 0.125rem 0.625rem;
-  border: 1px solid var(--mint);
-  border-radius: 1rem;
-  color: var(--mint);
-  font-size: var(--text-min);
-  font-weight: 700;
-  vertical-align: middle;
-}
-
-.kind--file {
-  border-color: var(--cyan);
-  color: var(--cyan);
-}
-
-/* "What is it / why do we need it" pairs at every stop. */
-.why {
-  display: grid;
-  gap: 0.75rem;
-  margin: 1rem 0;
-}
-
-.why > div {
-  padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
-  background: rgb(43 44 104 / 75%);
-}
-
-.why dt {
-  color: var(--mint);
-  font-weight: 700;
-}
-
-.why dd {
-  margin: 0;
-}
-
-.sub-title {
-  margin-top: 1.75rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.small-note {
-  margin-top: 0.75rem;
-  font-size: var(--text-min);
-  opacity: 0.85;
-}
-
-/* ---------- Descent text ---------- */
-.descent__breath {
-  display: none;
-}
-
-/* ---------- Running example ---------- */
 .example__lead {
   max-width: 40rem;
   font-size: 1.25rem;
@@ -1666,26 +1359,6 @@ pre {
   margin: 1.5rem 0;
   padding: 0;
   list-style: none;
-}
-
-@media (min-width: 768px) {
-  .flow {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3rem;
-  }
-
-  /* RTL: the flow runs right to left, so the arrow sits in the gap to the right of each later step. */
-  .flow__step + .flow__step::before {
-    content: "\2190";
-    position: absolute;
-    top: 50%;
-    left: calc(100% + 1.5rem);
-    color: var(--mint);
-    font-size: 1.875rem;
-    font-weight: 800;
-    line-height: 1;
-    transform: translate(-50%, -50%);
-  }
 }
 
 .flow__step {
@@ -1761,11 +1434,6 @@ pre {
   font-size: var(--text-min);
 }
 
-/* ---------- Dive intro ---------- */
-.dive__intro {
-  margin-top: 1.5rem;
-}
-
 .route__title {
   margin: 1rem 0 0.5rem;
   font-weight: 700;
@@ -1824,627 +1492,6 @@ pre {
   border-end-start-radius: 0.375rem;
 }
 
-/* ---------- X-ray lens ---------- */
-.xray-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 768px) {
-  .xray-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.xray {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 0.625rem;
-  margin: 0;
-}
-
-.xray__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.xray__who {
-  margin-inline-start: auto;
-  padding: 0.125rem 0.625rem;
-  border-radius: 1rem;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: var(--text-min);
-  font-weight: 700;
-}
-
-.xray__window {
-  --mx: 50%;
-  --my: 50%;
-  position: relative;
-  min-height: 15rem;
-  overflow: hidden;
-  border: 2px solid var(--cyan);
-  border-radius: 0.875rem;
-  background: var(--ink);
-  cursor: none;
-  touch-action: pan-y;
-}
-
-.xray__inside {
-  padding: 1rem;
-}
-
-.xray__intro {
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-}
-
-.fields {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.fields li {
-  display: grid;
-  gap: 0.125rem;
-}
-
-.fields code {
-  color: var(--paper);
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-
-.fields code b {
-  color: var(--signal);
-}
-
-.fields span b {
-  color: var(--mint);
-}
-
-/* The closed file. It hides the content until the lens passes over it. */
-.xray__cover {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.875rem;
-  padding: 1.5rem;
-  background: repeating-linear-gradient(135deg, var(--indigo) 0 14px, var(--stripe) 14px 28px);
-  transition: opacity 0.4s;
-}
-
-.xray__cover span {
-  height: 0.75rem;
-  border-radius: 1rem;
-  background: rgb(255 255 255 / 22%);
-}
-
-.xray__cover span:nth-child(2) {
-  width: 70%;
-}
-
-.xray__cover span:nth-child(3) {
-  width: 85%;
-}
-
-.xray__cover span:nth-child(4) {
-  width: 45%;
-}
-
-.xray__window.is-looking .xray__cover {
-  -webkit-mask-image: radial-gradient(circle 4.5rem at var(--mx) var(--my), transparent 96%, black 100%);
-  mask-image: radial-gradient(circle 4.5rem at var(--mx) var(--my), transparent 96%, black 100%);
-}
-
-.xray__lens {
-  position: absolute;
-  top: var(--my);
-  left: var(--mx);
-  width: 9rem;
-  height: 9rem;
-  border: 4px solid var(--white);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--ink), 0 0 22px var(--glow), inset 0 0 18px rgb(38 183 205 / 35%);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-}
-
-.xray__lens::after {
-  content: "";
-  position: absolute;
-  top: 88%;
-  left: 88%;
-  width: 3rem;
-  height: 0.625rem;
-  border-radius: 1rem;
-  background: var(--white);
-  transform: rotate(45deg);
-  transform-origin: left center;
-}
-
-.xray__window.is-looking .xray__lens {
-  opacity: 1;
-}
-
-.xray.is-open .xray__cover,
-.xray.is-open .xray__lens {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.xray.is-open .xray__window {
-  cursor: auto;
-}
-
-.xray .btn-action--small {
-  justify-self: start;
-  margin-inline-start: 0;
-}
-
-/* ---------- Chat simulation ---------- */
-.desc-line {
-  display: grid;
-  gap: 0.25rem;
-  padding: 0.75rem 1rem;
-  border: 1px dashed var(--mint);
-  border-radius: 0.75rem;
-  background: var(--ink);
-}
-
-.desc-line code {
-  color: var(--paper);
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-
-.chat {
-  position: relative;
-  display: grid;
-  gap: 0.75rem;
-  padding: 1rem;
-  border: 2px solid var(--panel-border);
-  border-radius: 1rem;
-  background: linear-gradient(180deg, var(--chat-top), var(--ink));
-}
-
-.chat__window {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-height: 9rem;
-}
-
-.chat__empty {
-  margin: auto;
-  opacity: 0.7;
-}
-
-.chat__bubble {
-  max-width: 90%;
-  margin: 0;
-  padding: 0.625rem 0.875rem;
-  border-radius: 1rem;
-}
-
-.chat__bubble--user {
-  align-self: flex-start;
-  border-start-start-radius: 0.25rem;
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.chat__bubble--bot {
-  align-self: flex-end;
-  border: 1px solid var(--panel-border);
-  border-start-end-radius: 0.25rem;
-  background: var(--indigo);
-}
-
-.chat__bubble--typing {
-  display: flex;
-  gap: 0.25rem;
-  align-self: flex-end;
-  background: var(--indigo);
-}
-
-.chat__bubble--typing span {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--white);
-  opacity: 0.6;
-}
-
-.chat__skill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  justify-self: end;
-  padding: 0.25rem 0.875rem;
-  border: 2px solid rgb(255 255 255 / 30%);
-  border-radius: 2rem;
-  color: rgb(255 255 255 / 70%);
-  transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
-}
-
-.chat__skill-dot {
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 30%);
-  transition: background-color 0.3s;
-}
-
-.chat__skill.is-awake {
-  border-color: var(--ok);
-  color: var(--ok);
-  box-shadow: 0 0 18px rgb(94 227 156 / 40%);
-}
-
-.chat__skill.is-awake .chat__skill-dot {
-  background: var(--ok);
-}
-
-.chat__skill.is-asleep {
-  border-color: var(--bad);
-  color: var(--bad);
-}
-
-.chat__skill.is-asleep .chat__skill-dot {
-  background: var(--bad);
-}
-
-.chat__chips {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.chat-chip {
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  border: 2px solid var(--paper);
-  border-radius: 1.5rem;
-  background: transparent;
-  color: var(--white);
-  font-weight: 600;
-  text-align: start;
-  transition: background-color 0.15s, color 0.15s, transform 0.15s;
-}
-
-.chat-chip:hover {
-  background: var(--paper);
-  color: var(--ink);
-  transform: translateY(-1px);
-}
-
-.chat-chip.is-sent {
-  border-color: var(--cyan);
-  background: var(--cyan);
-  color: var(--ink);
-}
-
-/* ---------- Cable tracer ---------- */
-.cable {
-  position: relative;
-  display: grid;
-  gap: 1.25rem;
-  padding: 1rem;
-  border-radius: 0.875rem;
-  background: rgb(43 44 104 / 60%);
-}
-
-@media (min-width: 576px) {
-  .cable {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    direction: ltr;
-  }
-}
-
-.cable__lines {
-  display: grid;
-  gap: 0.625rem;
-  align-content: start;
-}
-
-.cable__caption {
-  margin: 0;
-  font-size: var(--text-min);
-  text-align: right;
-}
-
-.cable__line {
-  min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-  border: 2px solid var(--paper);
-  border-radius: 0.625rem;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 3px 0 rgb(16 15 36 / 55%);
-  font-family: var(--font-code);
-  font-size: var(--text-min);
-  text-align: left;
-  overflow-wrap: anywhere;
-  transition: transform 0.15s;
-}
-
-.cable__line:hover {
-  border-color: var(--cyan);
-  background: var(--white);
-  transform: translateY(-1px);
-}
-
-.cable__line[aria-pressed="true"] {
-  border-color: var(--cyan);
-  background: var(--cyan);
-}
-
-.cable__tree {
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-code);
-  font-size: var(--text-min);
-  list-style: none;
-  text-align: left;
-}
-
-.cable__tree li {
-  width: fit-content;
-  margin-bottom: 0.25rem;
-  padding: 0.125rem 0.5rem;
-  border-radius: 0.375rem;
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.cable__tree .l1 {
-  margin-left: 1rem;
-}
-
-.cable__tree .l2 {
-  margin-left: 2rem;
-}
-
-.cable__tree .is-lit {
-  background: var(--cyan);
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.cable__wires {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.cable__wire {
-  fill: none;
-  stroke: var(--cyan);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-.cable__plug {
-  fill: var(--cyan);
-  stroke: var(--white);
-  stroke-width: 2;
-}
-
-.cable__note {
-  min-height: 1.6em;
-  margin-top: 0.75rem;
-  font-weight: 600;
-}
-
-/* ---------- Template compare slider ---------- */
-/* Both panes share one grid cell, so the slider is as tall as the longer pane at every text size. */
-.compare {
-  position: relative;
-  display: grid;
-  min-height: 17rem;
-  overflow: hidden;
-  border: 2px solid var(--cyan);
-  border-radius: 0.875rem;
-}
-
-.compare__pane {
-  grid-area: 1 / 1;
-  padding: 1rem 1.25rem;
-}
-
-.compare__pane p {
-  margin: 0 0 0.25rem;
-}
-
-.compare__pane--filled {
-  display: flex;
-  flex-direction: column;
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.compare__pane--blank {
-  background: var(--ink);
-  color: var(--paper);
-  clip-path: inset(0 0 0 var(--split));
-}
-
-.compare__label {
-  display: inline-block;
-  margin-bottom: 0.5rem !important;
-  padding: 0 0.625rem;
-  border-radius: 1rem;
-  background: var(--cyan);
-  color: var(--ink);
-  font-size: var(--text-min);
-  font-weight: 700;
-}
-
-/* The filled pane's label sits at the bottom left, in its own line below the text, so it never covers it. */
-.compare__pane--filled .compare__label {
-  order: 1;
-  align-self: flex-end;
-  margin: auto 0 0 !important;
-  background: var(--mint);
-}
-
-.compare__handle {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--split);
-  width: 4px;
-  background: var(--white);
-  box-shadow: 0 0 0 1px var(--ink);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.compare__handle::after {
-  content: "\2194";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 3px solid var(--ink);
-  border-radius: 50%;
-  background: var(--white);
-  color: var(--ink);
-  font-size: 1.25rem;
-  font-weight: 800;
-  transform: translate(-50%, -50%);
-}
-
-.compare__range {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-  direction: ltr;
-}
-
-.compare:has(.compare__range:focus-visible) {
-  outline: 3px solid var(--white);
-  outline-offset: 2px;
-}
-
-/* ---------- Flip card ---------- */
-.flip {
-  min-height: 15rem;
-  margin-bottom: 0.75rem;
-}
-
-.flip__inner {
-  position: relative;
-  display: grid;
-  min-height: inherit;
-}
-
-.flip__face {
-  grid-area: 1 / 1;
-  padding: 1rem 1.25rem;
-  border-radius: 0.875rem;
-  cursor: pointer;
-}
-
-.flip__face--front {
-  border: 2px solid var(--mint);
-  background: var(--ink);
-}
-
-.flip__face--back {
-  border: 2px solid var(--mint);
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.flip__file {
-  font-size: var(--text-min);
-  font-weight: 700;
-}
-
-.flip__face--back .flip__file code {
-  color: var(--indigo);
-}
-
-.flip__more {
-  margin: 0;
-  font-size: var(--text-min);
-  font-style: italic;
-}
-
-/* Without motion, the card simply swaps its faces. */
-.flip.is-flipped .flip__face--front {
-  visibility: hidden;
-}
-
-.flip:not(.is-flipped) .flip__face--back {
-  visibility: hidden;
-}
-
-/* ---------- Ascent ---------- */
-.ascent__intro {
-  margin-top: 1.25rem;
-}
-
-.lens__count {
-  font-weight: 700;
-}
-
-.lens.is-sharp .lens__text {
-  color: var(--ok);
-}
-
-.lens-ring__options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.choice-feedback {
-  min-height: 0;
-  margin: 0.5rem 0 0;
-}
-
-.choice-feedback:empty {
-  display: none;
-}
-
-.lens-ring.is-right .choice-feedback,
-.lens-ring.is-wrong .choice-feedback {
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-}
-
-.lens-ring.is-right .choice-feedback {
-  background: var(--ok-bg);
-}
-
-.lens-ring.is-wrong .choice-feedback {
-  background: var(--bad-bg);
-}
-
 .passage {
   margin: 1rem 0;
   padding: 0.75rem 1rem;
@@ -2462,66 +1509,6 @@ pre {
   margin: 0;
 }
 
-.saboteur-line {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-height: 3rem;
-  margin-bottom: 0.5rem;
-  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
-  border: 2px solid var(--mint);
-  border-radius: 0.75rem;
-  background: var(--ink);
-}
-
-.saboteur-line .form-check-input {
-  float: none;
-  width: 2.5rem;
-  height: 1.375rem;
-  margin: 0;
-  cursor: pointer;
-}
-
-.saboteur-line .form-check-label {
-  cursor: pointer;
-}
-
-.saboteur-line.is-off {
-  border-color: var(--bad);
-  border-style: dashed;
-}
-
-.saboteur-line.is-off .form-check-label {
-  text-decoration: line-through;
-  opacity: 0.8;
-}
-
-.saboteur-output .broken {
-  padding: 0 0.25rem;
-  border-radius: 0.25rem;
-  background: var(--bad-soft);
-  color: var(--bad-ink);
-  font-weight: 700;
-}
-
-.saboteur-notes {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0.75rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.saboteur-notes li {
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-  background: var(--bad-bg);
-}
-
-.saboteur-notes li:has(.status--ok) {
-  background: var(--ok-bg);
-}
-
 .recall {
   padding: 0.75rem 1rem;
   border: 2px dashed var(--mint);
@@ -2530,555 +1517,144 @@ pre {
   font-weight: 700;
 }
 
-.pathwalk__line {
+.quick-checks {
+  margin-top: 1rem;
+}
+
+.checklist {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 2px solid var(--indigo);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.checklist__list li {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem;
-  margin: 0.75rem 0;
-  padding: 0.75rem;
-  border-radius: 0.75rem;
-  background: var(--ink);
-  font-family: var(--font-code);
+  gap: 0.5rem;
+  align-items: flex-start;
 }
 
-.pathwalk__seg {
-  min-height: 2.75rem;
-  padding: 0.25rem 0.625rem;
-  border: 2px solid var(--mint);
-  border-radius: 0.5rem;
-  background: transparent;
-  color: var(--white);
-  font-family: var(--font-code);
-  transition: background-color 0.2s, color 0.2s;
+.checklist__list .bi {
+  flex: none;
+  margin-top: 0.3em;
+  color: var(--ok-ink);
 }
 
-.pathwalk__seg:hover,
-.pathwalk__seg.is-on {
-  background: var(--mint);
-  color: var(--ink);
+.checklist code {
+  color: var(--indigo);
 }
 
-.pathwalk__steps {
-  display: grid;
-  gap: 0.375rem;
-  margin: 0;
-  padding-inline-start: 1.5rem;
+.mission__title {
+  font-size: var(--text-h3);
 }
 
-/* Steps keep full contrast; the current step is marked by its background and border, not by fading the others. */
-.pathwalk__steps li {
-  padding: 0.25rem 0.5rem;
-  border: 2px solid transparent;
-  border-radius: 0.5rem;
-  transition: background-color 0.2s, border-color 0.2s;
+.mission {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 2px dashed var(--cyan);
+  border-radius: 1rem;
+  background: rgb(38 183 205 / 10%);
 }
 
-.pathwalk__steps li.is-on {
-  border-color: var(--mint);
-  background: rgb(97 189 175 / 22%);
-  font-weight: 700;
-}
-
-.inspector {
-  display: grid;
-  gap: 0.625rem;
-}
-
-.inspect-line {
+.mission__steps li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
-  min-height: 3rem;
-  padding: 0.625rem 0.875rem;
-  border: 3px solid var(--paper);
-  border-radius: 0.75rem;
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 600;
-  text-align: right;
-  box-shadow: 0 4px 0 rgb(16 15 36 / 55%);
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
+  padding: 0.25rem 0;
 }
 
-.inspect-line__n {
+.mission__n {
   display: grid;
   flex: none;
   place-items: center;
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background: var(--indigo);
-  color: var(--white);
-  font-weight: 800;
-}
-
-.inspect-line:hover {
-  border-color: var(--cyan);
-  background: var(--white);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 0 rgb(16 15 36 / 55%);
-}
-
-.inspect-line:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 rgb(16 15 36 / 55%);
-}
-
-.inspect-line.is-right {
-  border-color: var(--ok-ink);
-  background: var(--ok-soft);
-}
-
-.inspect-line.is-right .inspect-line__n {
-  background: var(--ok-ink);
-}
-
-.inspect-line.is-wrong {
-  border-color: var(--bad-ink);
-  background: var(--bad-soft);
-}
-
-.inspect-line.is-wrong .inspect-line__n {
-  background: var(--bad-ink);
-}
-
-/* ---------- Logbook feedback ---------- */
-.feedback__body {
-  display: inline;
-}
-
-.feedback__list {
-  display: grid;
-  gap: 0.375rem;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.feedback__list li {
-  padding: 0.5rem 0.75rem;
-  border-inline-start: 4px solid;
-  border-radius: 0.5rem;
-}
-
-.feedback__list li.is-right {
-  border-color: var(--ok-ink);
-  background: var(--ok-tint);
-}
-
-.feedback__list li.is-wrong {
-  border-color: var(--bad-ink);
-  background: var(--bad-tint);
-}
-
-.question .form-check.is-right {
-  border: 2px solid var(--ok-ink);
-  background: var(--ok-tint);
-}
-
-.question .form-check.is-wrong {
-  border: 2px solid var(--bad-ink);
-  background: var(--bad-tint);
-}
-
-.optional {
-  font-size: var(--text-min);
-  font-weight: 600;
-  color: var(--indigo);
-}
-
-.thanks {
-  margin: 0;
-  padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
-  background: rgb(38 183 205 / 16%);
+  background: var(--cyan);
   color: var(--ink);
+  font-weight: 700;
+  margin-top: 0.1rem;
+}
+
+.mission__sub {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.125rem;
   font-weight: 700;
 }
 
-/* ---------- Motion-only extras ---------- */
-@media (min-width: 768px) and (min-height: 600px) {
-  .is-motion .descent__breath {
-    display: block;
-    grid-area: 1 / 1;
-    z-index: 1;
-    margin: 0;
-    padding: 0.5rem 1.5rem;
-    border-radius: 2rem;
-    background: rgb(25 24 52 / 55%);
-    color: var(--white);
-    font-size: 1.875rem;
-    font-weight: 800;
-    text-align: center;
-    text-shadow: 0 2px 16px var(--ink);
-    opacity: clamp(0, calc(var(--p, 0) * 4 - 0.4), 1);
-    transform: scale(calc(0.85 + var(--p, 0) * 0.25));
-  }
+.file-legend {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
 }
 
-.is-motion .transcript-btn.is-calling {
-  animation: call 1.1s ease-in-out 3;
+.file-legend > div {
+  display: grid;
+  gap: 0 0.75rem;
+  padding: 0.375rem 0;
+  border-bottom: 1px solid rgb(97 189 175 / 25%);
 }
 
-@keyframes call {
-  0%,
-  100% {
-    box-shadow: 0 4px 0 rgb(16 15 36 / 55%), 0 0 0 0 rgb(97 189 175 / 70%);
-  }
-
-  50% {
-    box-shadow: 0 4px 0 rgb(16 15 36 / 55%), 0 0 0 12px rgb(97 189 175 / 0%);
-    transform: scale(1.04);
-  }
-}
-
-.is-motion .flow.is-playing .flow__step {
-  animation: flow-step 0.6s ease both;
-}
-
-.is-motion .flow.is-playing .flow__step--plugin {
-  animation-delay: 0.6s;
-}
-
-.is-motion .flow.is-playing .flow__step--out {
-  animation-delay: 1.2s;
-}
-
-.is-motion .flow.is-playing .flow__step--plugin .flow__icon {
-  animation: plugin-work 0.9s ease 0.7s;
-}
-
-@keyframes flow-step {
-  0% {
-    border-color: var(--panel-border);
-    transform: translateY(0);
-  }
-
-  50% {
-    border-color: var(--white);
-    box-shadow: 0 0 24px var(--glow);
-    transform: translateY(-6px);
-  }
-
-  100% {
-    border-color: var(--mint);
-    transform: translateY(0);
-  }
-}
-
-@keyframes plugin-work {
-  50% {
-    transform: rotate(-8deg) scale(1.15);
-  }
-}
-
-.is-motion .chat__bubble--typing span {
-  animation: typing 0.9s ease-in-out infinite;
-}
-
-.is-motion .chat__bubble--typing span:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.is-motion .chat__bubble--typing span:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-@keyframes typing {
-  50% {
-    opacity: 1;
-    transform: translateY(-3px);
-  }
-}
-
-.is-motion .cable__wire {
-  animation: wire 0.7s ease-out both;
-}
-
-@keyframes wire {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-/* The card squeezes shut, swaps faces, and opens again (2D, works in every browser). */
-.is-motion .flip__inner {
-  transition: transform 0.22s ease-in;
-}
-
-.is-motion .flip.is-turning .flip__inner {
-  transform: scaleX(0);
-}
-
-.is-motion .depth-hud__bubble {
-  animation: hud-bubble 2.6s ease-in infinite;
-}
-
-.is-motion .depth-hud__bubble--2 {
-  animation-delay: 1.3s;
-}
-
-@keyframes hud-bubble {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-
-  20% {
-    opacity: 0.9;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-2.5rem);
-  }
-}
-
-/* Inline code inside dark panels uses the unit's mint instead of Bootstrap pink. */
-.panel code {
+.file-legend dt code {
   color: var(--mint);
 }
 
-/* Sorting practice: one compact card per file, green when in place, red when not. */
-.wreck__details li {
-  padding: 0.625rem 0.875rem;
-  border-inline-start: 4px solid;
-  border-radius: 0.5rem;
-}
-
-.wreck__details li.is-right {
-  border-color: var(--ok);
-  background: var(--ok-bg);
-}
-
-.wreck__details li.is-wrong {
-  border-color: var(--bad);
-  background: var(--bad-bg);
-}
-
-.wreck__details .wreck__file {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
+.file-legend dd {
   margin: 0;
-  font-weight: 700;
 }
 
-/* Depth gauge over the white form: blue rail and diver so they stay visible. */
-.depth-hud.is-light .depth-hud__rail {
-  background: var(--blue);
+.names-story {
+  margin-bottom: 0.75rem;
 }
 
-.depth-hud.is-light .depth-hud__diver {
-  filter: none;
+.file-legend-box {
+  margin-top: 0.5rem;
 }
 
-.depth-hud.is-light .diver__suit {
-  fill: var(--blue);
-  stroke: var(--indigo);
-}
-
-.depth-hud.is-light .diver__fin,
-.depth-hud.is-light .diver__mask {
-  fill: var(--indigo);
-}
-
-.depth-hud.is-light .depth-hud__bubble {
-  border-color: var(--blue);
-}
-
-/* Links on the white form background need a dark colour to keep 4.5:1 contrast. */
-.logbook a {
-  color: var(--indigo);
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-/* ---------- Closing chain: how the parts work together ---------- */
-.feedback__link {
-  margin: 0.5rem 0 0;
-  padding: 0.5rem 0.75rem;
-  border-inline-start: 4px solid var(--blue);
-  border-radius: 0.5rem;
-  background: var(--paper);
-}
-
-.chain__title {
-  margin-top: 1.5rem;
-}
-
-.chain {
-  display: grid;
-  gap: 0.375rem;
-  margin: 0.75rem 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: chain;
-}
-
-.chain li {
-  position: relative;
-  padding: 0.5rem 0.75rem;
-  padding-inline-start: 2.75rem;
-  counter-increment: chain;
-  border: 0;
-  border-radius: 1rem;
-  background: var(--paper);
-  box-shadow: 0 1px 2px rgb(25 24 52 / 6%);
-}
-
-.chain li::before {
-  content: counter(chain);
-  position: absolute;
-  inset-inline-start: 0.625rem;
-  top: 50%;
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: var(--grad-cta);
-  color: var(--white);
-  font-size: var(--text-min);
-  font-weight: 700;
-  transform: translateY(-50%);
-}
-
-.chain li + li::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: 1.3rem;
-  top: -0.5rem;
-  height: 0.5rem;
-  border-inline-start: 2px solid var(--indigo);
-}
-
-.chain__note {
+.file-legend-box .file-legend {
   margin-top: 0.75rem;
-  font-weight: 700;
 }
 
-/* ==========================================================================
-   Learning tracks, glossary and text size (client follow-up).
-   Built from the same tokens, buttons and green/red feedback as the rest of the unit.
-   ========================================================================== */
-
-/* ---------- Text size: normal / medium / large ----------
-   Every size in this file is in rem, so changing the root size scales all the text.
-   At normal size the design guide's 16–30px range holds; the larger levels exceed it on purpose (WCAG 1.4.4). */
-/* Proportional on every screen: up to 1440px wide the root size is the browser's (16px by default);
-   beyond it, the root grows with the screen (1.111vw = 16px at 1440px), so a large monitor or a TV
-   shows the same layout, just bigger, instead of a narrow column in a sea of empty space. Every size
-   is in rem, so text, spacing and column widths all grow together. Capped at 160%. */
-html[data-text-size="medium"] {
-  font-size: clamp(118.75%, 1.3194vw, 190%);
+.file-legend-box + .file-legend-box {
+  margin-top: 0.625rem;
 }
 
-html[data-text-size="large"] {
-  font-size: clamp(137.5%, 1.5278vw, 220%);
+.file-legend-box .names-story {
+  margin: 0.75rem 0 0;
 }
 
-/* The top-bar tools and the depth gauge are drawn in px on purpose (they keep one size at every text
-   level), so on wide screens they grow by zoom, in steps that follow the same 1440px base. */
-@media (min-width: 1600px) {
-  :root {
-    --wide-zoom: 1.11;
-  }
+/* Folder trees written as code: one folder or file per line, each level further in.
+   Shared by the cable tracer, the broken-path check and the refresh form (their own classes add the frame). */
+.code-tree {
+  font-family: var(--font-code);
+  font-size: var(--text-min);
+  list-style: none;
+  text-align: left;
 }
 
-@media (min-width: 1800px) {
-  :root {
-    --wide-zoom: 1.25;
-  }
+.code-tree li {
+  margin-bottom: 0.25rem;
 }
 
-@media (min-width: 2000px) {
-  :root {
-    --wide-zoom: 1.39;
-  }
+.code-tree .l1 {
+  margin-left: 1.25rem;
 }
 
-@media (min-width: 2200px) {
-  :root {
-    --wide-zoom: 1.53;
-  }
+.code-tree .l2 {
+  margin-left: 2.5rem;
 }
 
-@media (min-width: 2304px) {
-  :root {
-    --wide-zoom: 1.6;
-  }
+.code-tree span {
+  display: inline-block;
+  margin: 0.125rem 0.25rem;
+  padding: 0 0.375rem;
+  border-radius: 0.25rem;
+  background: rgb(255 255 255 / 12%);
 }
 
-.nav-tools,
-.depth-hud {
-  zoom: var(--wide-zoom);
-}
+/* ---------- Glossary: terms in the text and the side panel ---------- */
 
-/* ---------- Track visibility ----------
-   data-track-only lists the states an element belongs to: "first", "refresh" or "none" (before a choice).
-   Without JavaScript the first track shows, as the unit did before. */
-html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-only~="none"]),
-.js:not([data-track]) [data-track-only]:not([data-track-only~="none"]),
-[data-track="first"] [data-track-only]:not([data-track-only~="first"]),
-[data-track="refresh"] [data-track-only]:not([data-track-only~="refresh"]) {
-  display: none !important;
-}
-
-/* Until a track is chosen, only the opening (greeting + picker) is shown. */
-.js:not([data-track]) main,
-.js:not([data-track]) .depth-hud {
-  display: none !important;
-}
-
-/* ---------- Top bar tools ---------- */
-
-/* The three letters grow in fixed steps, so each button shows its own size whatever the current level. */
-
-.text-size__btn:hover {
-  background: rgb(97 189 175 / 22%);
-}
-
-.text-size__btn[aria-pressed="true"] {
-  background: var(--mint);
-  color: var(--ink);
-  box-shadow: 0 2px 0 rgb(16 15 36 / 55%);
-}
-
-/* Before a track is chosen nothing below is visible, so no menu item is "current". */
-.js:not([data-track]) .site-nav .nav-link.active {
-  background: none;
-  box-shadow: none;
-  font-weight: 600;
-}
-
-.js:not([data-track]) .site-nav .nav-link.active::after {
-  display: none;
-}
-
-.site-nav .collapse .btn + .btn,
-.site-nav .collapse .track-chip + .btn {
-  margin-inline-start: 0;
-}
-
-@media (max-width: 575.98px) {
-  .site-nav__name {
-    display: none;
-  }
-}
-
-/* Large text: the brand name gives its place to the tools on mid-size screens too. */
-@media (max-width: 1199.98px) {
-  [data-text-size="large"] .site-nav__name,
-  [data-text-size="medium"] .site-nav__name {
-    display: none;
-  }
-}
-
-/* ---------- Glossary terms (toggletip) ---------- */
 .term {
   position: relative;
   display: inline;
@@ -3204,7 +1780,6 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   height: 1.25rem;
 }
 
-/* ---------- Glossary panel ---------- */
 .glossary {
   --bs-offcanvas-width: min(26rem, 100vw);
   --bs-offcanvas-bg: var(--paper);
@@ -3256,587 +1831,23 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   color: var(--indigo);
 }
 
-/* ---------- Refresh: quick checks and recaps ---------- */
-.quick-checks {
-  margin-top: 1rem;
+/* ---------- Popups (Bootstrap modals) ---------- */
+
+.modal {
+  --bs-modal-color: var(--ink);
+  --bs-modal-bg: var(--white);
 }
 
-/* ---------- Refresh: inspecting an existing arrangement ---------- */
-.audit__story {
-  margin-bottom: 0.75rem;
-  font-size: 1.125rem;
+.modal-title {
+  font-size: var(--text-h3);
 }
 
-.audit-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 0.75rem;
-  padding: 0;
-  list-style: none;
-}
-
-.audit-steps__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.375rem 0.875rem 0.375rem 0.5rem;
-  border: 2px solid rgb(255 255 255 / 40%);
-  border-radius: 2rem;
-  font-weight: 600;
-}
-
-.audit-steps__n {
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 18%);
-  font-weight: 700;
-}
-
-.audit-steps__item.is-current {
-  border-color: var(--cyan);
-  background: rgb(38 183 205 / 18%);
-}
-
-.audit-steps__item.is-current .audit-steps__n {
-  background: var(--cyan);
-  color: var(--ink);
-}
-
-.audit-steps__item.is-done {
-  border-color: var(--ok);
-}
-
-.audit-steps__item.is-done .audit-steps__n {
-  background: var(--ok);
-  color: var(--ink);
-}
-
-/* In step 2 the finished step 1 is a button back to it: the whole pill is the button. */
-.audit-steps__item:has(.audit-steps__back) {
-  padding: 0;
-}
-
-.audit-steps__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.375rem 0.875rem 0.375rem 0.5rem;
-  border: 0;
-  border-radius: 2rem;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.audit-steps__back:hover,
-.audit-steps__back:focus-visible {
-  background: rgb(255 255 255 / 12%);
-}
-
-.audit-steps__back:active {
-  transform: translateY(1px);
-}
-
-.wreck--full {
-  grid-template-columns: minmax(0, 1fr) !important;
-}
-
-.file-chip--spot {
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.file-chip--spot:hover {
-  background: var(--white);
-  border-color: var(--cyan);
-}
-
-.file-chip__flag {
-  display: none;
-  align-items: center;
-  gap: 0.25rem;
-  margin-inline-start: 0.25rem;
-  padding: 0.125rem 0.5rem;
-  border-radius: 1rem;
-  background: var(--signal);
-  color: var(--ink);
-  font-family: var(--font-base);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.file-chip__flag .bi {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
-.file-chip.is-flagged .file-chip__flag {
-  display: inline-flex;
-}
-
-/* A file the learner marked: light-blue fill, so the choice stands out from the files left unmarked. */
-.file-chip--spot.is-flagged,
-.file-chip--spot.is-flagged:hover {
-  border-color: var(--pick-ink);
-  background: var(--pick-tint);
-  box-shadow: 0 0 0 2px var(--pick-ink);
-}
-
-/* ---------- Refresh: where does the path break? ---------- */
-.pathbreak__tree {
-  margin: 0 0 0.75rem;
-  padding: 0.75rem;
-  border: 1px dashed var(--panel-border);
-  border-radius: 0.75rem;
-  font-family: var(--font-code);
-  font-size: var(--text-min);
-  list-style: none;
-  text-align: left;
-}
-
-.pathbreak__tree li {
-  margin-bottom: 0.25rem;
-}
-
-.pathbreak__tree .l1 {
-  margin-left: 1.25rem;
-}
-
-.pathbreak__tree span {
-  display: inline-block;
-  margin: 0.125rem 0.25rem;
-  padding: 0 0.375rem;
-  border-radius: 0.25rem;
-  background: rgb(255 255 255 / 12%);
-}
-
-.pathbreak__tree .pathbreak__empty {
-  background: none;
-  color: var(--signal);
-  font-family: var(--font-base);
-  font-weight: 700;
-}
-
-/* ---------- Refresh form ---------- */
-.match__file--symptom {
-  font-size: 1.25rem;
-  line-height: 1.4;
-}
-
-.match__symptom {
-  font-weight: 600;
-}
-
-.mini-tree {
-  margin: 0 0 1rem;
-  padding: 0.875rem 1rem;
-  border-radius: 0.75rem;
-  background: var(--ink);
-  color: var(--white);
-  font-family: var(--font-code);
-  font-size: var(--text-min);
-  list-style: none;
-  text-align: left;
-}
-
-.mini-tree li {
-  margin-bottom: 0.25rem;
-}
-
-.mini-tree .l1 {
-  margin-left: 1.25rem;
-}
-
-.mini-tree .l2 {
-  margin-left: 2.5rem;
-}
-
-.mini-tree span {
-  display: inline-block;
-  margin: 0.125rem 0.25rem;
-  padding: 0 0.375rem;
-  border-radius: 0.25rem;
-  background: rgb(255 255 255 / 14%);
-  color: var(--mint);
-}
-
-.pick-options .form-check-label {
-  font-family: var(--font-code);
-  text-align: right;
-}
-
-/* ---------- Summary checklist (refresh) ---------- */
-.checklist {
-  margin-top: 1.5rem;
-  padding: 1.25rem;
-  border: 2px solid var(--indigo);
-  border-radius: var(--radius);
-  background: var(--white);
-}
-
-.checklist__list {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.checklist__list li {
-  display: flex;
-  gap: 0.5rem;
-  align-items: flex-start;
-}
-
-.checklist__list .bi {
-  flex: none;
-  margin-top: 0.3em;
-  color: var(--ok-ink);
-}
-
-.checklist code {
-  color: var(--indigo);
-}
-
-/* ---------- Track switch warning ---------- */
 .modal-title__warn {
   width: 1.5rem;
   height: 1.5rem;
   color: var(--partial-ink);
 }
 
-/* File names inside answer buttons and checked rows take the button's own text colour (contrast on light, green and red). */
-.option-btn .fname,
-.option-btn code,
-.quick-check legend .fname {
-  color: inherit;
-}
-
-.quick-check legend .fname {
-  font-size: inherit;
-  color: var(--mint);
-}
-
-/* The top bar is interface, not reading text: its controls keep a fixed size at every text level,
-   so the bar stays one row on a phone. (Browser zoom still scales it.) The menu items themselves grow. */
-.site-nav .navbar-brand .logo-mark {
-  width: 32px;
-  height: 32px;
-}
-
-.nav-tools {
-  display: flex;
-  align-items: center;
-  margin-inline-start: auto;
-  gap: 8px;
-  margin-inline-end: 8px;
-}
-
-.text-size {
-  display: inline-flex;
-  align-items: stretch;
-  border: 1px solid rgb(255 255 255 / 55%);
-  border-radius: 2rem;
-  direction: rtl;
-  padding: 3px;
-}
-
-.text-size__btn {
-  display: inline-grid;
-  place-items: center;
-  border: 0;
-  border-radius: 2rem;
-  background: transparent;
-  color: var(--white);
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  min-width: 44px;
-  min-height: 40px;
-  padding: 0 6px;
-}
-
-.text-size__btn--normal {
-  font-size: 14px;
-}
-.text-size__btn--medium {
-  font-size: 17px;
-}
-.text-size__btn--large {
-  font-size: 21px;
-}
-
-/* The bar spans the full window width, so the logo sits at the right edge and the menu gets the room. */
-.site-nav > .container-xxl {
-  max-width: none;
-  padding-inline: 12px;
-}
-
-.site-nav .navbar-brand {
-  font-weight: 700;
-  margin-inline-end: 8px;
-  padding-block: 0;
-}
-
-/* The unit name is the logo: two short lines next to the mark. */
-.site-nav__name > span {
-  display: block;
-  text-align: center;
-  font-size: 1rem;
-  line-height: 1.15;
-}
-
-@media (max-width: 359.98px) {
-  .text-size__btn {
-    min-width: 36px;
-  }
-
-  .nav-tools {
-    gap: 6px;
-    margin-inline-end: 6px;
-  }
-}
-
-/* ==========================================================================
-   Top-bar tools, refresh-track checks, switch popup and form summary.
-   ========================================================================== */
-
-/* ---------- Top bar: icon buttons, centred menu ---------- */
-.nav-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 50%;
-}
-
-.nav-icon .bi {
-  width: 20px;
-  height: 20px;
-}
-
-.nav-tools__wide {
-  display: none;
-}
-
-.track-chip {
-  margin-block: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 6px 14px;
-  border-radius: 2rem;
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.site-nav__menu-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-block: 8px 12px;
-}
-
-.site-nav__menu-tools .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  border-radius: 2rem;
-}
-
-@media (min-width: 768px) {
-  .nav-tools__wide {
-    display: contents;
-  }
-
-  .site-nav__menu-tools {
-    display: none;
-  }
-}
-
-.site-nav__links {
-  gap: 4px;
-}
-
-/* When the full menu fits in one row (js/ui/menu-fit.js adds .navbar-expand), the links sit together in the
-   middle of the bar, a little closer to each other than to the brand and the tools.
-   When it does not fit, it folds behind the menu button. */
-.site-nav.navbar-expand .nav-tools {
-  order: 3;
-  margin-inline: 0.75rem 0;
-}
-
-.site-nav.navbar-expand .navbar-collapse {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.site-nav.navbar-expand .site-nav__links {
-  flex: 1 1 auto;
-  /* "safe": if the links ever get wider than the bar they overflow on one side only, so menu-fit.js sees it and folds the menu. */
-  justify-content: safe center;
-  /* The gap does not grow with the text size (the links do), so larger text still fits in one row. */
-  gap: calc(40px * var(--wide-zoom));
-  padding-inline: 1rem;
-}
-
-/* Middle step before folding: the links come closer so the full menu still fits in one row. */
-.site-nav.navbar-expand.is-tight .site-nav__links {
-  gap: calc(16px * var(--wide-zoom));
-  padding-inline: 0;
-}
-
-/* ---------- 60 m → 80 m: the two sub-folders hang from the section above ---------- */
-.stop--branches {
-  padding-bottom: 0;
-}
-
-.branch-cue {
-  margin: 1rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px dashed var(--panel-border);
-  color: var(--mint);
-  font-weight: 600;
-}
-
-.siblings {
-  position: relative;
-  padding-block: 2.5rem clamp(2rem, 8vh, 5rem);
-}
-
-.siblings__track {
-  display: grid;
-  gap: 1.25rem;
-  position: relative;
-}
-
-/* A fork: one line down from the panel above, splitting to both folders. */
-.siblings__track::before {
-  content: "";
-  position: absolute;
-  top: -2.5rem;
-  right: 50%;
-  width: 0;
-  height: 2.5rem;
-  border-right: 3px dashed var(--mint);
-}
-
-@media (min-width: 768px) {
-  .siblings__track::before {
-    top: -2.5rem;
-    right: 25%;
-    left: 25%;
-    width: auto;
-    height: 1.25rem;
-    border: 3px dashed var(--mint);
-    border-bottom: 0;
-    border-radius: 0.75rem 0.75rem 0 0;
-  }
-
-  .siblings__track::after {
-    content: "";
-    position: absolute;
-    top: -3.75rem;
-    left: 50%;
-    height: 1.25rem;
-    border-left: 3px dashed var(--mint);
-  }
-}
-
-/* ---------- Refresh: mission card in the example ---------- */
-
-.mission__title {
-  font-size: var(--text-h3);
-}
-
-.mission__steps {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* ---------- Refresh: output check ---------- */
-.output-audit {
-  display: grid;
-  gap: 0.75rem;
-}
-
-/* The "לתיקון" tag sits beside the text, in its own column, so it never covers a line. */
-.output-card {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  width: 100%;
-  padding: 0.875rem 1rem;
-  border: 2px solid var(--mint);
-  border-radius: 0.75rem;
-  background: var(--paper);
-  color: var(--ink);
-  text-align: start;
-  box-shadow: 0 3px 0 rgb(16 15 36 / 55%);
-  cursor: pointer;
-}
-
-.output-card:hover {
-  border-color: var(--cyan);
-  background: var(--white);
-}
-
-.output-card__lines {
-  display: grid;
-  flex: 1 1 auto;
-  min-width: 0;
-  gap: 0.125rem;
-}
-
-.output-card__q {
-  font-weight: 700;
-}
-
-.output-card__flag {
-  flex: none;
-  margin-inline-start: 0;
-  white-space: nowrap;
-}
-
-.output-card.is-flagged {
-  border-style: dashed;
-  border-color: var(--signal);
-  box-shadow: 0 0 0 2px var(--signal);
-}
-
-.output-card.is-flagged .output-card__flag {
-  display: inline-flex;
-}
-
-.output-card.is-right {
-  border-color: var(--ok);
-  box-shadow: 0 0 0 3px var(--ok);
-}
-
-.output-card.is-wrong {
-  border-color: var(--bad);
-  box-shadow: 0 0 0 3px var(--bad);
-}
-
-.checks .stop__panel h3 {
-  margin-bottom: 0.75rem;
-}
-
-/* ---------- Switch popup ---------- */
 .switch-preview {
   margin-bottom: 1rem;
   padding: 0.875rem 1rem;
@@ -3878,548 +1889,130 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   margin-top: 0.2em;
 }
 
-/* ---------- Form ---------- */
-.logbook__lead {
-  max-width: 48rem;
-  font-size: 1.25rem;
-}
+/* ---------- Screen sizes and preferences (one block per breakpoint) ---------- */
 
-/* A right answer in a dropdown or number field turns green, like the rest. A wrong one stays neutral. */
-.logbook .form-select.is-valid,
-.logbook .form-control.is-valid {
-  border: 2px solid var(--ok-ink);
-  background-color: var(--ok-tint);
-  --bs-form-valid-border-color: var(--ok-ink);
-}
-
-.logbook .form-select.is-valid:focus,
-.logbook .form-control.is-valid:focus {
-  box-shadow: 0 0 0 0.25rem rgb(22 101 52 / 25%);
-}
-
-
-/* ==========================================================================
-   Track picker, sorting-check stages, quick checks and form colours.
-   ========================================================================== */
-
-/* ---------- Top bar icon buttons: same outline style as the text-size pill ---------- */
-.site-nav .nav-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  min-width: 46px;
-  height: 46px;
-  min-height: 46px;
-  padding: 0;
-  border: 1px solid rgb(255 255 255 / 55%);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--white);
-}
-
-.site-nav .nav-icon .bi {
-  width: 20px;
-  height: 20px;
-  margin: 0;
-}
-
-.site-nav .nav-icon:hover,
-.site-nav .nav-icon:focus-visible {
-  border-color: var(--mint);
-  background: rgb(97 189 175 / 22%);
-  color: var(--white);
-}
-
-.site-nav .nav-icon[aria-pressed="true"] {
-  border-color: var(--mint);
-  background: var(--mint);
-  color: var(--ink);
-}
-
-/* Like the other top-bar controls, a fixed height at every text size (keeps the bar one row). */
-.site-nav .track-chip {
-  min-height: 44px;
-}
-
-.site-nav .track-chip:hover {
-  border-color: var(--mint);
-  background: rgb(97 189 175 / 22%);
-  color: var(--white);
-}
-
-/* ---------- Opening: two track cards, side by side ---------- */
-
-.track-picker:focus {
-  outline: none;
-}
-
-.track-picker__options {
-  display: grid;
-  gap: 1.25rem;
-}
-
-@media (min-width: 768px) {
-  .track-picker__options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 1200px) {
+  /* Keep content clear of the depth gauge on wide screens. The gauge has a fixed size,
+     so its space is fixed too: bigger text never squeezes the content column. */
+  main .container-xxl {
+    padding-inline-end: calc(272px * var(--wide-zoom));
   }
 }
 
-
-.track-card--refresh::before {
-  background: radial-gradient(circle, rgb(97 189 175 / 40%), transparent 65%);
+@media (min-width: 1400px) {
+  /* The page width grows with the text size (82.5rem = Bootstrap's 1320px at normal size),
+     so larger text gets a wider content area and the line length stays the same. */
+  .container-xxl {
+    max-width: 82.5rem;
+  }
 }
 
-.is-motion .track-card {
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-}
-
-/* Hover keeps the dark card (text stays readable) and lifts it with a glow. */
-
-.track-card:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 4px;
-}
-
-.track-card--refresh .track-card__icon {
-  background: var(--mint);
-}
-
-.track-card--refresh .track-card__cta {
-  background: var(--mint);
-}
-
-.track-card:hover .track-card__cta {
-  background: var(--white);
-}
-
-.is-motion .track-card:hover .track-card__cta .bi {
-  animation: dip 0.9s ease-in-out infinite;
-}
-
-@keyframes dip {
-  50% { transform: translateY(4px); }
-}
-
-.track-card[aria-pressed="true"] {
-  border-color: var(--mint);
-  box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--cyan), 0 16px 36px rgb(25 24 52 / 30%);
-}
-
-.track-card:disabled {
-  cursor: default;
-  transform: none;
-}
-
-.is-locked .track-card:not([aria-pressed="true"]) {
-  opacity: 0.55;
-}
-
-/* ---------- Refresh intro: plain numbered steps (not buttons) and a file legend ---------- */
-.mission {
-  margin-top: 1.5rem;
-  padding: 1.25rem;
-  border: 2px solid var(--cyan);
-  border-radius: 1rem;
-  background: rgb(38 183 205 / 10%);
-  border-style: dashed;
-}
-
-.mission__steps li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.25rem 0;
-}
-
-.mission__n {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: var(--cyan);
-  color: var(--ink);
-  font-weight: 700;
-  margin-top: 0.1rem;
-}
-
-.mission__sub {
-  margin: 1.25rem 0 0.5rem;
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
-.file-legend {
-  display: grid;
-  gap: 0.375rem;
-  margin: 0;
-}
-
-.file-legend > div {
-  display: grid;
-  gap: 0 0.75rem;
-  padding: 0.375rem 0;
-  border-bottom: 1px solid rgb(97 189 175 / 25%);
+@media (min-width: 576px) {
+  /* Bootstrap gives the dialog a fixed 500px. In rem it grows with the text (and with large screens),
+     so the buttons keep their place side by side instead of wrapping under each other. */
+  .modal {
+    --bs-modal-width: 31.25rem;
+    --bs-modal-margin: 1.75rem;
+  }
 }
 
 @media (min-width: 768px) {
+  .siblings__track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .siblings__track::before {
+    top: -2.5rem;
+    right: 25%;
+    left: 25%;
+    width: auto;
+    height: 1.25rem;
+    border: 3px dashed var(--mint);
+    border-bottom: 0;
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+
+  .siblings__track::after {
+    content: "";
+    position: absolute;
+    top: -3.75rem;
+    left: 50%;
+    height: 1.25rem;
+    border-left: 3px dashed var(--mint);
+  }
+
+  .track-picker__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The track button moves from the folded menu into the bar (the menu copy hides with Bootstrap's d-md-none). */
+  .nav-tools__wide {
+    display: contents;
+  }
+
+  .flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
+  }
+
+  /* RTL: the flow runs right to left, so the arrow sits in the gap to the right of each later step. */
+  .flow__step + .flow__step::before {
+    content: "\2190";
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 1.5rem);
+    color: var(--mint);
+    font-size: 1.875rem;
+    font-weight: 800;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+  }
+
   .file-legend > div {
     grid-template-columns: minmax(11rem, auto) 1fr;
   }
 }
 
-.file-legend dt code {
-  color: var(--mint);
+@media (min-width: 1600px) {
+  /* The top-bar tools and the depth gauge are drawn in px on purpose (they keep one size at every text
+     level), so on wide screens they grow by zoom, in steps that follow the same 1440px base. */
+  :root {
+    --wide-zoom: 1.11;
+  }
 }
 
-.file-legend dd {
-  margin: 0;
+@media (min-width: 1800px) {
+  :root {
+    --wide-zoom: 1.25;
+  }
 }
 
-/* ---------- Sorting check: a clear "step X of 2" header ---------- */
-.stage-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  margin: 1rem 0 0.75rem;
-  padding: 0.75rem 1rem;
-  border: 2px solid var(--cyan);
-  border-radius: 1rem;
-  background: rgb(38 183 205 / 12%);
+@media (min-width: 2000px) {
+  :root {
+    --wide-zoom: 1.39;
+  }
 }
 
-.stage-head .audit-steps {
-  margin: 0;
+@media (min-width: 2200px) {
+  :root {
+    --wide-zoom: 1.53;
+  }
 }
 
-.stage-head__title {
-  margin: 0;
-  font-size: var(--text-h3);
+@media (min-width: 2304px) {
+  :root {
+    --wide-zoom: 1.6;
+  }
 }
 
-.stage-head__title:focus {
-  outline: none;
-}
-
-.file-chip--spot[aria-disabled="true"] {
-  cursor: default;
-}
-
-/* ---------- Refresh quick checks: answer cards that clearly ask for a tap ---------- */
-.quick-check {
-  margin-top: 1rem;
-  padding: 1rem 1.25rem;
-  border: 2px solid var(--mint);
-  border-radius: 1rem;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.quick-check legend {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.625rem;
-  color: var(--ink);
-  font-size: 1.125rem;
-}
-
-.quick-check legend .fname,
-.quick-check .fname {
-  color: var(--indigo);
-}
-
-.quick-check__n {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 1.875rem;
-  height: 1.875rem;
-  border-radius: 50%;
-  background: var(--indigo);
-  color: var(--white);
-  font-size: var(--text-min);
-}
-
-.quick-check__hint {
-  margin: 0 0 0.5rem;
-  color: var(--indigo);
-  font-size: var(--text-min);
-  font-weight: 600;
-}
-
-.quick-check .lens-ring__options {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.5rem;
-}
-
-.quick-check .option-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  width: 100%;
-  border-color: var(--indigo);
-  background: var(--white);
-  color: var(--ink);
-  text-align: start;
-  box-shadow: 0 3px 0 rgb(43 44 104 / 35%);
-}
-
-.quick-check .option-btn:hover {
-  border-color: var(--cyan);
-  background: rgb(38 183 205 / 12%);
-}
-
-/* A radio circle on every answer: the row is clearly something to tap. */
-.quick-check .btn-check + .option-btn::before {
-  content: "";
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin: 0;
-  border: 2px solid var(--indigo);
-  border-radius: 50%;
-  font-size: 0.75rem;
-  line-height: 1;
-}
-
-.quick-check.is-right .btn-check:checked + .option-btn,
-.quick-check.is-wrong .btn-check:checked + .option-btn {
-  color: var(--ink);
-}
-
-.quick-check .status--ok { color: var(--ok-ink); }
-.quick-check .status--bad { color: var(--bad-ink); }
-
-.quick-check.is-right .choice-feedback {
-  background: var(--ok-tint);
-}
-
-.quick-check.is-wrong .choice-feedback {
-  background: var(--bad-tint);
-}
-
-/* ---------- Output check: the two rules and the template ---------- */
-.output-rules {
-  margin-block: 1rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--panel-border);
-  border-radius: 1rem;
-  background: rgb(43 44 104 / 55%);
-}
-
-.output-rules__title {
-  margin-bottom: 0.5rem;
-  font-weight: 700;
-}
-
-.output-rules__grid {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.output-rules__rule p {
-  margin-bottom: 0.5rem;
-}
-
-.template-box {
-  margin: 0;
-  padding: 0.75rem 1rem 0.75rem 1rem;
-  padding-inline-start: 2rem;
-  border: 2px dashed var(--mint);
-  border-radius: 0.75rem;
-  background: var(--ink);
-  font-size: var(--text-min);
-}
-
-/* ---------- First-track form: a wrong dropdown/number answer turns red ---------- */
-.logbook .form-select.is-wrong-answer,
-.logbook .form-control.is-wrong-answer {
-  border: 2px solid var(--bad-ink);
-  background-color: var(--bad-tint);
-}
-
-/* After the identification check the result colour wins on the frame; a marked file keeps its light-blue fill,
-   and every file gets a solid round ✓ (right call) or ✗ (wrong call). Dark green and red keep at least 5:1
-   against the light-blue fill and the page, and the white mark inside keeps over 6:1. */
-.file-chip--spot.is-right,
-.file-chip--spot.is-flagged.is-right {
-  border: 2px solid var(--ok-ink);
-  box-shadow: 0 0 0 2px var(--ok-ink);
-}
-
-.file-chip--spot.is-wrong,
-.file-chip--spot.is-flagged.is-wrong {
-  border: 2px dashed var(--bad-ink);
-  box-shadow: 0 0 0 2px var(--bad-ink);
-}
-
-.file-chip--spot.is-right::before,
-.file-chip--spot.is-wrong::before {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: var(--ok-ink);
-  color: var(--white);
-  line-height: 1;
-}
-
-.file-chip--spot.is-wrong::before {
-  background: var(--bad-ink);
-}
-
-/* A floated legend sits inside the card instead of on its border line. */
-.quick-check > legend {
-  float: right;
-  width: 100%;
-  margin-bottom: 0.5rem;
-  padding: 0;
-}
-
-.quick-check > legend + * {
-  clear: both;
-}
-
-.stage-head__title:focus-visible {
-  outline: none;
-  box-shadow: none;
-}
-
-/* ---------- Opening fits one screen before a track is chosen ----------
-   The bottom padding clears the wave's highest point (10% into the band), so the note under the cards never touches it. */
-.js:not([data-track]) .surface {
-  min-height: 100svh;
-  padding-block: calc(var(--nav-height) + 0.75rem) calc(var(--wave-band) * 0.9 + 0.75rem);
-}
-
-.surface .row {
-  --bs-gutter-y: 0.75rem;
-}
-
-.surface h1 {
-  margin-bottom: 0.25rem;
-}
-
-.surface .lead-text {
-  margin-block: 0.25rem 0;
-}
-
-.surface .learner-greeting {
-  margin-bottom: 0.25rem;
-}
-
-.surface .lms-notice {
-  margin-bottom: 0.5rem;
-  padding: 0.5rem 0.875rem;
-}
-
-.surface .hero-art {
-  max-height: 13rem;
-}
-
-.track-picker {
-  margin-top: 0;
-}
-
-.track-picker__legend {
-  color: var(--ink);
-  font-weight: 700;
-  margin-bottom: 0.75rem;
-  font-size: 1.375rem;
-}
-
-.track-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-  margin: 0;
-  overflow: hidden;
-  color: var(--white);
-  text-align: start;
-  cursor: pointer;
-  padding: 1.125rem 1.25rem;
-  gap: 0.25rem;
-  border: 0;
-  border-radius: 1.75rem;
-  /* The diver stands in the card's bottom corner; this keeps every line of text beside it, not under it. */
-  --diver-room: 3.5rem;
-  background: radial-gradient(120% 90% at 100% 0%, rgb(38 183 205 / 35%), transparent 60%),
-    linear-gradient(160deg, #23245a, #191834);
-  box-shadow: 0 24px 50px -22px rgb(25 24 52 / 70%);
-}
-
-.track-card__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  margin-bottom: 0.25rem;
-}
-
-.track-card__icon {
-  display: grid;
-  place-items: center;
-  color: var(--ink);
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 1rem;
-  background: var(--grad-accent);
-}
-
-.track-card__icon .bi {
-  width: 1.625rem;
-  height: 1.625rem;
-}
-
-.track-card__title {
-  line-height: 1.2;
-  font-size: 1.5rem;
-}
-
-.track-card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 2rem;
-  background: var(--grad-accent);
-  color: var(--ink);
-  font-weight: 700;
-  margin-top: 0.5rem;
-  padding: 0.5rem 1.125rem;
-}
-
-/* Room for the diver: text and the call to action never run into its corner, at every text size. */
-.track-card__kicker,
-.track-card__title,
-.track-card__desc,
-.track-card__cta {
-  margin-inline-end: var(--diver-room);
-}
-
-.track-picker__note {
-  margin: 0.875rem 0 0;
-  color: var(--indigo);
-  font-size: var(--text-min);
-  font-weight: 600;
-  margin-top: 0.625rem;
-}
-
-/* Phones: a compact card (who it is for, the name, the time and the button); the description returns on wider screens. */
 @media (max-width: 575.98px) {
-  .track-card__desc {
-    display: none;
+  /* Nested boxes: thinner padding, so the text inside keeps most of the screen width. */
+  .panel {
+    padding: 1rem;
   }
 
+  /* Phones: a compact card (who it is for, the name, the time and the button); the description
+     (hidden by Bootstrap's d-none d-sm-block) returns on wider screens. */
   .track-card {
     padding: 1rem;
   }
@@ -4436,127 +2029,7 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   .surface h1 {
     font-size: 1.5rem;
   }
-}
 
-/* Short screens (laptops): tighter spacing so the two cards stay in view. */
-@media (max-height: 760px) and (min-width: 992px) {
-  .surface .hero-art {
-    max-height: 10rem;
-  }
-
-  .track-card__desc {
-    font-size: 0.9375rem;
-  }
-}
-
-/* ---------- Refresh intro: names story and folded file roles ---------- */
-.names-story {
-  margin-bottom: 0.75rem;
-}
-
-.file-legend-box {
-  margin-top: 0.5rem;
-}
-
-.file-legend-box summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.25rem 0.875rem;
-  border: 2px solid var(--mint);
-  border-radius: 2rem;
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
-}
-
-.file-legend-box summary::-webkit-details-marker {
-  display: none;
-}
-
-.file-legend-box summary:hover {
-  background: rgb(97 189 175 / 22%);
-}
-
-.file-legend-box[open] summary .bi {
-  transform: rotate(180deg);
-}
-
-.file-legend-box .file-legend {
-  margin-top: 0.75rem;
-}
-
-/* ---------- Paths check ---------- */
-.pathbreak__line {
-  margin: 0.75rem 0;
-  padding: 0.75rem;
-  border-radius: 0.75rem;
-  background: var(--ink);
-  font-family: var(--font-code);
-  overflow-wrap: anywhere;
-}
-
-/* ---------- Sorting check: an eye-catching "continue to step 2" ---------- */
-.audit-next {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  margin-top: 1.25rem;
-  padding: 1rem 1.25rem;
-  border: 2px solid var(--cyan);
-  border-radius: 1rem;
-  background: linear-gradient(135deg, rgb(38 183 205 / 22%), rgb(97 189 175 / 22%));
-}
-
-.audit-next[hidden] {
-  display: none;
-}
-
-.audit-next__text {
-  margin: 0;
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
-.audit-next__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0.75rem 1.5rem;
-  border: 0;
-  border-radius: 3rem;
-  background: var(--cyan);
-  color: var(--ink);
-  font-size: 1.125rem;
-  font-weight: 700;
-  box-shadow: 0 4px 0 rgb(16 15 36 / 55%);
-}
-
-.audit-next__btn:hover,
-.audit-next__btn:focus-visible {
-  background: var(--white);
-  color: var(--ink);
-}
-
-.is-motion .audit-next__btn {
-  animation: nudge 1.6s ease-in-out 3;
-}
-
-@keyframes nudge {
-  0%, 100% { box-shadow: 0 4px 0 rgb(16 15 36 / 55%), 0 0 0 0 rgb(38 183 205 / 70%); }
-  50% { box-shadow: 0 4px 0 rgb(16 15 36 / 55%), 0 0 0 10px rgb(38 183 205 / 0%); }
-}
-
-/* Before a choice there is nothing below the opening: no footer, no scrolling. */
-.js:not([data-track]) .site-footer {
-  display: none;
-}
-
-@media (max-width: 575.98px) {
   .surface {
     --wave-band: 4rem;
   }
@@ -4582,1008 +2055,34 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   .surface .lead-text {
     font-size: 1.0625rem;
   }
-}
 
-.quick-check__q {
-  flex: 1;
-  min-width: 0;
-}
-
-.quick-check__q .fname {
-  white-space: nowrap;
-}
-
-/* ---------- Tooltips for the icon buttons (js/ui/tooltip.js) ----------
-   Hoverable and selectable: an invisible bridge covers the gap, so the pointer can reach the text. */
-.tip-wrap {
-  position: relative;
-  display: inline-flex;
-}
-
-.tip {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
-  z-index: 1100;
-  padding: 6px 10px;
-  border: 2px solid var(--ink);
-  border-radius: 8px;
-  background: var(--white);
-  color: var(--ink);
-  font-family: var(--font-base);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: nowrap;
-  box-shadow: 0 6px 18px rgb(16 15 36 / 35%);
-  transform: translateX(-50%);
-  user-select: text;
-  cursor: text;
-  display: none;
-}
-
-.tip::before {
-  content: "";
-  position: absolute;
-  inset: -10px 0 100%;
-}
-
-.tip-wrap.is-tip-open .tip {
-  display: block;
-}
-
-/* The left-most tool sits near the screen edge: its tooltip opens inward. */
-.nav-tools > :last-child .tip,
-.nav-tools .tip-wrap:last-child .tip {
-  left: 0;
-  transform: none;
-}
-
-/* ---------- Two separate accordions in the refresh intro ---------- */
-.file-legend-box + .file-legend-box {
-  margin-top: 0.625rem;
-}
-
-.file-legend-box .names-story {
-  margin: 0.75rem 0 0;
-}
-
-/* ==========================================================================
-   Stronger contrast: track cards and top bar.
-   Every text/background pair below is at least 7:1 (WCAG AAA), not only the 4.5:1 minimum.
-   ========================================================================== */
-
-/* ---------- Track cards: solid dark backgrounds (7:1 or more for every text) ---------- */
-.track-card--refresh {
-  background: radial-gradient(120% 90% at 100% 0%, rgb(97 189 175 / 35%), transparent 60%),
-    linear-gradient(160deg, #173052, #14283f);
-}
-
-.track-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 22px 44px rgb(25 24 52 / 40%), 0 0 0 4px rgb(38 183 205 / 30%);
-  border-color: transparent;
-}
-
-.track-card--refresh:hover {
-  box-shadow: 0 22px 44px rgb(25 24 52 / 40%), 0 0 0 4px rgb(97 189 175 / 30%);
-  border-color: var(--mint);
-}
-
-/* "For whom" becomes a solid label: dark text on mint. */
-.track-card__kicker {
-  font-size: var(--text-min);
-  padding: 0.125rem 0.625rem;
-  border-radius: 1rem;
-  background: var(--mint);
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.track-card__desc {
-  flex: 1;
-  line-height: 1.5;
-  font-size: var(--text-min);
-  color: var(--white);
-  font-weight: 500;
-  opacity: 1;
-}
-
-.track-card__meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  font-size: var(--text-min);
-  border: 1px solid var(--white);
-  background: transparent;
-  color: var(--white);
-  font-weight: 700;
-}
-
-.track-card[aria-pressed="true"] .track-card__kicker::after {
-  content: " · המסלול שלכם";
-  color: var(--ink);
-}
-
-/* ---------- Top bar: solid background, full-white text, clearer current item ---------- */
-.site-nav {
-  --bs-navbar-active-color: var(--mint);
-  --bs-navbar-brand-font-size: 1.25rem;
-  --bs-nav-link-font-size: var(--text-min);
-  --bs-nav-link-font-weight: 600;
-  --bs-navbar-color: var(--white);
-  --bs-navbar-hover-color: var(--white);
-  background: var(--ink);
-  backdrop-filter: none;
-}
-
-.site-nav .navbar-brand,
-.site-nav .nav-link {
-  color: var(--white);
-}
-
-.site-nav .nav-link {
-  position: relative;
-  border-radius: 2rem;
-  padding-inline: 0.875rem;
-  justify-content: center;
-  white-space: nowrap;
-  font-weight: 700;
-}
-
-.site-nav .nav-link:hover,
-.site-nav .nav-link:focus-visible {
-  color: var(--white);
-  background: rgb(255 255 255 / 12%);
-}
-
-/* The current section: dark text on mint, not a thin outline. */
-.site-nav .nav-link.active {
-  font-weight: 700;
-  background: var(--mint);
-  color: var(--ink);
-  box-shadow: none;
-}
-
-.site-nav .nav-link.active::after {
-  content: "";
-  position: absolute;
-  inset: auto 50% -0.375rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  transform: translateX(50%);
-  background: var(--white);
-}
-
-.text-size,
-.site-nav .nav-icon,
-.site-nav .track-chip {
-  border-color: var(--white);
-}
-
-.text-size__btn,
-.site-nav .nav-icon,
-.site-nav .track-chip {
-  color: var(--white);
-}
-
-.site-nav .navbar-toggler {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 4px 10px;
-  font-size: 20px;
-  border-color: var(--white);
-}
-
-/* ---------- Phones: keep words whole ----------
-   On a narrow screen, space is trimmed first so names fit on one line; a line then breaks only at a space or
-   a hyphen. A break inside a word stays only as a last resort (break-word), so nothing runs off the screen.
-   Wider screens keep their layout. */
-@media (max-width: 575.98px) {
-  .depth-hud__path,
-  .fname,
-  .file-chip,
-  .fields code,
-  .desc-line code,
-  .cable__line,
-  .pathbreak__line {
-    overflow-wrap: break-word;
-  }
-
-  /* Nested boxes: thinner padding, so the text inside keeps most of the screen width. */
-  .panel {
-    padding: 1rem;
-  }
-
-  .mission,
-  .quick-check {
-    padding: 0.75rem;
-  }
-
-  /* Answer cards: the answer reads as one sentence next to its radio circle, instead of a column per word. */
-  .quick-check .option-btn {
-    display: block;
-    position: relative;
-    padding-inline: 2.25rem 0.5rem;
-  }
-
-  .quick-check .btn-check + .option-btn::before {
-    position: absolute;
-    inset-inline-start: 0.5rem;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  /* Folder tree: smaller steps between levels and tighter chips leave room for whole file names. */
-  .dock {
-    padding: 0.375rem;
-  }
-
-  .dock--level-1 {
-    margin-left: 0.375rem;
-  }
-
-  .dock--level-2 {
-    margin-left: 0.75rem;
-  }
-
-  .dock--level-3 {
-    margin-left: 1.125rem;
-  }
-
-  .file-chip {
-    flex-wrap: wrap;
-    gap: 0.25rem;
-    padding-inline: 0.5rem;
-  }
-
-  /* The "לתיקון" badge never splits: if it does not fit beside the name, it moves below it. */
-  .file-chip__flag {
-    margin-inline-start: 0;
-    padding-inline: 0.375rem;
-    white-space: nowrap;
-  }
-
-  .cable__line {
-    padding-inline: 0.5rem;
-  }
-}
-
-/* ==========================================================================
-   Final polish (Dec 2026): results board, action bar, dive log, surfacing,
-   "continue from where you stopped", and print.
-   ========================================================================== */
-
-/* ---------- Continue from where you stopped (hero) ---------- */
-.resume {
-  max-width: 34rem;
-  margin: 0 0 1rem;
-  padding: 0.875rem 1rem;
-  color: var(--white);
-  border: 0;
-  border-radius: 1.25rem;
-  background: var(--panel-bg);
-  box-shadow: var(--shadow-deep);
-}
-
-.resume__text {
-  margin: 0;
-  font-weight: 700;
-}
-
-.resume__note {
-  margin: 0.25rem 0 0.75rem;
-  font-size: var(--text-min);
-}
-
-.resume__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-/* ---------- Results board ---------- */
-.results {
-  max-width: 48rem;
-  margin-top: 2.5rem;
-  padding: 1.5rem;
-  border: 2px solid var(--indigo);
-  border-radius: var(--radius);
-  background: var(--white);
-  scroll-margin-top: calc(var(--nav-height) + 1rem);
-}
-
-.results h2 {
-  margin-bottom: 1rem;
-}
-
-.results h2:focus {
-  outline: none;
-}
-
-.results h2:focus-visible {
-  outline: 3px solid var(--indigo);
-}
-
-.results__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1rem;
-}
-
-.results__head .status {
-  padding: 0.125rem 0.75rem;
-  border: 2px solid currentcolor;
-  border-radius: 2rem;
-}
-
-.results__num {
-  font-size: var(--text-h1);
-  font-weight: 800;
-  line-height: 1;
-}
-
-.results__num small {
-  font-size: var(--text-min);
-  font-weight: 600;
-}
-
-.results__line {
-  flex-basis: 100%;
-  font-weight: 600;
-}
-
-/* Score gauge with a mark at the pass score. */
-.gauge {
-  position: relative;
-  height: 0.75rem;
-  margin-top: 1rem;
-  border-radius: 1rem;
-  background: var(--sky-bottom);
-}
-
-.gauge__fill {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: var(--value);
-  border-radius: 1rem;
-  background: var(--partial-ink);
-}
-
-.gauge__fill--ok {
-  background: var(--ok-ink);
-}
-
-.gauge__fill--bad {
-  background: var(--bad-ink);
-}
-
-.gauge__pass {
-  position: absolute;
-  inset-block: -0.375rem;
-  inset-inline-start: var(--pass);
-  width: 3px;
-  border-radius: 2px;
-  background: var(--ink);
-}
-
-.gauge__legend {
-  margin: 0.375rem 0 0;
-  padding-inline-start: calc(var(--pass) - 1.5rem);
-  font-size: var(--text-min);
-  font-weight: 700;
-}
-
-.results__label {
-  margin: 1.75rem 0 0.25rem;
-  font-size: var(--text-body);
-  color: var(--indigo);
-}
-
-.results__rows {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.results__row {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
-  gap: 0.75rem;
-  align-items: center;
-  padding-block: 0.75rem;
-  border-top: 1px solid var(--line-light);
-}
-
-.results__what {
-  display: grid;
-}
-
-.results__title {
-  font-weight: 600;
-}
-
-.results__detail {
-  font-size: var(--text-min);
-  color: var(--indigo);
-}
-
-/* Summary: the activities, a message, links back, and the chain. */
-.summary {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line-light);
-}
-
-.summary__title {
-  margin: 0 0 0.5rem;
-  font-size: var(--text-h3);
-  color: var(--ink);
-}
-
-.summary__list {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.summary__list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-}
-
-.summary__message {
-  margin: 1rem 0 0;
-  padding: 0.75rem 1rem;
-  border-inline-start: 4px solid var(--indigo);
-  border-radius: 0.5rem;
-  background: var(--paper);
-}
-
-.summary__message.is-ok {
-  border-color: var(--ok-ink);
-  background: var(--ok-tint);
-}
-
-.summary__message.is-partial {
-  border-color: var(--partial-ink);
-  background: var(--notice-bg);
-}
-
-.summary__links {
-  margin: 0.75rem 0 0;
-  font-weight: 700;
-}
-
-.summary__links a {
-  color: var(--indigo);
-}
-
-.chain-block {
-  margin-top: 1.5rem;
-}
-
-.chain-block .chain__title {
-  margin: 0;
-  font-size: var(--text-body);
-  font-weight: 700;
-}
-
-/* "Back to the results" and other way-back buttons: clearly a button, with an arrow. */
-.btn-back {
-  --bs-btn-bg: var(--white);
-  --bs-btn-color: var(--indigo);
-  --bs-btn-border-color: var(--indigo);
-  --bs-btn-hover-bg: var(--indigo);
-  --bs-btn-hover-color: var(--white);
-  --bs-btn-hover-border-color: var(--indigo);
-  --bs-btn-active-bg: var(--ink);
-  --bs-btn-active-color: var(--white);
-  --bs-btn-active-border-color: var(--ink);
-  --bs-btn-font-weight: 700;
-  --bs-btn-border-width: 2px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  box-shadow: 0 2px 0 var(--indigo);
-}
-
-.btn-back:hover {
-  box-shadow: 0 4px 12px rgb(43 44 104 / 30%);
-  transform: translateY(-1px);
-}
-
-.btn-back .bi {
-  width: 1em;
-  height: 1em;
-}
-
-.results__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--sky-bottom);
-}
-
-.results .stale-note {
-  margin-top: 1.25rem;
-}
-
-/* The submit button keeps its size; its colour follows whether it is the main next step. */
-#logbook-submit.btn-dive {
-  border-width: 2px;
-}
-
-/* Next steps under each question's feedback. */
-.feedback__nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0.75rem 0 0;
-}
-
-/* Secondary-size buttons in the feedback, the board rows and the bar (still a 44px touch target). */
-.feedback__nav .btn,
-.results__row .btn,
-.summary__list .btn,
-.results-bar .btn,
-.chain__controls .btn {
-  --bs-btn-font-size: var(--text-min);
-  --bs-btn-padding-x: 1rem;
-  --bs-btn-padding-y: 0.375rem;
-  --bs-btn-border-radius: 2rem;
-  min-height: 2.75rem;
-}
-
-.char-count.is-near {
-  color: var(--partial-ink);
-  font-weight: 700;
-}
-
-.submit-status.is-saving {
-  border-color: var(--indigo);
-  color: var(--indigo);
-}
-
-/* ---------- Action bar (bottom of the screen, after a check) ---------- */
-.results-bar {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 1020;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-  padding: 0.625rem max(1rem, env(safe-area-inset-left));
-  padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
-  color: var(--ink);
-  border-top: 0;
-  background: rgb(255 255 255 / 94%);
-  box-shadow: 0 -12px 32px -16px rgb(25 24 52 / 35%);
-}
-
-.results-bar[hidden] {
-  display: none;
-}
-
-.results-bar__text {
-  flex: 1;
-  font-weight: 600;
-}
-
-.results-bar .bi {
-  margin-inline-start: 0.25rem;
-}
-
-/* Room at the end of the page, so the bar never covers the last lines. */
-.has-results-bar body {
-  padding-bottom: 4.5rem;
-}
-
-/* ---------- Dive log (after submitting) ---------- */
-.divelog {
-  max-width: 48rem;
-  margin-top: 2.5rem;
-  padding: 1.5rem;
-  border: 2px solid var(--indigo);
-  border-radius: var(--radius);
-  background: var(--white);
-  scroll-margin-top: calc(var(--nav-height) + 1rem);
-}
-
-.divelog.is-passed {
-  border-color: var(--ok-ink);
-  box-shadow: 0 0 0 2px var(--ok-ink), 0 18px 40px -20px rgb(25 24 52 / 30%);
-}
-
-.divelog h2:focus {
-  outline: none;
-}
-
-.divelog h2:focus-visible {
-  outline: 3px solid var(--indigo);
-}
-
-.divelog__kicker {
-  margin: 0;
-  color: var(--indigo);
-  font-size: var(--text-min);
-  font-weight: 700;
-}
-
-.divelog__meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: 0.75rem;
-  margin: 1rem 0;
-}
-
-.divelog__item {
-  padding: 0.625rem 0.75rem;
-  border-radius: 0.75rem;
-  background: var(--paper);
-}
-
-.divelog__item dt {
-  font-size: var(--text-min);
-  font-weight: 600;
-  color: var(--indigo);
-}
-
-.divelog__item dd {
-  margin: 0;
-  font-weight: 700;
-}
-
-.divelog__again {
-  margin-top: 1rem;
-  padding: 0.75rem 1rem;
-  border-inline-start: 4px solid var(--bad-ink);
-  background: var(--bad-tint);
-}
-
-.divelog__again p {
-  margin: 0;
-}
-
-.divelog__again p + p {
-  margin-top: 0.5rem;
-}
-
-.divelog__quote {
-  margin: 1.25rem 0 0;
-  padding: 0.75rem 1rem;
-  border-inline-start: 4px solid var(--blue);
-  border-radius: 0 0.75rem 0.75rem 0;
-  background: var(--paper);
-}
-
-.divelog__quote-title {
-  margin: 0;
-  font-size: var(--text-min);
-  font-weight: 700;
-  color: var(--indigo);
-}
-
-.divelog__quote-text {
-  margin: 0.25rem 0 0;
-  font-size: var(--text-h3);
-  font-style: italic;
-  overflow-wrap: anywhere;
-}
-
-/* The chain as a cable: links light up one after another. Unlit links keep full text contrast. */
-.divelog .chain li {
-  border-style: dashed;
-  transition: background-color 0.4s ease, border-color 0.4s ease;
-}
-
-.divelog .chain li::before {
-  background: var(--sky-bottom);
-  color: var(--ink);
-  transition: background-color 0.4s ease;
-}
-
-.divelog .chain li.is-lit {
-  border-style: solid;
-  border-color: var(--blue);
-  background: var(--pick-tint);
-}
-
-.divelog .chain li.is-lit::before {
-  background: var(--indigo);
-  color: var(--white);
-}
-
-.chain__controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-}
-
-.chain__status {
-  font-size: var(--text-min);
-  font-weight: 600;
-}
-
-.divelog__actions {
-  margin-top: 1.5rem;
-}
-
-.divelog__actions .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-/* ---------- Surfacing: bubbles rise once after a pass (decorative, motion only) ---------- */
-.surfacing {
-  position: fixed;
-  inset: 0;
-  z-index: 1040;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.surfacing[hidden] {
-  display: none;
-}
-
-.surfacing__light {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgb(38 183 205 / 0%), rgb(212 239 233 / 45%));
-  opacity: 0;
-  animation: surfacing-light 2.6s ease-out forwards;
-}
-
-.surfacing__bubble {
-  position: absolute;
-  bottom: -3rem;
-  left: var(--x);
-  width: var(--size);
-  height: var(--size);
-  border: 2px solid rgb(38 183 205 / 70%);
-  border-radius: 50%;
-  background: rgb(255 255 255 / 35%);
-  animation: surfacing-rise 1.9s ease-in var(--delay) forwards;
-}
-
-@keyframes surfacing-light {
-  30% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@keyframes surfacing-rise {
-  to {
-    transform: translateY(-110vh);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .surfacing {
+  .site-nav__name {
     display: none;
   }
+}
 
-  .divelog .chain li,
-  .divelog .chain li::before {
-    transition: none;
+@media (max-width: 1199.98px) {
+  /* Large text: the brand name gives its place to the tools on mid-size screens too. */
+  [data-text-size="large"] .site-nav__name,
+  [data-text-size="medium"] .site-nav__name {
+    display: none;
   }
 }
 
-/* ==========================================================================
-   Modern layer (Dec 2026): the same sea and the same parallax, with a current look:
-   solid panels without outlines, soft depth, rounded pills and gradient buttons.
-   Only rules that are new here; the restyled panels, buttons and cards were merged into their original rules.
-   No blur and no see-through panels: every text sits on a solid colour, so the
-   contrast stays as strong as before. Sizes stay in the 16-30px range.
-   ========================================================================== */
+@media (max-width: 359.98px) {
+  .text-size__btn {
+    min-width: 36px;
+  }
 
-/* ---------- Type ---------- */
-h1,
-h2 {
-  font-weight: 800;
-  letter-spacing: -0.015em;
-}
-
-/* ---------- Buttons: gradient pills with a soft glow ---------- */
-.btn-dive:hover,
-.btn-action:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 32px -12px rgb(38 183 205 / 70%);
-}
-
-.btn-action:hover {
-  background-image: none;
-}
-
-/* Answer buttons on the dark panels (the form keeps its own original dark buttons). */
-.panel .option-btn {
-  --bs-btn-border-radius: 0.875rem;
-  border-color: transparent;
-  box-shadow: 0 4px 14px -8px rgb(10 12 40 / 60%);
-}
-
-/* ---------- Light areas (hero, form, results): floating white cards ---------- */
-/* The form questions keep their original framed look (border, dark answer buttons, framed options). */
-.results,
-.divelog {
-  border: 0;
-  border-radius: 1.5rem;
-  box-shadow: 0 1px 2px rgb(25 24 52 / 6%), 0 18px 40px -20px rgb(25 24 52 / 30%);
-}
-
-/* ---------- The divers: one on each track card, the one that jumps, and the one on the rail ----------
-   Each track has its own colour (fins and mask): cyan for the first track, mint for the refresh track.
-   The rail diver takes the colour of the chosen track, so the diver that jumped is the one that rides the rail. */
-.track-card__diver {
-  position: absolute;
-  bottom: 1rem;
-  inset-inline-end: 1.25rem;
-  width: 2.75rem;
-  height: 4.4rem;
-  transform: rotate(180deg);
-  filter: drop-shadow(0 0 10px var(--glow));
-  pointer-events: none;
-}
-
-.is-motion .track-card:hover .track-card__diver,
-.is-motion .track-card:focus-visible .track-card__diver {
-  animation: diver-ready 1.2s ease-in-out infinite;
-}
-
-@keyframes diver-ready {
-  50% {
-    transform: rotate(180deg) translateY(4px);
+  .nav-tools {
+    gap: 6px;
+    margin-inline-end: 6px;
   }
 }
 
-/* The chosen track's diver is in the water (on the rail), not on its card. */
-.track-card[aria-pressed="true"] .track-card__diver {
-  visibility: hidden;
-}
-
-.track-card--refresh .diver__fin,
-.track-card--refresh .diver__mask,
-.dive-jump--refresh .diver__fin,
-.dive-jump--refresh .diver__mask,
-[data-track="refresh"] .depth-hud .diver__fin,
-[data-track="refresh"] .depth-hud .diver__mask {
-  fill: var(--mint);
-}
-
-.dive-jump {
-  position: fixed;
-  inset: 0;
-  z-index: 1035;
-  pointer-events: none;
-}
-
-.dive-jump__diver {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: block;
-  transform-origin: 50% 50%;
-  filter: drop-shadow(0 0 10px var(--glow));
-  will-change: transform;
-}
-
-.dive-jump__splash {
-  position: absolute;
-  width: 120px;
-  height: 36px;
-  border: 2px solid rgb(255 255 255 / 85%);
-  border-radius: 50%;
-  opacity: 0;
-}
-
-.dive-jump__splash.is-on {
-  animation: dive-splash 0.7s ease-out forwards;
-}
-
-@keyframes dive-splash {
-  from {
-    opacity: 0.9;
-    transform: translate(-50%, -50%) scale(0.2);
-  }
-
-  to {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(2.2);
-  }
-}
-
-/* While the jumping diver swims to the rail, the rail one waits, so there is only ever one diver. */
-.is-diver-flying .depth-hud__diver {
-  visibility: hidden;
-}
-
-/* ---------- Small screens ---------- */
-@media (max-width: 575.98px) {
-  .results,
-  .divelog {
-    padding: 1rem;
-  }
-
-  .results__row {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .results__row .status {
-    grid-column: 1 / -1;
-  }
-
-  .results__row .results__what {
-    grid-column: 1 / -1;
-  }
-
-  .results-bar__text {
-    flex-basis: calc(100% - 5rem);
-  }
-}
-
-/* ---------- Print: only the dive log, in black on white ---------- */
-@media print {
-  /* Only the dive log is printed. Everything that does not hold it is removed from the layout
-     (not just hidden), so the PDF has no blank pages. */
-  body *:not(:has(#debrief)):not(#debrief):not(#debrief *) {
-    display: none !important;
-  }
-
-  html,
-  body,
-  :has(#debrief) {
-    margin: 0 !important;
-    padding: 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-    overflow: visible !important;
-    transform: none !important;
-    background: #fff !important;
-    box-shadow: none !important;
-    border: 0 !important;
-  }
-
-  #debrief {
-    position: static;
-    margin: 0;
-    padding: 1.5rem;
-    border: 2px solid #000;
-    border-radius: 0;
-    background: #fff;
-    box-shadow: none;
-    color: #000;
-  }
-
-  #debrief * {
-    color: #000 !important;
-  }
-
-  #debrief .chain li {
-    border-style: solid;
-    background: none;
-    break-inside: avoid;
-  }
-
-  .divelog__actions,
-  .chain__controls,
-  #logbook-retry {
-    display: none !important;
+@media (max-height: 760px) and (min-width: 992px) {
+  /* Short screens (laptops): tighter spacing so the two cards stay in view. */
+  .surface .hero-art {
+    max-height: 10rem;
   }
 }

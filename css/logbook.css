@@ -1,0 +1,854 @@
+/* ==========================================================================
+   The final form (logbook), the results board after a check and the dive log after submitting.
+   ========================================================================== */
+
+/* ---------- Final form: questions, matching game, feedback and submit ---------- */
+
+/* Logbook returns to the bright surface. */
+.logbook {
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--white);
+  --bs-border-color: var(--indigo);
+  position: relative;
+  padding-block: 9rem 5rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.logbook h2 {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.logbook__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Same size as the check button, outlined so the two actions read as different steps. */
+#logbook-submit {
+  --bs-btn-font-weight: 700;
+  --bs-btn-font-size: 1.25rem;
+  --bs-btn-padding-x: 2rem;
+  --bs-btn-padding-y: 0.75rem;
+  --bs-btn-border-radius: 3rem;
+  border-width: 2px;
+}
+
+/* Outlined while it is the second option; the dark text applies only then.
+   As the main next step (.btn-dive) it keeps the white text of every main button. */
+#logbook-submit.btn-outline-dark {
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-disabled-color: var(--indigo);
+  --bs-btn-disabled-border-color: var(--indigo);
+}
+
+.char-count,
+.submit-hint {
+  margin-block: 0.5rem 0;
+  font-size: var(--text-min);
+  color: var(--indigo);
+}
+
+.submit-status {
+  width: fit-content;
+  margin-block: 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--indigo);
+  border-radius: 0.75rem;
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.submit-status.is-ok {
+  border-color: var(--ok-ink);
+  color: var(--ok-ink);
+}
+
+.submit-status.is-error,
+.submit-status.is-failed {
+  border-color: var(--bad-ink);
+  color: var(--bad-ink);
+}
+
+.submit-status.is-failed {
+  background: var(--bad-tint);
+}
+
+.submit-status.is-local {
+  border-color: var(--partial-ink);
+  background: var(--notice-bg);
+  color: var(--partial-ink);
+}
+
+.question {
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--indigo);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.question legend,
+.question__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.question__number {
+  max-width: 8rem;
+}
+
+.feedback {
+  margin-top: 0.5rem;
+}
+
+/* Old feedback fades after an answer changes; the buttons under it stay crisp and clickable. */
+.feedback.is-stale > :not(.feedback__nav) {
+  opacity: 0.7;
+}
+
+.question__hint {
+  margin-bottom: 0.75rem;
+}
+
+.question .form-check {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--indigo);
+  border-radius: 0.625rem;
+}
+
+.question .form-check-input {
+  float: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+
+.question .form-check-label {
+  flex: 1;
+  cursor: pointer;
+}
+
+.match__progress {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.match__file {
+  margin-bottom: 0.75rem;
+  font-size: var(--text-h3);
+  font-weight: 700;
+}
+
+.match__roles {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.logbook .option-btn {
+  --bs-btn-bg: var(--ink);
+  --bs-btn-color: var(--white);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-bg: var(--indigo);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-hover-border-color: var(--indigo);
+  --bs-btn-active-bg: var(--indigo);
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-border-color: var(--indigo);
+  box-shadow: none;
+}
+
+.match__done {
+  display: grid;
+  gap: 0.375rem;
+  margin: 1rem 0 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--indigo);
+  list-style: none;
+}
+
+.match__done li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.match__done .btn {
+  margin-inline-start: auto;
+  min-height: 2.75rem;
+}
+
+.feedback__body {
+  display: inline;
+}
+
+.feedback__list {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feedback__list li {
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 4px solid;
+  border-radius: 0.5rem;
+}
+
+.feedback__list li.is-right {
+  border-color: var(--ok-ink);
+  background: var(--ok-tint);
+}
+
+.feedback__list li.is-wrong {
+  border-color: var(--bad-ink);
+  background: var(--bad-tint);
+}
+
+.question .form-check.is-right {
+  border: 2px solid var(--ok-ink);
+  background: var(--ok-tint);
+}
+
+.question .form-check.is-wrong {
+  border: 2px solid var(--bad-ink);
+  background: var(--bad-tint);
+}
+
+.optional {
+  font-size: var(--text-min);
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.thanks {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: rgb(38 183 205 / 16%);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Links on the white form background need a dark colour to keep 4.5:1 contrast. */
+.logbook a {
+  color: var(--indigo);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.feedback__link {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 4px solid var(--blue);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+
+.match__file--symptom {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.match__symptom {
+  font-weight: 600;
+}
+
+.mini-tree {
+  margin: 0 0 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.mini-tree span {
+  background: rgb(255 255 255 / 14%);
+  color: var(--mint);
+}
+
+.pick-options .form-check-label {
+  font-family: var(--font-code);
+  text-align: right;
+}
+
+.logbook__lead {
+  max-width: 48rem;
+  font-size: 1.25rem;
+}
+
+/* A right answer in a dropdown or number field turns green, like the rest. A wrong one stays neutral. */
+.logbook .form-select.is-valid,
+.logbook .form-control.is-valid {
+  border: 2px solid var(--ok-ink);
+  background-color: var(--ok-tint);
+  --bs-form-valid-border-color: var(--ok-ink);
+}
+
+.logbook .form-select.is-valid:focus,
+.logbook .form-control.is-valid:focus {
+  box-shadow: 0 0 0 0.25rem rgb(22 101 52 / 25%);
+}
+
+.logbook .form-select.is-wrong-answer,
+.logbook .form-control.is-wrong-answer {
+  border: 2px solid var(--bad-ink);
+  background-color: var(--bad-tint);
+}
+
+/* Next steps under each question's feedback. */
+.feedback__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+}
+
+/* Secondary-size buttons in the feedback, the board rows and the bar (still a 44px touch target). */
+.feedback__nav .btn,
+.results__row .btn,
+.summary__list .btn,
+.results-bar .btn,
+.chain__controls .btn {
+  --bs-btn-font-size: var(--text-min);
+  --bs-btn-padding-x: 1rem;
+  --bs-btn-padding-y: 0.375rem;
+  --bs-btn-border-radius: 2rem;
+  min-height: 2.75rem;
+}
+
+.char-count.is-near {
+  color: var(--partial-ink);
+  font-weight: 700;
+}
+
+.submit-status.is-saving {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+/* ---------- Results board, action bar, dive log and the closing chain ---------- */
+
+.chain__title {
+  margin-top: 1.5rem;
+}
+
+.chain {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: chain;
+}
+
+.chain li {
+  position: relative;
+  padding: 0.5rem 0.75rem;
+  padding-inline-start: 2.75rem;
+  counter-increment: chain;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(25 24 52 / 6%);
+}
+
+.chain li::before {
+  content: counter(chain);
+  position: absolute;
+  inset-inline-start: 0.625rem;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--grad-cta);
+  color: var(--white);
+  font-size: var(--text-min);
+  font-weight: 700;
+  transform: translateY(-50%);
+}
+
+.chain li + li::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 1.3rem;
+  top: -0.5rem;
+  height: 0.5rem;
+  border-inline-start: 2px solid var(--indigo);
+}
+
+.chain__note {
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+.file-legend-box summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.875rem;
+  border: 2px solid var(--mint);
+  border-radius: 2rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.file-legend-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.file-legend-box summary:hover {
+  background: rgb(97 189 175 / 22%);
+}
+
+.file-legend-box[open] summary .bi {
+  transform: rotate(180deg);
+}
+
+/* The results board and the dive log: floating white cards. */
+.results,
+.divelog {
+  max-width: 48rem;
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--white);
+  box-shadow: 0 1px 2px rgb(25 24 52 / 6%), 0 18px 40px -20px rgb(25 24 52 / 30%);
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+.results h2 {
+  margin-bottom: 1rem;
+}
+
+.results h2:focus {
+  outline: none;
+}
+
+.results h2:focus-visible {
+  outline: 3px solid var(--indigo);
+}
+
+.results__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.results__head .status {
+  padding: 0.125rem 0.75rem;
+  border: 2px solid currentcolor;
+  border-radius: 2rem;
+}
+
+.results__num {
+  font-size: var(--text-h1);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.results__num small {
+  font-size: var(--text-min);
+  font-weight: 600;
+}
+
+.results__line {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+
+/* Score gauge with a mark at the pass score. */
+.gauge {
+  position: relative;
+  height: 0.75rem;
+  margin-top: 1rem;
+  border-radius: 1rem;
+  background: var(--sky-bottom);
+}
+
+.gauge__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--value);
+  border-radius: 1rem;
+  background: var(--partial-ink);
+}
+
+.gauge__fill--ok {
+  background: var(--ok-ink);
+}
+
+.gauge__fill--bad {
+  background: var(--bad-ink);
+}
+
+.gauge__pass {
+  position: absolute;
+  inset-block: -0.375rem;
+  inset-inline-start: var(--pass);
+  width: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.gauge__legend {
+  margin: 0.375rem 0 0;
+  padding-inline-start: calc(var(--pass) - 1.5rem);
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+.results__label {
+  margin: 1.75rem 0 0.25rem;
+  font-size: var(--text-body);
+  color: var(--indigo);
+}
+
+.results__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.results__row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.results__what {
+  display: grid;
+}
+
+.results__title {
+  font-weight: 600;
+}
+
+.results__detail {
+  font-size: var(--text-min);
+  color: var(--indigo);
+}
+
+/* Summary: the activities, a message, links back, and the chain. */
+.summary {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.summary__title {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-h3);
+  color: var(--ink);
+}
+
+.summary__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.summary__message {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--indigo);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+
+.summary__message.is-ok {
+  border-color: var(--ok-ink);
+  background: var(--ok-tint);
+}
+
+.summary__message.is-partial {
+  border-color: var(--partial-ink);
+  background: var(--notice-bg);
+}
+
+.summary__links {
+  margin: 0.75rem 0 0;
+  font-weight: 700;
+}
+
+.summary__links a {
+  color: var(--indigo);
+}
+
+.chain-block {
+  margin-top: 1.5rem;
+}
+
+.chain-block .chain__title {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+/* "Back to the results" and other way-back buttons: clearly a button, with an arrow. */
+.btn-back {
+  --bs-btn-bg: var(--white);
+  --bs-btn-color: var(--indigo);
+  --bs-btn-border-color: var(--indigo);
+  --bs-btn-hover-bg: var(--indigo);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-hover-border-color: var(--indigo);
+  --bs-btn-active-bg: var(--ink);
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-border-color: var(--ink);
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-width: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  box-shadow: 0 2px 0 var(--indigo);
+}
+
+.btn-back:hover {
+  box-shadow: 0 4px 12px rgb(43 44 104 / 30%);
+  transform: translateY(-1px);
+}
+
+.btn-back .bi {
+  width: 1em;
+  height: 1em;
+}
+
+.results__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sky-bottom);
+}
+
+.results .stale-note {
+  margin-top: 1.25rem;
+}
+
+.results-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1020;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.625rem max(1rem, env(safe-area-inset-left));
+  padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+  color: var(--ink);
+  border-top: 0;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 -12px 32px -16px rgb(25 24 52 / 35%);
+}
+
+.results-bar[hidden] {
+  display: none;
+}
+
+.results-bar__text {
+  flex: 1;
+  font-weight: 600;
+}
+
+.results-bar .bi {
+  margin-inline-start: 0.25rem;
+}
+
+/* Room at the end of the page, so the bar never covers the last lines. */
+.has-results-bar body {
+  padding-bottom: 4.5rem;
+}
+
+.divelog.is-passed {
+  border-color: var(--ok-ink);
+  box-shadow: 0 0 0 2px var(--ok-ink), 0 18px 40px -20px rgb(25 24 52 / 30%);
+}
+
+.divelog h2:focus {
+  outline: none;
+}
+
+.divelog h2:focus-visible {
+  outline: 3px solid var(--indigo);
+}
+
+.divelog__kicker {
+  margin: 0;
+  color: var(--indigo);
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+.divelog__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.divelog__item {
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--paper);
+}
+
+.divelog__item dt {
+  font-size: var(--text-min);
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.divelog__item dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.divelog__again {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--bad-ink);
+  background: var(--bad-tint);
+}
+
+.divelog__again p {
+  margin: 0;
+}
+
+.divelog__again p + p {
+  margin-top: 0.5rem;
+}
+
+.divelog__quote {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--blue);
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: var(--paper);
+}
+
+.divelog__quote-title {
+  margin: 0;
+  font-size: var(--text-min);
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.divelog__quote-text {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-h3);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+/* The chain as a cable: links light up one after another. Unlit links keep full text contrast. */
+.divelog .chain li {
+  border-style: dashed;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.divelog .chain li::before {
+  background: var(--sky-bottom);
+  color: var(--ink);
+  transition: background-color 0.4s ease;
+}
+
+.divelog .chain li.is-lit {
+  border-style: solid;
+  border-color: var(--blue);
+  background: var(--pick-tint);
+}
+
+.divelog .chain li.is-lit::before {
+  background: var(--indigo);
+  color: var(--white);
+}
+
+.chain__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.chain__status {
+  font-size: var(--text-min);
+  font-weight: 600;
+}
+
+.divelog__actions {
+  margin-top: 1.5rem;
+}
+
+.divelog__actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- Screen sizes and preferences (one block per breakpoint) ---------- */
+
+@media (min-width: 576px) {
+  .match__roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .divelog .chain li,
+  .divelog .chain li::before {
+    transition: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .results,
+  .divelog {
+    padding: 1rem;
+  }
+
+  .results__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .results__row .status {
+    grid-column: 1 / -1;
+  }
+
+  .results__row .results__what {
+    grid-column: 1 / -1;
+  }
+
+  .results-bar__text {
+    flex-basis: calc(100% - 5rem);
+  }
+}

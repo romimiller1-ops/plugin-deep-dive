@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Print: only the dive log, in black on white. Loaded with media="print".
+   ========================================================================== */
+
+/* ---------- Print ---------- */
+
+/* Only the dive log is printed. Everything that does not hold it is removed from the layout
+   (not just hidden), so the PDF has no blank pages. */
+body *:not(:has(#debrief)):not(#debrief):not(#debrief *) {
+  display: none !important;
+}
+
+html,
+body,
+:has(#debrief) {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+  transform: none !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+#debrief {
+  position: static;
+  margin: 0;
+  padding: 1.5rem;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+  color: #000;
+}
+
+#debrief * {
+  color: #000 !important;
+}
+
+#debrief .chain li {
+  border-style: solid;
+  background: none;
+  break-inside: avoid;
+}
+
+.divelog__actions,
+.chain__controls,
+#logbook-retry {
+  display: none !important;
+}

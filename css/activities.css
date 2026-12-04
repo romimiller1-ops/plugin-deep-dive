@@ -1,0 +1,1612 @@
+/* ==========================================================================
+   Interactive practices: one section per activity, in the order they appear in the unit.
+   Builds on the tokens, buttons and statuses of main.css.
+   ========================================================================== */
+
+/* ---------- Scratch cards ---------- */
+
+.scratch-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scratch__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.btn-action--small {
+  margin-inline-start: auto;
+  min-width: 5rem;
+  justify-content: center;
+}
+
+.scratch__surface {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--indigo);
+}
+
+.scratch__surface p {
+  margin: 0;
+  padding: 1rem;
+}
+
+.scratch__foil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity 0.4s;
+}
+
+.is-revealed .scratch__foil {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.xray .btn-action--small {
+  justify-self: start;
+  margin-inline-start: 0;
+}
+
+/* ---------- Sorting practice and the refresh sorting check (folders, file chips, steps) ---------- */
+
+.wreck {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-code);
+  font-size: var(--text-min);
+  overflow-wrap: anywhere;
+  touch-action: none;
+  cursor: grab;
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px -6px rgb(10 12 40 / 60%);
+}
+
+.file-chip[aria-pressed="true"] {
+  outline: 3px solid var(--cyan);
+  outline-offset: 1px;
+}
+
+.file-chip--ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1500;
+  pointer-events: none;
+  transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%)) rotate(-3deg);
+}
+
+.dock {
+  padding: 0.5rem;
+  border: 1px solid transparent;
+  direction: ltr;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 9%);
+}
+
+.dock + .dock {
+  margin-top: 0.5rem;
+}
+
+.dock--level-1 {
+  margin-left: 1rem;
+}
+
+.dock--level-2 {
+  margin-left: 2rem;
+}
+
+.dock--level-3 {
+  margin-left: 3rem;
+}
+
+.dock__head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--white);
+  font-family: var(--font-code);
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+.dock__head:hover {
+  background: var(--indigo);
+}
+
+/* In step 1 of the refresh check the folder names are labels only. */
+.dock__head--label,
+.dock__head--label:hover {
+  background: none;
+  cursor: default;
+}
+
+.wreck__hint {
+  min-height: 1.6em;
+  margin: 0;
+  color: var(--mint);
+  font-weight: 700;
+}
+
+.is-picking .dock {
+  border: 2px dashed var(--mint);
+  background: var(--indigo);
+}
+
+.is-picking .dock__head {
+  text-decoration: underline;
+}
+
+.dock.is-hit {
+  border-color: var(--mint);
+  box-shadow: 0 0 18px var(--glow);
+}
+
+.dock.is-broken {
+  border: 2px dashed var(--signal);
+}
+
+/* After a check every file shows its own verdict, with a mark so it does not rely on colour alone. */
+.file-chip.is-right {
+  border-color: var(--ok);
+  box-shadow: 0 0 0 2px var(--ok);
+}
+
+.file-chip.is-wrong {
+  border-color: var(--bad);
+  border-style: dashed;
+  box-shadow: 0 0 0 2px var(--bad);
+}
+
+.file-chip.is-right::before,
+.file-chip.is-wrong::before {
+  content: "\2713";
+  font-weight: 700;
+  color: var(--ok-ink);
+}
+
+.file-chip.is-wrong::before {
+  content: "\2717";
+  color: var(--bad-ink);
+}
+
+.wreck__details {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.wreck__details p {
+  margin: 0.25rem 0 0;
+}
+
+.wreck__details.is-stale {
+  opacity: 0.75;
+}
+
+.is-solved .panel {
+  box-shadow: 0 0 60px var(--glow);
+}
+
+/* Sorting practice: one compact card per file, green when in place, red when not. */
+.wreck__details li {
+  padding: 0.625rem 0.875rem;
+  border-inline-start: 4px solid;
+  border-radius: 0.5rem;
+}
+
+.wreck__details li.is-right {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.wreck__details li.is-wrong {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.wreck__details .wreck__file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.audit__story {
+  margin-bottom: 0.75rem;
+  font-size: 1.125rem;
+}
+
+.audit-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-steps__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem 0.375rem 0.5rem;
+  border: 2px solid rgb(255 255 255 / 40%);
+  border-radius: 2rem;
+  font-weight: 600;
+}
+
+.audit-steps__n {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 18%);
+  font-weight: 700;
+}
+
+.audit-steps__item.is-current {
+  border-color: var(--cyan);
+  background: rgb(38 183 205 / 18%);
+}
+
+.audit-steps__item.is-current .audit-steps__n {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+.audit-steps__item.is-done {
+  border-color: var(--ok);
+}
+
+.audit-steps__item.is-done .audit-steps__n {
+  background: var(--ok);
+  color: var(--ink);
+}
+
+/* In step 2 the finished step 1 is a button back to it: the whole pill is the button. */
+.audit-steps__item:has(.audit-steps__back) {
+  padding: 0;
+}
+
+.audit-steps__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.875rem 0.375rem 0.5rem;
+  border: 0;
+  border-radius: 2rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.audit-steps__back:hover,
+.audit-steps__back:focus-visible {
+  background: rgb(255 255 255 / 12%);
+}
+
+.audit-steps__back:active {
+  transform: translateY(1px);
+}
+
+/* The refresh check uses the whole width: one column. */
+.wreck.wreck--full {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.file-chip--spot {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.file-chip--spot:hover {
+  background: var(--white);
+  border-color: var(--cyan);
+}
+
+.file-chip__flag {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline-start: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 1rem;
+  background: var(--signal);
+  color: var(--ink);
+  font-family: var(--font-base);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.file-chip__flag .bi {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.file-chip.is-flagged .file-chip__flag {
+  display: inline-flex;
+}
+
+/* A file the learner marked: light-blue fill, so the choice stands out from the files left unmarked. */
+.file-chip--spot.is-flagged,
+.file-chip--spot.is-flagged:hover {
+  border-color: var(--pick-ink);
+  background: var(--pick-tint);
+  box-shadow: 0 0 0 2px var(--pick-ink);
+}
+
+.output-audit {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 1rem 0 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--cyan);
+  border-radius: 1rem;
+  background: rgb(38 183 205 / 12%);
+}
+
+.stage-head .audit-steps {
+  margin: 0;
+}
+
+.stage-head__title {
+  margin: 0;
+  font-size: var(--text-h3);
+}
+
+.stage-head__title:focus {
+  outline: none;
+}
+
+.file-chip--spot[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* After the identification check the result colour wins on the frame; a marked file keeps its light-blue fill,
+   and every file gets a solid round ✓ (right call) or ✗ (wrong call). Dark green and red keep at least 5:1
+   against the light-blue fill and the page, and the white mark inside keeps over 6:1. */
+.file-chip--spot.is-right,
+.file-chip--spot.is-flagged.is-right {
+  border: 2px solid var(--ok-ink);
+  box-shadow: 0 0 0 2px var(--ok-ink);
+}
+
+.file-chip--spot.is-wrong,
+.file-chip--spot.is-flagged.is-wrong {
+  border: 2px dashed var(--bad-ink);
+  box-shadow: 0 0 0 2px var(--bad-ink);
+}
+
+.file-chip--spot.is-right::before,
+.file-chip--spot.is-wrong::before {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--ok-ink);
+  color: var(--white);
+  line-height: 1;
+}
+
+.file-chip--spot.is-wrong::before {
+  background: var(--bad-ink);
+}
+
+.stage-head__title:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.audit-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--cyan);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgb(38 183 205 / 22%), rgb(97 189 175 / 22%));
+}
+
+.audit-next[hidden] {
+  display: none;
+}
+
+.audit-next__text {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.audit-next__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 3rem;
+  background: var(--cyan);
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+  box-shadow: 0 4px 0 rgb(16 15 36 / 55%);
+}
+
+.audit-next__btn:hover,
+.audit-next__btn:focus-visible {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* ---------- X-ray lens ---------- */
+
+.xray-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.xray {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.625rem;
+  margin: 0;
+}
+
+.xray__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.xray__who {
+  margin-inline-start: auto;
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+.xray__window {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  min-height: 15rem;
+  overflow: hidden;
+  border: 2px solid var(--cyan);
+  border-radius: 0.875rem;
+  background: var(--ink);
+  cursor: none;
+  touch-action: pan-y;
+}
+
+.xray__inside {
+  padding: 1rem;
+}
+
+.xray__intro {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.fields {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fields li {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.fields code {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.fields code b {
+  color: var(--signal);
+}
+
+.fields span b {
+  color: var(--mint);
+}
+
+/* The closed file. It hides the content until the lens passes over it. */
+.xray__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.875rem;
+  padding: 1.5rem;
+  background: repeating-linear-gradient(135deg, var(--indigo) 0 14px, var(--stripe) 14px 28px);
+  transition: opacity 0.4s;
+}
+
+.xray__cover span {
+  height: 0.75rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 22%);
+}
+
+.xray__cover span:nth-child(2) {
+  width: 70%;
+}
+
+.xray__cover span:nth-child(3) {
+  width: 85%;
+}
+
+.xray__cover span:nth-child(4) {
+  width: 45%;
+}
+
+.xray__window.is-looking .xray__cover {
+  -webkit-mask-image: radial-gradient(circle 4.5rem at var(--mx) var(--my), transparent 96%, black 100%);
+  mask-image: radial-gradient(circle 4.5rem at var(--mx) var(--my), transparent 96%, black 100%);
+}
+
+.xray__lens {
+  position: absolute;
+  top: var(--my);
+  left: var(--mx);
+  width: 9rem;
+  height: 9rem;
+  border: 4px solid var(--white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--ink), 0 0 22px var(--glow), inset 0 0 18px rgb(38 183 205 / 35%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.xray__lens::after {
+  content: "";
+  position: absolute;
+  top: 88%;
+  left: 88%;
+  width: 3rem;
+  height: 0.625rem;
+  border-radius: 1rem;
+  background: var(--white);
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+
+.xray__window.is-looking .xray__lens {
+  opacity: 1;
+}
+
+.xray.is-open .xray__cover,
+.xray.is-open .xray__lens {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.xray.is-open .xray__window {
+  cursor: auto;
+}
+
+/* ---------- Chat simulation (the description field) ---------- */
+
+.desc-line {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--mint);
+  border-radius: 0.75rem;
+  background: var(--ink);
+}
+
+.desc-line code {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.chat {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 2px solid var(--panel-border);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, var(--chat-top), var(--ink));
+}
+
+.chat__window {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 9rem;
+}
+
+.chat__empty {
+  margin: auto;
+  opacity: 0.7;
+}
+
+.chat__bubble {
+  max-width: 90%;
+  margin: 0;
+  padding: 0.625rem 0.875rem;
+  border-radius: 1rem;
+}
+
+.chat__bubble--user {
+  align-self: flex-start;
+  border-start-start-radius: 0.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.chat__bubble--bot {
+  align-self: flex-end;
+  border: 1px solid var(--panel-border);
+  border-start-end-radius: 0.25rem;
+  background: var(--indigo);
+}
+
+.chat__bubble--typing {
+  display: flex;
+  gap: 0.25rem;
+  align-self: flex-end;
+  background: var(--indigo);
+}
+
+.chat__bubble--typing span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--white);
+  opacity: 0.6;
+}
+
+.chat__skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: end;
+  padding: 0.25rem 0.875rem;
+  border: 2px solid rgb(255 255 255 / 30%);
+  border-radius: 2rem;
+  color: rgb(255 255 255 / 70%);
+  transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.chat__skill-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 30%);
+  transition: background-color 0.3s;
+}
+
+.chat__skill.is-awake {
+  border-color: var(--ok);
+  color: var(--ok);
+  box-shadow: 0 0 18px rgb(94 227 156 / 40%);
+}
+
+.chat__skill.is-awake .chat__skill-dot {
+  background: var(--ok);
+}
+
+.chat__skill.is-asleep {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.chat__skill.is-asleep .chat__skill-dot {
+  background: var(--bad);
+}
+
+.chat__chips {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.chat-chip {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--paper);
+  border-radius: 1.5rem;
+  background: transparent;
+  color: var(--white);
+  font-weight: 600;
+  text-align: start;
+  transition: background-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+.chat-chip:hover {
+  background: var(--paper);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.chat-chip.is-sent {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+/* ---------- Cable tracer (paths in the folder tree) ---------- */
+
+.cable {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding: 1rem;
+  border-radius: 0.875rem;
+  background: rgb(43 44 104 / 60%);
+}
+
+.cable__lines {
+  display: grid;
+  gap: 0.625rem;
+  align-content: start;
+}
+
+.cable__caption {
+  margin: 0;
+  font-size: var(--text-min);
+  text-align: right;
+}
+
+.cable__line {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--paper);
+  border-radius: 0.625rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 3px 0 rgb(16 15 36 / 55%);
+  font-family: var(--font-code);
+  font-size: var(--text-min);
+  text-align: left;
+  overflow-wrap: anywhere;
+  transition: transform 0.15s;
+}
+
+.cable__line:hover {
+  border-color: var(--cyan);
+  background: var(--white);
+  transform: translateY(-1px);
+}
+
+.cable__line[aria-pressed="true"] {
+  border-color: var(--cyan);
+  background: var(--cyan);
+}
+
+.cable__tree {
+  margin: 0;
+  padding: 0;
+}
+
+.cable__tree li {
+  width: fit-content;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.cable__tree .l1 {
+  margin-left: 1rem;
+}
+
+.cable__tree .l2 {
+  margin-left: 2rem;
+}
+
+.cable__tree .is-lit {
+  background: var(--cyan);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.cable__wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cable__wire {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.cable__plug {
+  fill: var(--cyan);
+  stroke: var(--white);
+  stroke-width: 2;
+}
+
+.cable__note {
+  min-height: 1.6em;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+/* ---------- Template compare slider ---------- */
+
+/* Both panes share one grid cell, so the slider is as tall as the longer pane at every text size. */
+.compare {
+  position: relative;
+  display: grid;
+  min-height: 17rem;
+  overflow: hidden;
+  border: 2px solid var(--cyan);
+  border-radius: 0.875rem;
+}
+
+.compare__pane {
+  grid-area: 1 / 1;
+  padding: 1rem 1.25rem;
+}
+
+.compare__pane p {
+  margin: 0 0 0.25rem;
+}
+
+.compare__pane--filled {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.compare__pane--blank {
+  background: var(--ink);
+  color: var(--paper);
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.compare__pane .compare__label {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0 0.625rem;
+  border-radius: 1rem;
+  background: var(--cyan);
+  color: var(--ink);
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+/* The filled pane's label sits at the bottom left, in its own line below the text, so it never covers it. */
+.compare__pane--filled .compare__label {
+  order: 1;
+  align-self: flex-end;
+  margin: auto 0 0;
+  background: var(--mint);
+}
+
+.compare__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 4px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--ink);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.compare__handle::after {
+  content: "\2194";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 800;
+  transform: translate(-50%, -50%);
+}
+
+.compare__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  direction: ltr;
+}
+
+.compare:has(.compare__range:focus-visible) {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+
+/* ---------- Flip cards ---------- */
+
+.flip {
+  min-height: 15rem;
+  margin-bottom: 0.75rem;
+}
+
+.flip__inner {
+  position: relative;
+  display: grid;
+  min-height: inherit;
+}
+
+.flip__face {
+  grid-area: 1 / 1;
+  padding: 1rem 1.25rem;
+  border-radius: 0.875rem;
+  cursor: pointer;
+}
+
+.flip__face--front {
+  border: 2px solid var(--mint);
+  background: var(--ink);
+}
+
+.flip__face--back {
+  border: 2px solid var(--mint);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.flip__file {
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+.flip__face--back .flip__file code {
+  color: var(--indigo);
+}
+
+.flip__more {
+  margin: 0;
+  font-size: var(--text-min);
+  font-style: italic;
+}
+
+/* Without motion, the card simply swaps its faces. */
+.flip.is-flipped .flip__face--front {
+  visibility: hidden;
+}
+
+.flip:not(.is-flipped) .flip__face--back {
+  visibility: hidden;
+}
+
+/* ---------- Focus lens and the saboteur switches ---------- */
+
+.lens__text {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.lens-ring {
+  margin-top: 0.75rem;
+}
+
+.lens-ring legend {
+  float: none;
+  margin-bottom: 0.25rem;
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+.lens__label,
+.saboteur-title {
+  margin-bottom: 0.25rem;
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+.saboteur-output {
+  min-height: 14rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.saboteur-output dl {
+  margin-bottom: 0.75rem;
+}
+
+.saboteur-output dd {
+  margin: 0;
+}
+
+.saboteur-output p {
+  margin: 0;
+}
+
+.lens__count {
+  font-weight: 700;
+}
+
+.lens.is-sharp .lens__text {
+  color: var(--ok);
+}
+
+.lens-ring__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choice-feedback {
+  min-height: 0;
+  margin: 0.5rem 0 0;
+}
+
+.choice-feedback:empty {
+  display: none;
+}
+
+.lens-ring.is-right .choice-feedback,
+.lens-ring.is-wrong .choice-feedback {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.lens-ring.is-right .choice-feedback {
+  background: var(--ok-bg);
+}
+
+.lens-ring.is-wrong .choice-feedback {
+  background: var(--bad-bg);
+}
+
+.saboteur-line {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+  border: 2px solid var(--mint);
+  border-radius: 0.75rem;
+  background: var(--ink);
+}
+
+.saboteur-line .form-check-input {
+  float: none;
+  width: 2.5rem;
+  height: 1.375rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.saboteur-line .form-check-label {
+  cursor: pointer;
+}
+
+.saboteur-line.is-off {
+  border-color: var(--bad);
+  border-style: dashed;
+}
+
+.saboteur-line.is-off .form-check-label {
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+.saboteur-output .broken {
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+  background: var(--bad-soft);
+  color: var(--bad-ink);
+  font-weight: 700;
+}
+
+.saboteur-notes {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saboteur-notes li {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--bad-bg);
+}
+
+.saboteur-notes li:has(.status--ok) {
+  background: var(--ok-bg);
+}
+
+.quick-check .lens-ring__options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.quick-check.is-right .choice-feedback {
+  background: var(--ok-tint);
+}
+
+.quick-check.is-wrong .choice-feedback {
+  background: var(--bad-tint);
+}
+
+/* ---------- Path walk, line inspector and the broken path ---------- */
+
+.pathwalk__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--ink);
+  font-family: var(--font-code);
+}
+
+.pathwalk__seg {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.625rem;
+  border: 2px solid var(--mint);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-code);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.pathwalk__seg:hover,
+.pathwalk__seg.is-on {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.pathwalk__steps {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+
+/* Steps keep full contrast; the current step is marked by its background and border, not by fading the others. */
+.pathwalk__steps li {
+  padding: 0.25rem 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.pathwalk__steps li.is-on {
+  border-color: var(--mint);
+  background: rgb(97 189 175 / 22%);
+  font-weight: 700;
+}
+
+.inspector {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.inspect-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.625rem 0.875rem;
+  border: 3px solid var(--paper);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+  box-shadow: 0 4px 0 rgb(16 15 36 / 55%);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.inspect-line__n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: var(--white);
+  font-weight: 800;
+}
+
+.inspect-line:hover {
+  border-color: var(--cyan);
+  background: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgb(16 15 36 / 55%);
+}
+
+.inspect-line:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgb(16 15 36 / 55%);
+}
+
+.inspect-line.is-right {
+  border-color: var(--ok-ink);
+  background: var(--ok-soft);
+}
+
+.inspect-line.is-right .inspect-line__n {
+  background: var(--ok-ink);
+}
+
+.inspect-line.is-wrong {
+  border-color: var(--bad-ink);
+  background: var(--bad-soft);
+}
+
+.inspect-line.is-wrong .inspect-line__n {
+  background: var(--bad-ink);
+}
+
+.pathbreak__tree {
+  margin: 0 0 0.75rem;
+  padding: 0.75rem;
+  border: 1px dashed var(--panel-border);
+  border-radius: 0.75rem;
+}
+
+.pathbreak__tree .pathbreak__empty {
+  background: none;
+  color: var(--signal);
+  font-family: var(--font-base);
+  font-weight: 700;
+}
+
+.pathbreak__line {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--ink);
+  font-family: var(--font-code);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Refresh quick checks ---------- */
+
+.quick-check {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--mint);
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.quick-check legend {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+
+.quick-check .fname {
+  color: var(--indigo);
+}
+
+.quick-check__n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: var(--white);
+  font-size: var(--text-min);
+}
+
+.quick-check__hint {
+  margin: 0 0 0.5rem;
+  color: var(--indigo);
+  font-size: var(--text-min);
+  font-weight: 600;
+}
+
+.quick-check .option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  background: var(--white);
+  color: var(--ink);
+  text-align: start;
+}
+
+.quick-check .option-btn:hover {
+  border-color: var(--cyan);
+  background: rgb(38 183 205 / 12%);
+}
+
+/* A radio circle on every answer: the row is clearly something to tap. */
+.quick-check .btn-check + .option-btn::before {
+  content: "";
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  border: 2px solid var(--indigo);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.quick-check.is-right .btn-check:checked + .option-btn,
+.quick-check.is-wrong .btn-check:checked + .option-btn {
+  color: var(--ink);
+}
+
+/* A floated legend sits inside the card instead of on its border line. */
+.quick-check > legend {
+  float: right;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+
+.quick-check > legend + * {
+  clear: both;
+}
+
+.quick-check__q {
+  flex: 1;
+  min-width: 0;
+}
+
+.quick-check__q .fname {
+  white-space: nowrap;
+}
+
+/* ---------- Refresh output check ---------- */
+
+/* The "לתיקון" tag sits beside the text, in its own column, so it never covers a line. */
+.output-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--mint);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: start;
+  box-shadow: 0 3px 0 rgb(16 15 36 / 55%);
+  cursor: pointer;
+}
+
+.output-card:hover {
+  border-color: var(--cyan);
+  background: var(--white);
+}
+
+.output-card__lines {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 0.125rem;
+}
+
+.output-card__q {
+  font-weight: 700;
+}
+
+.output-card__flag {
+  flex: none;
+  margin-inline-start: 0;
+  white-space: nowrap;
+}
+
+.output-card.is-flagged {
+  border-style: dashed;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 2px var(--signal);
+}
+
+.output-card.is-flagged .output-card__flag {
+  display: inline-flex;
+}
+
+.output-card.is-right {
+  border-color: var(--ok);
+  box-shadow: 0 0 0 3px var(--ok);
+}
+
+.output-card.is-wrong {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 3px var(--bad);
+}
+
+.checks .stop__panel h3 {
+  margin-bottom: 0.75rem;
+}
+
+.output-rules {
+  margin-block: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 1rem;
+  background: rgb(43 44 104 / 55%);
+}
+
+.output-rules__title {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.output-rules__grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.output-rules__rule p {
+  margin-bottom: 0.5rem;
+}
+
+.template-box {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  padding-inline-start: 2rem;
+  border: 2px dashed var(--mint);
+  border-radius: 0.75rem;
+  background: var(--ink);
+  font-size: var(--text-min);
+}
+
+/* ---------- Screen sizes and preferences (one block per breakpoint) ---------- */
+
+@media (min-width: 992px) {
+  .wreck {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .xray-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 576px) {
+  .cable {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    direction: ltr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  /* Folder tree: smaller steps between levels and tighter chips leave room for whole file names. */
+  .dock {
+    padding: 0.375rem;
+  }
+
+  .dock--level-1 {
+    margin-left: 0.375rem;
+  }
+
+  .dock--level-2 {
+    margin-left: 0.75rem;
+  }
+
+  .dock--level-3 {
+    margin-left: 1.125rem;
+  }
+
+  .file-chip {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
+  }
+
+  /* The "לתיקון" badge never splits: if it does not fit beside the name, it moves below it. */
+  .file-chip__flag {
+    margin-inline-start: 0;
+    padding-inline: 0.375rem;
+    white-space: nowrap;
+  }
+
+  .cable__line {
+    padding-inline: 0.5rem;
+  }
+
+  .mission,
+  .quick-check {
+    padding: 0.75rem;
+  }
+
+  /* Answer cards: the answer reads as one sentence next to its radio circle, instead of a column per word. */
+  .quick-check .option-btn {
+    display: block;
+    position: relative;
+    padding-inline: 2.25rem 0.5rem;
+  }
+
+  .quick-check .btn-check + .option-btn::before {
+    position: absolute;
+    inset-inline-start: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}

@@ -68,7 +68,7 @@ Dive.wreck = (function () {
       return '<div class="dock dock--level-' + folder.level + '" data-folder="' + folder.id + '">' +
         "<" + tag + (tag === "button" ? ' type="button" class="dock__head"' : ' class="dock__head dock__head--label"') + ' data-folder="' + folder.id + '">' +
         ui.icon("folder2-open") + '<span dir="ltr" lang="en">' + folder.label + "</span></" + tag + ">" +
-        '<div class="dock__files">' + inside + "</div></div>";
+        '<div class="dock__files d-flex flex-wrap gap-2">' + inside + "</div></div>";
     }).join("");
   }
 
