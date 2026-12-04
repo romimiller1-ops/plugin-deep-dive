@@ -228,8 +228,8 @@ Dive.wreck = (function () {
     renderDetails(result);
     document.getElementById("wreck").classList.toggle("is-solved", result.level === "ok");
     ui.announce(messages[result.level]);
-    if (Dive.debrief) {
-      Dive.debrief.render();
+    if (Dive.results) {
+      Dive.results.render();
     }
   }
 
@@ -372,8 +372,8 @@ Dive.wreck = (function () {
     if (quiet !== true) {
       ui.announce("התרגול אופס.");
     }
-    if (Dive.debrief) {
-      Dive.debrief.render();
+    if (Dive.results) {
+      Dive.results.render();
     }
   }
 

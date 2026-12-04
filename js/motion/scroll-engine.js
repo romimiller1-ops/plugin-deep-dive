@@ -9,9 +9,9 @@ Dive.engine = (function () {
   var WATER_STOPS = [
     [0, [97, 189, 175], [38, 183, 205]],
     [25, [38, 183, 205], [51, 138, 202]],
-    [50, [51, 138, 202], [43, 44, 104]],
-    [75, [43, 44, 104], [25, 24, 52]],
-    [100, [25, 24, 52], [16, 15, 36]]
+    [50, [51, 138, 202], [44, 82, 156]],
+    [75, [44, 82, 156], [38, 60, 128]],
+    [100, [38, 60, 128], [32, 46, 106]]
   ];
 
   var root = document.documentElement;
@@ -33,7 +33,10 @@ Dive.engine = (function () {
   var navSections = [];
   var shownSection = null;
 
-  var state = { depth: 0, velocity: 0, ascending: false, offset: 0 };
+  var state = { depth: 0, maxDepth: 0, velocity: 0, ascending: false, offset: 0 };
+  /* Called with the id of the section the reader is in, whenever it changes (used to save the location). */
+  var sectionListeners = [];
+  var shownId = null;
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
@@ -83,7 +86,7 @@ Dive.engine = (function () {
     navSections = Array.prototype.filter.call(document.querySelectorAll("[data-nav-section]"), function (element) {
       return element.offsetParent !== null || element.getClientRects().length > 0;
     }).map(function (element) {
-      return { ids: element.dataset.navSection.split(" "), top: pageTop(element) };
+      return { ids: element.dataset.navSection.split(" "), id: element.id, top: pageTop(element) };
     });
 
     shownSection = undefined;
@@ -93,12 +96,18 @@ Dive.engine = (function () {
   function updateNav(y) {
     var line = y + viewportHeight * 0.35;
     var current = null;
+    var currentId = null;
     navSections.forEach(function (section) {
       if (section.top <= line) {
         current = section.ids;
+        currentId = section.id;
       }
     });
     var key = current ? current.join(" ") : null;
+    if (currentId && currentId !== shownId) {
+      shownId = currentId;
+      sectionListeners.forEach(function (listener) { listener(currentId); });
+    }
     if (key === shownSection) {
       return;
     }
@@ -190,6 +199,7 @@ Dive.engine = (function () {
     state.velocity = y - previousY;
     state.offset += position.ascent ? -state.velocity : state.velocity;
     state.depth = position.depth;
+    state.maxDepth = Math.max(state.maxDepth, position.depth);
     state.ascending = position.ascent;
     previousY = y;
 
@@ -234,5 +244,9 @@ Dive.engine = (function () {
     measure();
   }
 
-  return { init: init, state: state, measure: measure };
+  function onSection(listener) {
+    sectionListeners.push(listener);
+  }
+
+  return { init: init, state: state, measure: measure, onSection: onSection };
 })();

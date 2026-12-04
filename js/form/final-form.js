@@ -1,4 +1,4 @@
-/* Final form and the closing summary.
+/* Final form, the results board after a check, and the dive log after submitting.
    Each track has its own five questions (first track: the original set; refresh: "plugin checker" questions
    about the same example). One engine runs both: matching game, per-answer feedback, check, submit. */
 window.Dive = window.Dive || {};
@@ -10,12 +10,11 @@ Dive.logbook = (function () {
   var state = Dive.state.form;
 
   var submitted = false;
-  var form, summary, submitButton, submitStatus, retryButton;
+  var form, summary, submitButton, submitStatus, retryButton, confirmModal;
   var quizzes = {};
 
-  function track() {
-    return Dive.state.track === "refresh" ? "refresh" : "first";
-  }
+  var track = Dive.progress.track;
+  var percent = Dive.progress.formPercent;
 
   function quiz() {
     return quizzes[track()];
@@ -164,7 +163,7 @@ Dive.logbook = (function () {
     updateSubmit();
     document.getElementById("logbook-stale").hidden = false;
     document.getElementById("fb-" + feedbackId).classList.add("is-stale");
-    Dive.debrief.render();
+    Dive.results.render();
   }
 
   /* Checkbox questions: one line per option, picked or not, and whether that was the right call. */
@@ -199,6 +198,48 @@ Dive.logbook = (function () {
     box.innerHTML = value ? '<p class="thanks">' + data.form.thanks + "</p>" : "";
   }
 
+  /* ---------- Steps shared by both tracks' checks ---------- */
+
+  /* Which options of a tick question are ticked: { key: true/false }. */
+  function readTicks(idPrefix, defs) {
+    var picked = {};
+    Object.keys(defs).forEach(function (key) {
+      picked[key] = document.getElementById(idPrefix + key).checked;
+    });
+    return picked;
+  }
+
+  /* Returns a function that shows "missing" feedback for one question, or clears it, and records the problem. */
+  function missingReporter(results, problems) {
+    return function (key, fbId, text, element) {
+      if (results[key].status === "missing") {
+        setFeedback(fbId, "missing", text);
+        problems.push({ element: element, kind: "missing" });
+      } else {
+        setFeedback(fbId, null);
+      }
+    };
+  }
+
+  /* More ticks than the question allows does not meet the instructions (validation). */
+  function checkTickLimit(picked, max, fbId, message, element, problems) {
+    var tickedCount = Object.keys(picked).filter(function (key) { return picked[key]; }).length;
+    if (tickedCount > max) {
+      setFeedback(fbId, "invalid", message);
+      problems.push({ element: element, kind: "invalid" });
+    }
+  }
+
+  /* A changed tick or radio makes its feedback stale and clears the right/wrong marks on its rows. */
+  function clearMarksOnChange(inputSelector, rowSelector, staleKey) {
+    document.querySelectorAll(inputSelector).forEach(function (input) {
+      input.addEventListener("change", function () {
+        markStale(staleKey);
+        document.querySelectorAll(rowSelector).forEach(function (row) { row.classList.remove("is-right", "is-wrong"); });
+      });
+    });
+  }
+
   /* Runs the shared part of a check: missing answers first, then the score line. */
   /* problems: [{ element, kind: "missing" | "invalid" }]. Missing answers and answers that do not meet
      the instructions are counted and named separately. */
@@ -221,7 +262,7 @@ Dive.logbook = (function () {
       summary.innerHTML = ui.status(invalidCount ? "invalid" : "missing") + " <span>" + problemText + "</span>";
       problems[0].element.focus();
       ui.announce(problemText);
-      Dive.debrief.render();
+      Dive.results.render();
       return;
     }
     showAll();
@@ -232,20 +273,35 @@ Dive.logbook = (function () {
     updateSubmit();
     document.getElementById("logbook-stale").hidden = true;
 
-    var counts = { ok: 0, partial: 0, bad: 0 };
-    Object.keys(results).forEach(function (key) { counts[results[key].status] += 1; });
-    var level = counts.ok === 4 ? "ok" : counts.ok === 0 && counts.partial === 0 ? "bad" : "partial";
-    var parts = [];
-    if (counts.ok) { parts.push(counts.ok === 1 ? "תשובה אחת נכונה" : counts.ok + " תשובות נכונות"); }
-    if (counts.partial) { parts.push(counts.partial === 1 ? "תשובה אחת נכונה חלקית" : counts.partial + " תשובות נכונות חלקית"); }
-    if (counts.bad) { parts.push(counts.bad === 1 ? "תשובה אחת שכדאי לתקן" : counts.bad + " תשובות שכדאי לתקן"); }
-    var line = level === "ok"
-      ? (track() === "refresh" ? "עניתם נכון על כל השאלות. בודקי פלאגינים מוסמכים!" : "עניתם נכון על כל השאלות. כל הכבוד!")
-      : "מתוך 4 שאלות: " + parts.join(", ") + ". קראו את המשוב ליד כל שאלה, תקנו ובדקו שוב.";
-    var badge = level === "ok" ? "4 מתוך 4" : level === "bad" ? "עוד לא" : "חלקי";
-    summary.innerHTML = ui.status(level, badge) + " <span>" + line + "</span>";
-    summary.focus();
-    Dive.debrief.render();
+    /* The score, the summary and every next step now live in the results board under the form. */
+    summary.innerHTML = "";
+    addFeedbackNav(results);
+    Dive.results.render();
+    Dive.results.show();
+  }
+
+  /* Under the feedback of every question that needs fixing: go on to the next one, or back to the board. */
+  function addFeedbackNav(results) {
+    var keys = toFix(results);
+    keys.forEach(function (key, index) {
+      var box = document.getElementById("fb-" + FEEDBACK_IDS[track()][key]);
+      var next = keys[index + 1];
+      box.insertAdjacentHTML("beforeend", '<p class="feedback__nav">' +
+        (next ? '<button type="button" class="btn btn-dive btn-sm" data-goto="q:' + next + '">לשאלה הבאה לתיקון</button>' : "") +
+        '<button type="button" class="btn btn-back btn-sm" data-goto="results">חזרה ללוח התוצאות<svg class="bi" aria-hidden="true"><use href="#chevron-down"></use></svg></button></p>');
+    });
+  }
+
+  /* The scored questions of each track, in their on-screen order (Q1 to Q4), and their feedback boxes. */
+  var FEEDBACK_IDS = {
+    first: { match: "match", first: "first", checks: "checks", count: "count" },
+    refresh: { match: "r-match", stage: "r-stage", checks: "r-checks", pick: "r-pick" }
+  };
+
+  function toFix(results) {
+    return Object.keys(FEEDBACK_IDS[track()]).filter(function (key) {
+      return results[key] && results[key].status !== "ok";
+    });
   }
 
   /* ---------- First track: the original five questions ---------- */
@@ -294,10 +350,7 @@ Dive.logbook = (function () {
     function check() {
       var step = document.getElementById("q-first");
       var count = document.getElementById("q-count");
-      var picked = {};
-      Object.keys(data.form.checks).forEach(function (key) {
-        picked[key] = document.getElementById("q-check-" + key).checked;
-      });
+      var picked = readTicks("q-check-", data.form.checks);
       var results = {
         match: scoring.scoreMatch(match.pairs()),
         first: scoring.scoreFirstStep(step.value),
@@ -306,22 +359,11 @@ Dive.logbook = (function () {
       };
 
       var problems = [];
-      function missing(key, fbId, text, element) {
-        if (results[key].status === "missing") {
-          setFeedback(fbId, "missing", text);
-          problems.push({ element: element, kind: "missing" });
-        } else {
-          setFeedback(fbId, null);
-        }
-      }
+      var missing = missingReporter(results, problems);
       missing("match", "match", results.match.remaining === 1 ? "נותר קובץ אחד בלי תפקיד." : "נותרו " + results.match.remaining + " קבצים בלי תפקיד.", match.firstButton());
       missing("first", "first", "בחרו פעולה.", step);
       missing("checks", "checks", "סמנו לפחות אפשרות אחת.", document.getElementById("q-check-grounded"));
-      var tickedCount = Object.keys(picked).filter(function (key) { return picked[key]; }).length;
-      if (tickedCount > data.form.checksMax) {
-        setFeedback("checks", "invalid", data.form.checksTooMany);
-        problems.push({ element: document.getElementById("q-check-grounded"), kind: "invalid" });
-      }
+      checkTickLimit(picked, data.form.checksMax, "checks", data.form.checksTooMany, document.getElementById("q-check-grounded"), problems);
       missing("count", "count", "כתבו מספר.", count);
       if (results.count.status === "invalid") {
         setFeedback("count", "invalid", data.form.count.feedback[results.count.reason]);
@@ -345,12 +387,7 @@ Dive.logbook = (function () {
     function listen() {
       document.getElementById("q-first").addEventListener("change", function () { markResult(this, null); markStale("first"); });
       document.getElementById("q-count").addEventListener("input", function () { markResult(this, null); markStale("count"); });
-      document.querySelectorAll('[data-check] input').forEach(function (box) {
-        box.addEventListener("change", function () {
-          markStale("checks");
-          document.querySelectorAll("[data-check]").forEach(function (row) { row.classList.remove("is-right", "is-wrong"); });
-        });
-      });
+      clearMarksOnChange("[data-check] input", "[data-check]", "checks");
     }
 
     return {
@@ -412,10 +449,7 @@ Dive.logbook = (function () {
 
     function check() {
       var stage = document.getElementById("r-stage");
-      var picked = {};
-      Object.keys(cfg.checks).forEach(function (key) {
-        picked[key] = document.getElementById("r-check-" + key).checked;
-      });
+      var picked = readTicks("r-check-", cfg.checks);
       var pick = pickedValue();
       var results = {
         match: scoring.scoreMatch(match.pairs(), cfg.match.items),
@@ -425,22 +459,11 @@ Dive.logbook = (function () {
       };
 
       var problems = [];
-      function missing(key, fbId, text, element) {
-        if (results[key].status === "missing") {
-          setFeedback(fbId, "missing", text);
-          problems.push({ element: element, kind: "missing" });
-        } else {
-          setFeedback(fbId, null);
-        }
-      }
+      var missing = missingReporter(results, problems);
       missing("match", "r-match", results.match.remaining === 1 ? "נותרה תקלה אחת בלי קובץ." : "נותרו " + results.match.remaining + " תקלות בלי קובץ.", match.firstButton());
       missing("stage", "r-stage", "בחרו שלב.", stage);
       missing("checks", "r-checks", "סמנו לפחות אפשרות אחת.", document.getElementById("r-check-skillspot"));
-      var tickedCount = Object.keys(picked).filter(function (key) { return picked[key]; }).length;
-      if (tickedCount > cfg.checksMax) {
-        setFeedback("r-checks", "invalid", cfg.checksTooMany);
-        problems.push({ element: document.getElementById("r-check-skillspot"), kind: "invalid" });
-      }
+      checkTickLimit(picked, cfg.checksMax, "r-checks", cfg.checksTooMany, document.getElementById("r-check-skillspot"), problems);
       missing("pick", "r-pick", "בחרו קובץ אחד.", document.getElementById("r-pick-skillfile"));
       learnedFeedback("r-learned", "fb-r-learned");
       markField(stage, results.stage.status === "missing");
@@ -462,18 +485,8 @@ Dive.logbook = (function () {
 
     function listen() {
       document.getElementById("r-stage").addEventListener("change", function () { markResult(this, null); markStale("r-stage"); });
-      document.querySelectorAll("[data-r-check] input").forEach(function (box) {
-        box.addEventListener("change", function () {
-          markStale("r-checks");
-          document.querySelectorAll("[data-r-check]").forEach(function (row) { row.classList.remove("is-right", "is-wrong"); });
-        });
-      });
-      document.querySelectorAll('input[name="r-pick"]').forEach(function (radio) {
-        radio.addEventListener("change", function () {
-          markStale("r-pick");
-          document.querySelectorAll("[data-r-pick]").forEach(function (row) { row.classList.remove("is-right", "is-wrong"); });
-        });
-      });
+      clearMarksOnChange("[data-r-check] input", "[data-r-check]", "r-checks");
+      clearMarksOnChange('input[name="r-pick"]', "[data-r-pick]", "r-pick");
     }
 
     return {
@@ -547,13 +560,34 @@ Dive.logbook = (function () {
     return outcome.passed || outcome.keptPass ? "ok" : "failed";
   }
 
+  function timeNow() {
+    var now = new Date();
+    return now.getHours() + ":" + (now.getMinutes() < 10 ? "0" : "") + now.getMinutes();
+  }
+
   function onSaveResult(ok) {
     retryButton.hidden = ok;
     if (ok) {
-      showSubmitStatus(outcomeKind(lastOutcome), "ההגשה נשמרה במערכת הלמידה. " + outcomeText(lastOutcome));
+      showSubmitStatus(outcomeKind(lastOutcome), "נשמר במערכת הלמידה בשעה " + timeNow() + ". " + outcomeText(lastOutcome));
     } else {
       showSubmitStatus("error", "השמירה במערכת הלמידה נכשלה. אל תסגרו את החלון ונסו שוב.");
     }
+  }
+
+  /* "הגשה" opens a short confirmation first: the score, pass or not, and that answers lock after submitting. */
+  function confirmSubmit() {
+    if (submitted || submitButton.disabled) {
+      return;
+    }
+    /* A plain confirmation, no push to keep fixing: the learner chose to submit.
+       It stays because submitting test answers cannot be undone (WCAG 3.3.4). */
+    var body = "<p>הציון שלכם: <strong>" + percent() + " מתוך 100</strong>.</p>" +
+      "<p>אחרי ההגשה אי אפשר לשנות תשובות או להחליף מסלול.</p>";
+    if (!Dive.lms.isConnected()) {
+      body += "<p>היחידה פתוחה מחוץ למערכת הלמידה, ולכן הציון לא יישמר.</p>";
+    }
+    document.getElementById("submit-confirm-body").innerHTML = body;
+    confirmModal.show();
   }
 
   function submit() {
@@ -567,24 +601,42 @@ Dive.logbook = (function () {
     /* After submitting, the track can no longer change. */
     Dive.track.lock();
 
-    var score = Math.round(state.result.score / state.result.total * 100);
+    var score = percent();
+    var learned = document.getElementById(quiz().learnedId).value;
     if (!Dive.lms.isConnected()) {
       lastOutcome = Dive.lms.outcomeFor(score);
-      showSubmitStatus(lastOutcome.passed ? "local" : "failed", "ההגשה הסתיימה. " + outcomeText(lastOutcome) + " הציון לא נשמר – היחידה פתוחה מחוץ למערכת הלמידה.");
+      Dive.lms.clearLocation();
+      Dive.results.finish(lastOutcome, learned);
+      showSubmitStatus(lastOutcome.passed ? "local" : "failed", "ההגשה הסתיימה. " + outcomeText(lastOutcome) + " הציון לא נשמר, כי היחידה פתוחה מחוץ למערכת הלמידה.");
       return;
     }
-    var learned = document.getElementById(quiz().learnedId).value;
-    lastOutcome = Dive.lms.submitAttempt(Dive.report.buildInteractions(state.result, learned), score);
-    onSaveResult(lastOutcome.ok);
+    Dive.results.finish(Dive.lms.outcomeFor(score), learned);
+    /* A short "saving" state first, so the learner sees that something is happening. */
+    showSubmitStatus("saving", "שומרים את ההגשה במערכת הלמידה…");
+    window.setTimeout(function () {
+      lastOutcome = Dive.lms.submitAttempt(Dive.report.buildInteractions(state.result, learned), score);
+      onSaveResult(lastOutcome.ok);
+    }, 60);
   }
 
   function bindCounter(fieldId, countId, feedbackId) {
     var field = document.getElementById(fieldId);
+    var NEAR = 230;
+    var warned = false;
     function update() {
-      document.getElementById(countId).textContent = field.value.length + "/" + field.maxLength + " תווים";
+      var counter = document.getElementById(countId);
+      counter.textContent = field.value.length + "/" + field.maxLength + " תווים";
+      counter.classList.toggle("is-near", field.value.length >= NEAR);
     }
     field.addEventListener("input", function () {
       update();
+      /* Announced once when the limit gets close, not on every key. */
+      if (field.value.length >= NEAR && !warned) {
+        warned = true;
+        ui.announce("נותרו " + (field.maxLength - field.value.length) + " תווים.");
+      } else if (field.value.length < NEAR) {
+        warned = false;
+      }
       if (state.result) {
         document.getElementById(feedbackId).classList.add("is-stale");
       }
@@ -609,7 +661,7 @@ Dive.logbook = (function () {
     summary.innerHTML = "";
     document.getElementById("logbook-stale").hidden = true;
     updateSubmit();
-    Dive.debrief.render();
+    Dive.results.render();
   }
 
   function init() {
@@ -622,7 +674,12 @@ Dive.logbook = (function () {
     quizzes.first = createFirstQuiz();
     quizzes.refresh = createRefreshQuiz();
 
-    submitButton.addEventListener("click", submit);
+    confirmModal = window.bootstrap.Modal.getOrCreateInstance(document.getElementById("submit-confirm"));
+    submitButton.addEventListener("click", confirmSubmit);
+    document.getElementById("submit-confirm-go").addEventListener("click", function () {
+      confirmModal.hide();
+      submit();
+    });
     retryButton.addEventListener("click", function () {
       onSaveResult(Dive.lms.retry());
     });
@@ -662,44 +719,15 @@ Dive.logbook = (function () {
     reset: reset,
     hasProgress: hasProgress,
     isSubmitted: function () { return submitted; },
+    check: function () {
+      if (!submitted) {
+        quiz().check();
+      }
+    },
+    toFix: toFix,
+    feedbackId: function (key) { return "fb-" + FEEDBACK_IDS[track()][key]; },
+    questionKeys: function () { return Object.keys(FEEDBACK_IDS[track()]); },
+    learnedText: function () { return document.getElementById(quiz().learnedId).value.trim(); },
     links: function (result, wreckScore) { return quizzes[result.track].links(result, wreckScore); }
   };
-})();
-
-Dive.debrief = (function () {
-  function render() {
-    var ui = Dive.ui;
-    var wreck = Dive.state.wreck;
-    var form = Dive.state.form;
-    var refresh = Dive.state.track === "refresh";
-    var box = document.getElementById("debrief-result");
-
-    /* The summary appears only after the form answers have been checked. */
-    document.getElementById("debrief").hidden = !form.result;
-    var wreckValid = wreck.result && !wreck.stale;
-    var formValid = form.result && !form.stale;
-    var lines = [];
-
-    lines.push("<li>" + (refresh ? "תיקון הסידור של עמית" : "שיבוץ הקבצים") + ": " + (wreckValid ? wreck.result.score + " מתוך 6 במקום" : "עדיין לא נבדק") + "</li>");
-    lines.push("<li>בדיקת ההבנה: " + (formValid ? Math.round(form.result.score * 100) / 100 + " מתוך 4 נקודות" : "עדיין לא נבדק") + "</li>");
-
-    var message = refresh
-      ? "כדי לראות את התמונה המלאה, תקנו ובדקו גם את הסידור של עמית."
-      : "כדי לראות את התמונה המלאה, בדקו גם את תרגול שיבוץ הקבצים.";
-    var links = "";
-    var list = formValid ? Dive.logbook.links(form.result, wreckValid ? wreck.result.score : 6) : [];
-    if (wreckValid && formValid) {
-      var perfect = wreck.result.score === 6 && form.result.score === 4;
-      message = perfect
-        ? ui.status("ok", "עמדתם בכל היעדים") + " <span>כל הפעילויות הושלמו בלי טעויות. אפשר להגיש בלב שלם.</span>"
-        : ui.status("partial", "השלמתם, אבל עם טעויות") + " <span>עברתם על כל הפעילויות, ונשארו כמה תשובות שלא מדויקות. מומלץ לחזור לחלקים שבקישורים, לתקן ולבדוק שוב לפני ההגשה.</span>";
-    }
-    if (formValid && list.length && !(wreckValid && wreck.result.score === 6 && form.result.score === 4)) {
-      links = '<p class="debrief__links">כדאי לחזור אל: ' + list.join(" · ") + "</p>";
-    }
-    var tone = message.indexOf("status--ok") !== -1 ? "is-ok" : message.indexOf("status--partial") !== -1 ? "is-partial" : "";
-    box.innerHTML = "<ul>" + lines.join("") + '</ul><p class="debrief__message ' + tone + '">' + message + "</p>" + links;
-  }
-
-  return { render: render };
 })();

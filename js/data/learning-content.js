@@ -396,5 +396,19 @@ Dive.content = {
       },
       link: "למה זה חשוב: בסידור קיים, הדרך המהירה למצוא תקלה היא לעבור על כל נתיב בהוראות ולבדוק שהוא באמת מוביל לקובץ."
     }
+  },
+
+  /* Results board after a check, and the dive log after submitting. */
+  results: {
+    /* Section names for "continue from where you stopped". */
+    sections: {
+      "what-is-plugin": "מה זה פלאגין",
+      example: "הדוגמה",
+      dive: "מבנה התיקיות",
+      wreck: { first: "סידור הקבצים", refresh: "בדיקת הסידור" },
+      ascent: "שלבי הפיתוח",
+      checks: "נתיבים ותוצר",
+      logbook: "בדיקת ההבנה"
+    }
   }
 };

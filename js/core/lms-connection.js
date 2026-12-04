@@ -16,6 +16,7 @@ Dive.lms = (function () {
   var startTime = Date.now();
   var entryStatus = "";
   var entryScore = NaN;
+  var learnerName = "";
 
   /* Guarded read: returns "" when there is no LMS connection or the field is empty. */
   function get(field) {
@@ -68,6 +69,11 @@ Dive.lms = (function () {
     return pad(Math.min(Math.floor(seconds / 3600), 9999), 4) + ":" + pad(Math.floor(seconds / 60) % 60, 2) + ":" + pad(seconds % 60, 2);
   }
 
+  /* A clock time in the SCORM 1.2 interaction time format HH:MM:SS. */
+  function clockTime(date) {
+    return pad(date.getHours(), 2) + ":" + pad(date.getMinutes(), 2) + ":" + pad(date.getSeconds(), 2);
+  }
+
   /* Closes the session once; safe to call from several exit paths.
      pipwerks sets cmi.core.exit itself (suspend while incomplete, logout after passed/failed). */
   function quit() {
@@ -96,12 +102,17 @@ Dive.lms = (function () {
     lessonMode = get("cmi.core.lesson_mode") || "normal";
     entryStatus = get("cmi.core.lesson_status");
     entryScore = parseFloat(get("cmi.core.score.raw"));
-    showGreeting(formatName(get("cmi.core.student_name")));
+    learnerName = formatName(get("cmi.core.student_name"));
+    showGreeting(learnerName);
     showNotice(isReviewMode() ? NOTICE_REVIEW : alreadyPassed() ? NOTICE_PASSED : "");
 
     restoreSuspend();
     Dive.prefs.onSave(scheduleSuspend);
     window.addEventListener("pagehide", function () {
+      if (locationTimer) {
+        locationTimer = null;
+        writeLastLocation();
+      }
       writeSuspend();
       quit();
     });
@@ -156,6 +167,80 @@ Dive.lms = (function () {
     suspendTimer = window.setTimeout(writeSuspend, 500);
   }
 
+
+  /* ---------- Where the learner stopped: cmi.core.lesson_location ----------
+     "track|sectionId" (well under the 255-character limit). Outside an LMS the same value is kept in
+     localStorage, so the "continue" offer works on the live site too. Nothing is written in review/browse mode. */
+  var LOCATION_KEY = "dive-location";
+  var locationTimer = null;
+
+  function parseLocation(raw) {
+    var parts = String(raw || "").split("|");
+    if (parts.length !== 2 || (parts[0] !== "first" && parts[0] !== "refresh") || !parts[1]) {
+      return null;
+    }
+    return { track: parts[0], section: parts[1] };
+  }
+
+  function readLocation() {
+    if (connected) {
+      return parseLocation(get("cmi.core.lesson_location"));
+    }
+    try {
+      return parseLocation(window.localStorage.getItem(LOCATION_KEY));
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function writeLocation(value) {
+    window.clearTimeout(locationTimer);
+    locationTimer = null;
+    if (connected) {
+      if (!canReport()) {
+        return;
+      }
+      if (scorm.set("cmi.core.lesson_location", value)) {
+        scorm.save();
+      } else {
+        logFailure("cmi.core.lesson_location");
+      }
+      return;
+    }
+    try {
+      if (value) {
+        window.localStorage.setItem(LOCATION_KEY, value);
+      } else {
+        window.localStorage.removeItem(LOCATION_KEY);
+      }
+    } catch (error) {
+      /* Storage can be blocked (private mode, some iframes): the offer is a convenience only. */
+    }
+  }
+
+  /* Called on every section change; a short delay keeps quick scrolling from writing on every section. */
+  function saveLocation(track, section) {
+    if (connected && !canReport()) {
+      return;
+    }
+    lastLocation = track + "|" + section;
+    window.clearTimeout(locationTimer);
+    locationTimer = window.setTimeout(function () {
+      writeLocation(track + "|" + section);
+    }, 1500);
+  }
+
+  var lastLocation = "";
+
+  function writeLastLocation() {
+    if (lastLocation) {
+      writeLocation(lastLocation);
+    }
+  }
+
+  function clearLocation() {
+    writeLocation("");
+  }
 
   /* review = re-opening a finished attempt, browse = Moodle preview: nothing is stored in either. */
   function isReviewMode() {
@@ -255,6 +340,9 @@ Dive.lms = (function () {
     } else if (!outcome.keptPass) {
       pending.push({ key: "cmi.core.lesson_status", value: "failed" });
     }
+    /* The attempt is finished: the next visit starts from the track cards. */
+    window.clearTimeout(locationTimer);
+    pending.push({ key: "cmi.core.lesson_location", value: "" });
     /* The attempt is finished either way. pipwerks would write "suspend" after a fail,
        so we set exit ourselves and switch off its own exit handling before quit. */
     pending.push({ key: "cmi.core.exit", value: "logout" });
@@ -287,7 +375,14 @@ Dive.lms = (function () {
     init: init,
     isConnected: isConnected,
     isReviewMode: isReviewMode,
+    alreadyPassed: alreadyPassed,
+    learnerName: function () { return learnerName; },
+    minutesSinceStart: function () { return Math.max(1, Math.round((Date.now() - startTime) / 60000)); },
+    readLocation: readLocation,
+    saveLocation: saveLocation,
+    clearLocation: clearLocation,
     outcomeFor: outcomeFor,
+    clockTime: clockTime,
     submitAttempt: submitAttempt,
     retry: retry
   };

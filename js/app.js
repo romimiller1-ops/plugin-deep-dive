@@ -57,8 +57,9 @@
   Dive.wreck.init();
   Dive.stations.init();
   Dive.logbook.init();
+  Dive.results.init();
   /* The track goes last: choosing it shows the content and starts the practice and the form from its own start. */
   Dive.track.init();
-  Dive.debrief.render();
+  Dive.results.render();
   Dive.engine.measure();
 })();

@@ -8,7 +8,8 @@
 window.Dive = window.Dive || {};
 
 Dive.tooltip = (function () {
-  var HIDE_DELAY = 150;
+  /* Short grace time only, so the pointer can cross onto the tooltip text; the bridge in the CSS covers the gap. */
+  var HIDE_DELAY = 60;
 
   function setup(button) {
     var wrap = document.createElement("span");
@@ -27,8 +28,15 @@ Dive.tooltip = (function () {
     var hovering = false;
     var focused = false;
 
+    /* One tooltip at a time: opening this one closes any other at once
+       (moving along the text-size buttons used to show two, one fading out under the next). */
     function show() {
       window.clearTimeout(timer);
+      document.querySelectorAll(".tip-wrap.is-tip-open").forEach(function (other) {
+        if (other !== wrap) {
+          other.classList.remove("is-tip-open");
+        }
+      });
       tip.textContent = button.dataset.tip;
       wrap.classList.add("is-tip-open");
     }
@@ -42,14 +50,25 @@ Dive.tooltip = (function () {
       }, HIDE_DELAY);
     }
 
-    wrap.addEventListener("mouseenter", function () {
-      hovering = true;
-      show();
+    /* Mouse only: a touch tap fires no "leave", so it would leave the tooltip stuck open. */
+    wrap.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse") {
+        hovering = true;
+        show();
+      }
     });
-    wrap.addEventListener("mouseleave", function () {
+    wrap.addEventListener("pointerleave", function () {
       hovering = false;
       hideSoon();
     });
+    /* The browser may not report a "leave" when the button moves away from a still pointer
+       (e.g. the top bar resizes after a text-size click), so every pointer move checks again. */
+    document.addEventListener("pointermove", function (event) {
+      if (hovering && !wrap.contains(event.target)) {
+        hovering = false;
+        hideSoon();
+      }
+    }, { passive: true });
     /* Keyboard focus only: a mouse click does not leave a tooltip stuck on the screen. */
     button.addEventListener("focus", function () {
       if (button.matches(":focus-visible")) {

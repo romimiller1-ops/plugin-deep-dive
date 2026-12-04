@@ -29,40 +29,9 @@ Dive.report = (function () {
     return pairs;
   }
 
-  /* Q2: the text of the chosen option, as the learner saw it. */
-  function firstStepText(value) {
-    var option = document.querySelector('#q-first option[value="' + value + '"]');
-    return option ? option.textContent.trim() : value;
-  }
-
-  /* Q3: the label of every ticked option, in the order they appear. */
-  function checksResponse(picked) {
-    return Object.keys(Dive.content.form.checks).filter(function (key) {
-      return picked[key];
-    }).map(function (key) {
-      return document.querySelector('label[for="q-check-' + key + '"]').textContent.trim();
-    }).join(SEPARATOR);
-  }
-
-  function checksPattern() {
-    var right = {};
-    Object.keys(Dive.content.form.checks).forEach(function (key) {
-      right[key] = Dive.content.form.checks[key].right;
-    });
-    return checksResponse(right);
-  }
-
   /* SCORM 1.2 text fields reject line breaks and anything past 255 characters. */
   function cleanText(text) {
     return String(text || "").replace(/\s*[\r\n]+\s*/g, " ").trim().slice(0, MAX_TEXT);
-  }
-
-  function pad(number) {
-    return (number < 10 ? "0" : "") + number;
-  }
-
-  function clockTime(date) {
-    return pad(date.getHours()) + ":" + pad(date.getMinutes()) + ":" + pad(date.getSeconds());
   }
 
   /* SCORM 1.2 result: "correct", "wrong", or a decimal. A partly right answer is reported as its share of
@@ -89,11 +58,13 @@ Dive.report = (function () {
     return symptomResponse(pairs);
   }
 
+  /* A select's chosen option, as the learner saw it (Q2 in both tracks). */
   function optionText(selectId, value) {
     var option = document.querySelector("#" + selectId + ' option[value="' + value + '"]');
     return option ? option.textContent.trim() : value;
   }
 
+  /* The label of every ticked option, in the order they appear (Q3 in both tracks). */
   function labelsResponse(prefix, defs, picked) {
     return Object.keys(defs).filter(function (key) {
       return picked[key];
@@ -102,6 +73,7 @@ Dive.report = (function () {
     }).join(SEPARATOR);
   }
 
+  /* The ticks a fully right answer has. */
   function rightPicks(defs) {
     var right = {};
     Object.keys(defs).forEach(function (key) {
@@ -141,8 +113,8 @@ Dive.report = (function () {
       {
         id: "Q2_first_step_in_plugin_dev",
         type: "choice",
-        student_response: cleanText(firstStepText(answers.first)),
-        pattern: cleanText(firstStepText(Dive.content.form.firstStep.right)),
+        student_response: cleanText(optionText("q-first", answers.first)),
+        pattern: cleanText(optionText("q-first", Dive.content.form.firstStep.right)),
         result: outcome(results.first),
         weighting: "1",
         time: time
@@ -150,8 +122,8 @@ Dive.report = (function () {
       {
         id: "Q3_checks_for_valid_output",
         type: "choice",
-        student_response: cleanText(checksResponse(answers.picked)),
-        pattern: cleanText(checksPattern()),
+        student_response: cleanText(labelsResponse("q-check-", Dive.content.form.checks, answers.picked)),
+        pattern: cleanText(labelsResponse("q-check-", Dive.content.form.checks, rightPicks(Dive.content.form.checks))),
         result: outcome(results.checks),
         weighting: "1",
         time: time
@@ -213,7 +185,7 @@ Dive.report = (function () {
   /* result: state.form.result after a valid check (it carries its track). learnedText: the optional open answer.
      Order: the track first, then Q1-Q4, then the open answer if there is one. */
   function buildInteractions(result, learnedText, now) {
-    var time = clockTime(now || new Date());
+    var time = Dive.lms.clockTime(now || new Date());
     var track = result.track === "refresh" ? "refresh" : "first";
     var list = [trackInteraction(track, time)].concat(
       track === "refresh" ? refreshTrackItems(result.answers, result.results, time) : firstTrackItems(result.answers, result.results, time)

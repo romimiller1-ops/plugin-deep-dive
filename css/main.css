@@ -16,7 +16,6 @@
 /* ---------- Tokens ---------- */
 :root {
   color-scheme: dark;
-
   --ink: #191834;
   --indigo: #2b2c68;
   --blue: #338aca;
@@ -25,8 +24,6 @@
   --paper: #f4fbfa;
   --white: #ffffff;
   --signal: #ffb38a;
-
-  /* Feedback: right is always green, wrong is always red (on dark and on light backgrounds). */
   --ok: #5ee39c;
   --bad: #ff8080;
   --partial: #ffd166;
@@ -39,9 +36,8 @@
   --bad-tint: #fef2f2;
   --ok-soft: #dcfce7;
   --bad-soft: #fee2e2;
-
-  /* Decorative surfaces */
   --sky-bottom: #d4efe9;
+  --line-light: rgb(43 44 104 / 18%);
   --stripe: #313276;
   --chat-top: #23235a;
   --skin: #f2c9a8;
@@ -49,31 +45,26 @@
   --pick-tint: #d4f1f7;
   --pick-ink: #0e7490;
   --card-refresh: #14283f;
-
   --panel-bg: rgb(25 24 52 / 92%);
   --panel-border: rgb(97 189 175 / 45%);
+  --shadow-deep: inset 0 1px 0 rgb(255 255 255 / 14%), 0 24px 60px -20px rgb(10 12 40 / 55%);
+  --grad-cta: linear-gradient(135deg, #2b2c68, #191834);
+  --grad-accent: linear-gradient(135deg, #5fe0d0, #26b7cd);
   --glow: rgb(38 183 205 / 55%);
-
   --font-base: "Assistant", "Arial Hebrew", Arial, sans-serif;
   --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
   --text-body: 1.125rem;
   --text-min: 1rem;
   --text-h3: 1.375rem;
   --text-h2: clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem);
   --text-h1: clamp(1.625rem, 1.4rem + 0.9vw, 1.875rem);
-
   --nav-height: 4.5rem;
   --radius: 1.25rem;
   --scene-space: clamp(4rem, 12vh, 8rem);
-
-  /* Runtime values written by scroll-engine.js */
   --water-top: #61bdaf;
   --water-bottom: #26b7cd;
   --progress: 0;
   --depth-ratio: 0;
-
-  /* Bootstrap integration */
   --bs-body-font-family: var(--font-base);
   --bs-body-font-size: var(--text-body);
   --bs-body-color: var(--white);
@@ -81,12 +72,14 @@
   --bs-link-color-rgb: 97, 189, 175;
   --bs-link-hover-color-rgb: 255, 255, 255;
   --bs-font-monospace: var(--font-code);
+  --wide-zoom: 1;
 }
 
 /* ---------- Base ---------- */
 html {
   scroll-padding-top: calc(var(--nav-height) + 1rem);
   scroll-behavior: auto;
+  font-size: clamp(100%, 1.1111vw, 160%);
 }
 
 .is-motion {
@@ -135,6 +128,12 @@ pre {
   outline: 3px solid var(--white);
   outline-offset: 2px;
   box-shadow: 0 0 0 6px var(--ink);
+}
+
+/* Pressed state for the custom (non-Bootstrap) buttons: a small push down while held,
+   so every button answers a click, not only a hover. Bootstrap buttons use their own --bs-btn-active-* vars. */
+:is(.term__btn, .term__close, .chat-chip, .dock__head, .output-card, .pathwalk__seg):active {
+  transform: translateY(1px);
 }
 
 .bi {
@@ -286,9 +285,9 @@ pre {
   align-items: flex-start;
   gap: 0.25em;
   padding: 0.5em 0.75em;
-  border-radius: 0.75em;
-  background: var(--panel-bg);
   font-variant-numeric: tabular-nums;
+  border-radius: 1rem;
+  background: var(--panel-bg);
 }
 
 .depth-hud__path {
@@ -319,21 +318,24 @@ pre {
 .btn-dive {
   --bs-btn-bg: var(--ink);
   --bs-btn-color: var(--white);
-  --bs-btn-border-color: var(--ink);
   --bs-btn-hover-bg: var(--indigo);
   --bs-btn-hover-color: var(--white);
-  --bs-btn-hover-border-color: var(--indigo);
   --bs-btn-active-bg: var(--indigo);
   --bs-btn-active-color: var(--white);
-  --bs-btn-active-border-color: var(--indigo);
   --bs-btn-font-weight: 700;
   --bs-btn-font-size: 1.25rem;
   --bs-btn-padding-x: 2rem;
   --bs-btn-padding-y: 0.75rem;
-  --bs-btn-border-radius: 3rem;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  --bs-btn-border-radius: 2rem;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-border-color: transparent;
+  background-image: var(--grad-cta);
+  box-shadow: 0 10px 24px -12px rgb(25 24 52 / 70%);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 /* ---------- Surface (hero) ---------- */
@@ -526,13 +528,13 @@ pre {
   width: fit-content;
   max-width: 100%;
   padding: 0.5rem 1.25rem;
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   background: var(--panel-bg);
   color: var(--white);
+  box-shadow: var(--shadow-deep);
 }
 
 .panel {
-  /* Bootstrap components inside dark panels. */
   --bs-body-bg: var(--ink);
   --bs-body-color: var(--white);
   --bs-border-color: var(--mint);
@@ -541,16 +543,16 @@ pre {
   --bs-emphasis-color: var(--white);
   margin: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
-  background: var(--panel-bg);
   color: var(--white);
-  box-shadow: 0 18px 50px rgb(16 15 36 / 35%);
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow-deep);
 }
 
+/* A section title inside a panel keeps its chip, without a second shadow on the panel's own shadow. */
 .panel h2 {
-  padding: 0;
-  background: none;
+  box-shadow: none;
 }
 
 /* Folder stops */
@@ -595,6 +597,8 @@ pre {
 }
 
 .logbook h2 {
+  padding: 0;
+  background: none;
   color: var(--ink);
 }
 
@@ -625,10 +629,8 @@ pre {
 .btn-action {
   --bs-btn-bg: var(--cyan);
   --bs-btn-color: var(--ink);
-  --bs-btn-border-color: var(--cyan);
   --bs-btn-hover-bg: var(--white);
   --bs-btn-hover-color: var(--ink);
-  --bs-btn-hover-border-color: var(--white);
   --bs-btn-active-bg: var(--mint);
   --bs-btn-active-color: var(--ink);
   --bs-btn-active-border-color: var(--mint);
@@ -641,6 +643,12 @@ pre {
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
+  --bs-btn-border-radius: 2rem;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  background-image: var(--grad-accent);
+  box-shadow: 0 10px 24px -12px rgb(38 183 205 / 80%);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .action-row {
@@ -717,13 +725,18 @@ pre {
   --bs-btn-padding-x: 2rem;
   --bs-btn-padding-y: 0.75rem;
   --bs-btn-border-radius: 3rem;
+  border-width: 2px;
+}
+
+/* Outlined while it is the second option; the dark text applies only then.
+   As the main next step (.btn-dive) it keeps the white text of every main button. */
+#logbook-submit.btn-outline-dark {
   --bs-btn-color: var(--ink);
   --bs-btn-border-color: var(--ink);
   --bs-btn-hover-bg: var(--ink);
   --bs-btn-hover-color: var(--white);
   --bs-btn-disabled-color: var(--indigo);
   --bs-btn-disabled-border-color: var(--indigo);
-  border-width: 2px;
 }
 
 .char-count,
@@ -769,7 +782,7 @@ pre {
    so its space is fixed too: bigger text never squeezes the content column. */
 @media (min-width: 1200px) {
   main .container-xxl {
-    padding-inline-end: 272px;
+    padding-inline-end: calc(272px * var(--wide-zoom));
   }
 }
 
@@ -869,9 +882,10 @@ pre {
 
 .video-frame {
   overflow: hidden;
-  border: 2px solid var(--panel-border);
-  border-radius: 1rem;
   background: var(--ink);
+  border: 0;
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-deep);
 }
 
 .definition {
@@ -1036,8 +1050,6 @@ pre {
   gap: 0.375rem;
   min-height: 2.75rem;
   padding: 0.25rem 0.75rem;
-  border: 2px solid var(--mint);
-  border-radius: 0.5rem;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-code);
@@ -1045,6 +1057,9 @@ pre {
   overflow-wrap: anywhere;
   touch-action: none;
   cursor: grab;
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px -6px rgb(10 12 40 / 60%);
 }
 
 .file-chip[aria-pressed="true"] {
@@ -1064,9 +1079,10 @@ pre {
 .dock {
   padding: 0.5rem;
   border: 1px solid var(--panel-border);
-  border-radius: 0.75rem;
-  background: rgb(43 44 104 / 70%);
   direction: ltr;
+  border-color: transparent;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 9%);
 }
 
 .dock + .dock {
@@ -1247,7 +1263,8 @@ pre {
   margin-top: 0.5rem;
 }
 
-.feedback.is-stale {
+/* Old feedback fades after an answer changes; the buttons under it stay crisp and clickable. */
+.feedback.is-stale > :not(.feedback__nav) {
   opacity: 0.7;
 }
 
@@ -1338,21 +1355,18 @@ pre {
   min-height: 2.75rem;
 }
 
-.debrief {
-  max-width: 48rem;
-  margin-top: 2.5rem;
-}
-
-.logbook h2,
-.debrief h2 {
-  padding: 0;
-  background: none;
-  color: var(--ink);
-}
-
 .modal {
   --bs-modal-color: var(--ink);
   --bs-modal-bg: var(--white);
+}
+
+/* Bootstrap gives the dialog a fixed 500px. In rem it grows with the text (and with large screens),
+   so the buttons keep their place side by side instead of wrapping under each other. */
+@media (min-width: 576px) {
+  .modal {
+    --bs-modal-width: 31.25rem;
+    --bs-modal-margin: 1.75rem;
+  }
 }
 
 .modal-title {
@@ -2892,10 +2906,11 @@ pre {
   position: relative;
   padding: 0.5rem 0.75rem;
   padding-inline-start: 2.75rem;
-  border: 1px solid var(--indigo);
-  border-radius: 0.625rem;
-  background: var(--white);
   counter-increment: chain;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(25 24 52 / 6%);
 }
 
 .chain li::before {
@@ -2908,7 +2923,7 @@ pre {
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 50%;
-  background: var(--indigo);
+  background: var(--grad-cta);
   color: var(--white);
   font-size: var(--text-min);
   font-weight: 700;
@@ -2937,12 +2952,53 @@ pre {
 /* ---------- Text size: normal / medium / large ----------
    Every size in this file is in rem, so changing the root size scales all the text.
    At normal size the design guide's 16–30px range holds; the larger levels exceed it on purpose (WCAG 1.4.4). */
+/* Proportional on every screen: up to 1440px wide the root size is the browser's (16px by default);
+   beyond it, the root grows with the screen (1.111vw = 16px at 1440px), so a large monitor or a TV
+   shows the same layout, just bigger, instead of a narrow column in a sea of empty space. Every size
+   is in rem, so text, spacing and column widths all grow together. Capped at 160%. */
 html[data-text-size="medium"] {
-  font-size: 118.75%;
+  font-size: clamp(118.75%, 1.3194vw, 190%);
 }
 
 html[data-text-size="large"] {
-  font-size: 137.5%;
+  font-size: clamp(137.5%, 1.5278vw, 220%);
+}
+
+/* The top-bar tools and the depth gauge are drawn in px on purpose (they keep one size at every text
+   level), so on wide screens they grow by zoom, in steps that follow the same 1440px base. */
+@media (min-width: 1600px) {
+  :root {
+    --wide-zoom: 1.11;
+  }
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --wide-zoom: 1.25;
+  }
+}
+
+@media (min-width: 2000px) {
+  :root {
+    --wide-zoom: 1.39;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --wide-zoom: 1.53;
+  }
+}
+
+@media (min-width: 2304px) {
+  :root {
+    --wide-zoom: 1.6;
+  }
+}
+
+.nav-tools,
+.depth-hud {
+  zoom: var(--wide-zoom);
 }
 
 /* ---------- Track visibility ----------
@@ -3760,27 +3816,6 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   box-shadow: 0 0 0 0.25rem rgb(22 101 52 / 25%);
 }
 
-.debrief__message {
-  padding: 0.875rem 1rem;
-  border-radius: 0.75rem;
-  border-inline-start: 4px solid var(--indigo);
-  background: var(--white);
-}
-
-.debrief__message.is-ok {
-  border-color: var(--ok-ink);
-  background: var(--ok-tint);
-}
-
-.debrief__message.is-partial {
-  border-color: var(--partial-ink);
-  background: var(--notice-bg);
-  color: var(--ink);
-}
-
-.debrief__links a {
-  font-weight: 700;
-}
 
 /* ==========================================================================
    Track picker, sorting-check stages, quick checks and form colours.
@@ -4227,15 +4262,16 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   width: 100%;
   margin: 0;
   overflow: hidden;
-  border: 2px solid transparent;
-  border-radius: 1.5rem;
-  background: var(--ink);
   color: var(--white);
   text-align: start;
-  box-shadow: 0 16px 36px rgb(25 24 52 / 30%);
   cursor: pointer;
   padding: 1.125rem 1.25rem;
   gap: 0.25rem;
+  border: 0;
+  border-radius: 1.75rem;
+  background: radial-gradient(120% 90% at 100% 0%, rgb(38 183 205 / 35%), transparent 60%),
+    linear-gradient(160deg, #23245a, #191834);
+  box-shadow: 0 24px 50px -22px rgb(25 24 52 / 70%);
 }
 
 .track-card__top {
@@ -4249,11 +4285,11 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
 .track-card__icon {
   display: grid;
   place-items: center;
-  background: var(--cyan);
   color: var(--ink);
   width: 3.25rem;
   height: 3.25rem;
   border-radius: 1rem;
+  background: var(--grad-accent);
 }
 
 .track-card__icon .bi {
@@ -4271,10 +4307,12 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   align-items: center;
   gap: 0.5rem;
   border-radius: 2rem;
-  background: var(--cyan);
+  background: var(--grad-accent);
   color: var(--ink);
   font-weight: 700;
   margin-top: 0.5rem;
+  /* Room for the diver beside the call to action. */
+  margin-inline-end: 3.5rem;
   padding: 0.5rem 1.125rem;
 }
 
@@ -4527,13 +4565,14 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
 
 /* ---------- Track cards: solid dark backgrounds (7:1 or more for every text) ---------- */
 .track-card--refresh {
-  background: var(--card-refresh);
+  background: radial-gradient(120% 90% at 100% 0%, rgb(97 189 175 / 35%), transparent 60%),
+    linear-gradient(160deg, #173052, #14283f);
 }
 
 .track-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 22px 44px rgb(25 24 52 / 40%), 0 0 0 4px rgb(38 183 205 / 30%);
-  border-color: var(--cyan);
+  border-color: transparent;
 }
 
 .track-card--refresh:hover {
@@ -4720,5 +4759,727 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
 
   .cable__line {
     padding-inline: 0.5rem;
+  }
+}
+
+/* ==========================================================================
+   Final polish (Dec 2026): results board, action bar, dive log, surfacing,
+   "continue from where you stopped", and print.
+   ========================================================================== */
+
+/* ---------- Continue from where you stopped (hero) ---------- */
+.resume {
+  max-width: 34rem;
+  margin: 0 0 1rem;
+  padding: 0.875rem 1rem;
+  color: var(--white);
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow-deep);
+}
+
+.resume__text {
+  margin: 0;
+  font-weight: 700;
+}
+
+.resume__note {
+  margin: 0.25rem 0 0.75rem;
+  font-size: var(--text-min);
+}
+
+.resume__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Results board ---------- */
+.results {
+  max-width: 48rem;
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 2px solid var(--indigo);
+  border-radius: var(--radius);
+  background: var(--white);
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+.results h2 {
+  margin-bottom: 1rem;
+}
+
+.results h2:focus {
+  outline: none;
+}
+
+.results h2:focus-visible {
+  outline: 3px solid var(--indigo);
+}
+
+.results__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.results__head .status {
+  padding: 0.125rem 0.75rem;
+  border: 2px solid currentcolor;
+  border-radius: 2rem;
+}
+
+.results__num {
+  font-size: var(--text-h1);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.results__num small {
+  font-size: var(--text-min);
+  font-weight: 600;
+}
+
+.results__line {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+
+/* Score gauge with a mark at the pass score. */
+.gauge {
+  position: relative;
+  height: 0.75rem;
+  margin-top: 1rem;
+  border-radius: 1rem;
+  background: var(--sky-bottom);
+}
+
+.gauge__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--value);
+  border-radius: 1rem;
+  background: var(--partial-ink);
+}
+
+.gauge__fill--ok {
+  background: var(--ok-ink);
+}
+
+.gauge__fill--bad {
+  background: var(--bad-ink);
+}
+
+.gauge__pass {
+  position: absolute;
+  inset-block: -0.375rem;
+  inset-inline-start: var(--pass);
+  width: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.gauge__legend {
+  margin: 0.375rem 0 0;
+  padding-inline-start: calc(var(--pass) - 1.5rem);
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+.results__label {
+  margin: 1.75rem 0 0.25rem;
+  font-size: var(--text-body);
+  color: var(--indigo);
+}
+
+.results__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.results__row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.results__what {
+  display: grid;
+}
+
+.results__title {
+  font-weight: 600;
+}
+
+.results__detail,
+.results__note {
+  font-size: var(--text-min);
+  color: var(--indigo);
+}
+
+/* Summary: the activities, a message, links back, and the chain. */
+.summary {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.summary__title {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-h3);
+  color: var(--ink);
+}
+
+.summary__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.summary__message {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--indigo);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+
+.summary__message.is-ok {
+  border-color: var(--ok-ink);
+  background: var(--ok-tint);
+}
+
+.summary__message.is-partial {
+  border-color: var(--partial-ink);
+  background: var(--notice-bg);
+}
+
+.summary__links {
+  margin: 0.75rem 0 0;
+  font-weight: 700;
+}
+
+.summary__links a {
+  color: var(--indigo);
+}
+
+.chain-block {
+  margin-top: 1.5rem;
+}
+
+.chain-block .chain__title {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+/* "Back to the results" and other way-back buttons: clearly a button, with an arrow. */
+.btn-back {
+  --bs-btn-bg: var(--white);
+  --bs-btn-color: var(--indigo);
+  --bs-btn-border-color: var(--indigo);
+  --bs-btn-hover-bg: var(--indigo);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-hover-border-color: var(--indigo);
+  --bs-btn-active-bg: var(--ink);
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-border-color: var(--ink);
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-width: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  box-shadow: 0 2px 0 var(--indigo);
+}
+
+.btn-back:hover {
+  box-shadow: 0 4px 12px rgb(43 44 104 / 30%);
+  transform: translateY(-1px);
+}
+
+.btn-back .bi {
+  width: 1em;
+  height: 1em;
+}
+
+.results__note {
+  margin: 0.75rem 0 0;
+}
+
+.results__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sky-bottom);
+}
+
+.results .stale-note {
+  margin-top: 1.25rem;
+}
+
+/* The submit button keeps its size; its colour follows whether it is the main next step. */
+#logbook-submit.btn-dive {
+  border-width: 2px;
+}
+
+/* Next steps under each question's feedback. */
+.feedback__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+}
+
+/* Secondary-size buttons in the feedback, the board rows and the bar (still a 44px touch target). */
+.feedback__nav .btn,
+.results__row .btn,
+.summary__list .btn,
+.results-bar .btn,
+.chain__controls .btn {
+  --bs-btn-font-size: var(--text-min);
+  --bs-btn-padding-x: 1rem;
+  --bs-btn-padding-y: 0.375rem;
+  --bs-btn-border-radius: 2rem;
+  min-height: 2.75rem;
+}
+
+.char-count.is-near {
+  color: var(--partial-ink);
+  font-weight: 700;
+}
+
+.submit-status.is-saving {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+/* ---------- Action bar (bottom of the screen, after a check) ---------- */
+.results-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1020;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.625rem max(1rem, env(safe-area-inset-left));
+  padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+  color: var(--ink);
+  border-top: 0;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 -12px 32px -16px rgb(25 24 52 / 35%);
+}
+
+.results-bar[hidden] {
+  display: none;
+}
+
+.results-bar__text {
+  flex: 1;
+  font-weight: 600;
+}
+
+.results-bar .bi {
+  margin-inline-start: 0.25rem;
+}
+
+/* Room at the end of the page, so the bar never covers the last lines. */
+.has-results-bar body {
+  padding-bottom: 4.5rem;
+}
+
+/* ---------- Dive log (after submitting) ---------- */
+.divelog {
+  max-width: 48rem;
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 2px solid var(--indigo);
+  border-radius: var(--radius);
+  background: var(--white);
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+.divelog.is-passed {
+  border-color: var(--ok-ink);
+  box-shadow: 0 0 0 2px var(--ok-ink), 0 18px 40px -20px rgb(25 24 52 / 30%);
+}
+
+.divelog h2:focus {
+  outline: none;
+}
+
+.divelog h2:focus-visible {
+  outline: 3px solid var(--indigo);
+}
+
+.divelog__kicker {
+  margin: 0;
+  color: var(--indigo);
+  font-size: var(--text-min);
+  font-weight: 700;
+}
+
+.divelog__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.divelog__item {
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--paper);
+}
+
+.divelog__item dt {
+  font-size: var(--text-min);
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.divelog__item dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.divelog__again {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--bad-ink);
+  background: var(--bad-tint);
+}
+
+.divelog__again p {
+  margin: 0;
+}
+
+.divelog__again p + p {
+  margin-top: 0.5rem;
+}
+
+.divelog__quote {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--blue);
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: var(--paper);
+}
+
+.divelog__quote-title {
+  margin: 0;
+  font-size: var(--text-min);
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.divelog__quote-text {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-h3);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+/* The chain as a cable: links light up one after another. Unlit links keep full text contrast. */
+.divelog .chain li {
+  border-style: dashed;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.divelog .chain li::before {
+  background: var(--sky-bottom);
+  color: var(--ink);
+  transition: background-color 0.4s ease;
+}
+
+.divelog .chain li.is-lit {
+  border-style: solid;
+  border-color: var(--blue);
+  background: var(--pick-tint);
+}
+
+.divelog .chain li.is-lit::before {
+  background: var(--indigo);
+  color: var(--white);
+}
+
+.chain__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.chain__status {
+  font-size: var(--text-min);
+  font-weight: 600;
+}
+
+.divelog__actions {
+  margin-top: 1.5rem;
+}
+
+.divelog__actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- Surfacing: bubbles rise once after a pass (decorative, motion only) ---------- */
+.surfacing {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.surfacing[hidden] {
+  display: none;
+}
+
+.surfacing__light {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(38 183 205 / 0%), rgb(212 239 233 / 45%));
+  opacity: 0;
+  animation: surfacing-light 2.6s ease-out forwards;
+}
+
+.surfacing__bubble {
+  position: absolute;
+  bottom: -3rem;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border: 2px solid rgb(38 183 205 / 70%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 35%);
+  animation: surfacing-rise 1.9s ease-in var(--delay) forwards;
+}
+
+@keyframes surfacing-light {
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes surfacing-rise {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surfacing {
+    display: none;
+  }
+
+  .divelog .chain li,
+  .divelog .chain li::before {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Modern layer (Dec 2026): the same sea and the same parallax, with a current look:
+   solid panels without outlines, soft depth, rounded pills and gradient buttons.
+   Only rules that are new here; the restyled panels, buttons and cards were merged into their original rules.
+   No blur and no see-through panels: every text sits on a solid colour, so the
+   contrast stays as strong as before. Sizes stay in the 16-30px range.
+   ========================================================================== */
+
+/* ---------- Type ---------- */
+h1,
+h2 {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- Buttons: gradient pills with a soft glow ---------- */
+.btn-dive:hover,
+.btn-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -12px rgb(38 183 205 / 70%);
+}
+
+.btn-action:hover {
+  background-image: none;
+}
+
+/* Answer buttons on the dark panels (the form keeps its own original dark buttons). */
+.panel .option-btn {
+  --bs-btn-border-radius: 0.875rem;
+  border-color: transparent;
+  box-shadow: 0 4px 14px -8px rgb(10 12 40 / 60%);
+}
+
+/* ---------- Light areas (hero, form, results): floating white cards ---------- */
+/* The form questions keep their original framed look (border, dark answer buttons, framed options). */
+.results,
+.divelog {
+  border: 0;
+  border-radius: 1.5rem;
+  box-shadow: 0 1px 2px rgb(25 24 52 / 6%), 0 18px 40px -20px rgb(25 24 52 / 30%);
+}
+
+/* ---------- The divers: one on each track card, the one that jumps, and the one on the rail ----------
+   Each track has its own colour (fins and mask): cyan for the first track, mint for the refresh track.
+   The rail diver takes the colour of the chosen track, so the diver that jumped is the one that rides the rail. */
+.track-card__diver {
+  position: absolute;
+  bottom: 1rem;
+  inset-inline-end: 1.25rem;
+  width: 2.75rem;
+  height: 4.4rem;
+  transform: rotate(180deg);
+  filter: drop-shadow(0 0 10px var(--glow));
+  pointer-events: none;
+}
+
+.is-motion .track-card:hover .track-card__diver,
+.is-motion .track-card:focus-visible .track-card__diver {
+  animation: diver-ready 1.2s ease-in-out infinite;
+}
+
+@keyframes diver-ready {
+  50% {
+    transform: rotate(180deg) translateY(4px);
+  }
+}
+
+/* The chosen track's diver is in the water (on the rail), not on its card. */
+.track-card[aria-pressed="true"] .track-card__diver {
+  visibility: hidden;
+}
+
+.track-card--refresh .diver__fin,
+.track-card--refresh .diver__mask,
+.dive-jump--refresh .diver__fin,
+.dive-jump--refresh .diver__mask,
+[data-track="refresh"] .depth-hud .diver__fin,
+[data-track="refresh"] .depth-hud .diver__mask {
+  fill: var(--mint);
+}
+
+.dive-jump {
+  position: fixed;
+  inset: 0;
+  z-index: 1035;
+  pointer-events: none;
+}
+
+.dive-jump__diver {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 10px var(--glow));
+  will-change: transform;
+}
+
+.dive-jump__splash {
+  position: absolute;
+  width: 120px;
+  height: 36px;
+  border: 2px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.dive-jump__splash.is-on {
+  animation: dive-splash 0.7s ease-out forwards;
+}
+
+@keyframes dive-splash {
+  from {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.2);
+  }
+}
+
+/* While the jumping diver swims to the rail, the rail one waits, so there is only ever one diver. */
+.is-diver-flying .depth-hud__diver {
+  visibility: hidden;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 575.98px) {
+  .results,
+  .divelog {
+    padding: 1rem;
+  }
+
+  .results__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .results__row .status {
+    grid-column: 1 / -1;
+  }
+
+  .results__row .results__what {
+    grid-column: 1 / -1;
+  }
+
+  .results-bar__text {
+    flex-basis: calc(100% - 5rem);
+  }
+}
+
+/* ---------- Print: only the dive log, in black on white ---------- */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #debrief,
+  #debrief * {
+    visibility: visible;
+  }
+
+  #debrief {
+    position: absolute;
+    inset: 0 0 auto;
+    margin: 0;
+    border: 2px solid #000;
+    color: #000;
+  }
+
+  #debrief .chain li {
+    border-style: solid;
+    background: none;
+  }
+
+  .divelog__actions,
+  .chain__controls,
+  #logbook-retry {
+    display: none;
   }
 }

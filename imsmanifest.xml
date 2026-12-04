@@ -52,6 +52,7 @@
       <file href="js/data/learning-content.js"/>
       <file href="js/form/final-form.js"/>
       <file href="js/form/lms-report.js"/>
+      <file href="js/form/results-board.js"/>
       <file href="js/activities/folder-exploration.js"/>
       <file href="js/activities/refresh-checks.js"/>
       <file href="js/activities/scratch-cards.js"/>
@@ -59,6 +60,7 @@
       <file href="js/activities/file-sorting.js"/>
       <file href="js/motion/background-animation.js"/>
       <file href="js/motion/scroll-engine.js"/>
+      <file href="js/motion/dive-jump.js"/>
       <file href="js/ui/glossary.js"/>
       <file href="js/ui/text-size-buttons.js"/>
       <file href="js/ui/menu-fit.js"/>

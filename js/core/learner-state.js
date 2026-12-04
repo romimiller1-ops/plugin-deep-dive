@@ -9,6 +9,19 @@ Dive.state = {
   form: { result: null, stale: false }
 };
 
+/* Read-only views of the state that several modules need, defined once here. */
+Dive.progress = {
+  /* The active track; "first" until the learner chooses, so every module has a track to render. */
+  track: function () {
+    return Dive.state.track === "refresh" ? "refresh" : "first";
+  },
+  /* The checked form's score out of 100 (call only after a check). */
+  formPercent: function () {
+    var result = Dive.state.form.result;
+    return Math.round(result.score / result.total * 100);
+  }
+};
+
 /* Shared UI helpers used by every activity. */
 Dive.ui = (function () {
   var STATUS = {

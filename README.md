@@ -43,6 +43,7 @@
 - **כשל בשמירה:** מוצג כפתור ״ניסיון חוזר״, שמשלח שוב רק את השדות שנכשלו.
 - **מצב צפייה (review/browse):** שום דבר לא נכתב, וההגשה חסומה.
 - **`cmi.suspend_data`:** שומר את גודל הטקסט בלבד.
+- **`cmi.core.lesson_location`:** שומר את המסלול ואת החלק שבו הלומד נמצא (למשל `refresh|wreck`). בכניסה הבאה מוצעת האפשרות ״ממשיכים משם״. התשובות לא נשמרות, רק המקום. בהגשה השדה מתרוקן. מחוץ למערכת הלמידה אותו ערך נשמר ב־localStorage.
 
 ## מבנה הקבצים
 
@@ -60,6 +61,7 @@ js/core/learning-track.js             learning-track choice and switching
 js/data/learning-content.js           all texts, answers and feedback
 js/form/final-form.js                 final form (both tracks) and the closing summary
 js/form/lms-report.js                 builds the SCORM interaction records
+js/form/results-board.js              results board after a check, action bar, dive log after submitting
 js/activities/folder-exploration.js   activities in the opening and the folder dive
 js/activities/scratch-cards.js        scratch cards (with a button alternative)
 js/activities/file-sorting.js         sorting the files into folders (refresh: spot, then fix)
@@ -67,6 +69,7 @@ js/activities/refresh-checks.js       refresh track: path, description and outpu
 js/activities/development-stages.js   the four development stages
 js/motion/scroll-engine.js            scroll position, depth gauge and current section
 js/motion/background-animation.js     decorative background animation
+js/motion/dive-jump.js                the diver that jumps into the water when a track is chosen
 js/ui/glossary.js                     glossary terms and side panel
 js/ui/text-size-buttons.js            text-size buttons
 js/ui/menu-fit.js                     top menu: full when it fits, folded otherwise

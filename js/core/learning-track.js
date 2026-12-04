@@ -50,7 +50,11 @@ Dive.track = (function () {
 
   /* Moves the reader to the first section of the chosen track. */
   function goToStart(track) {
-    var target = document.getElementById(START[track]);
+    goTo(START[track]);
+  }
+
+  function goTo(sectionId) {
+    var target = document.getElementById(sectionId);
     Dive.engine.measure();
     target.scrollIntoView({ behavior: Dive.motion.isEnabled() ? "smooth" : "auto", block: "start" });
     var heading = target.querySelector("h2");
@@ -72,11 +76,12 @@ Dive.track = (function () {
     }
     renderPicker(track);
     if (changed || opts.reset) {
-      Dive.wreck.setTrack(track);
+      /* The form first: the practices re-render the results board, which must not see the old track's answers. */
       Dive.logbook.reset();
+      Dive.wreck.setTrack(track);
       Dive.quickchecks.reset();
     }
-    Dive.debrief.render();
+    Dive.results.render();
     Dive.engine.measure();
     window.dispatchEvent(new Event("resize"));
     if (opts.announce) {
@@ -98,9 +103,60 @@ Dive.track = (function () {
     modal.show();
   }
 
-  function enter(next) {
+  /* ---------- "Continue from where you stopped" ---------- */
+  function sectionLabel(sectionId, track) {
+    var label = Dive.content.results.sections[sectionId];
+    return label && typeof label === "object" ? label[track] : label;
+  }
+
+  /* A saved section counts only if it belongs to the saved track. */
+  function sectionFits(sectionId, track) {
+    var element = document.getElementById(sectionId);
+    if (!element || !sectionLabel(sectionId, track)) {
+      return false;
+    }
+    var only = element.closest("[data-track-only]");
+    return !only || only.getAttribute("data-track-only").split(" ").indexOf(track) !== -1;
+  }
+
+  function hideResume() {
+    document.getElementById("resume").hidden = true;
+  }
+
+  function offerResume() {
+    if (Dive.lms.isReviewMode() || Dive.lms.alreadyPassed()) {
+      return;
+    }
+    var saved = Dive.lms.readLocation();
+    if (!saved || !sectionFits(saved.section, saved.track)) {
+      return;
+    }
+    var box = document.getElementById("resume");
+    document.getElementById("resume-text").textContent = "בפעם הקודמת עצרתם ב״" + sectionLabel(saved.section, saved.track) +
+      "״, במסלול ״" + labels[saved.track] + "״. להמשיך משם?";
+    box.hidden = false;
+    document.getElementById("resume-go").addEventListener("click", function () {
+      hideResume();
+      apply(saved.track, { reset: true, announce: "ממשיכים במסלול ״" + labels[saved.track] + "״, מ״" + sectionLabel(saved.section, saved.track) + "״." });
+      goTo(saved.section);
+    });
+    document.getElementById("resume-skip").addEventListener("click", function () {
+      hideResume();
+      Dive.lms.clearLocation();
+      cards()[0].focus();
+      ui.announce("מתחילים מההתחלה. בחרו מסלול.");
+    });
+  }
+
+  /* card: the chosen card, when the choice came from a click (the diver jumps off it into the water). */
+  function enter(next, card) {
+    hideResume();
+    /* The diver is copied before the track opens (while the card is still where the reader sees it). */
+    var flight = Dive.diveJump.prepare(card);
     apply(next, { reset: true, announce: "נבחר המסלול ״" + labels[next] + "״." });
-    goToStart(next);
+    flight.start(function () {
+      goToStart(next);
+    });
   }
 
   /* A card click: the first choice opens the track at once. Changing tracks with no answers yet
@@ -116,7 +172,7 @@ Dive.track = (function () {
       return;
     }
     if (!current() || !hasProgress()) {
-      enter(next);
+      enter(next, card);
       return;
     }
     askToSwitch(next);
@@ -183,8 +239,16 @@ Dive.track = (function () {
       }
     });
 
+    /* Save where the learner is, so a later visit can offer to continue from there. */
+    Dive.engine.onSection(function (sectionId) {
+      if (current() && !locked && sectionFits(sectionId, current())) {
+        Dive.lms.saveLocation(current(), sectionId);
+      }
+    });
+
     /* The unit always opens on the two track cards: nothing opens until the learner chooses. */
     renderPicker(null);
+    offerResume();
   }
 
   return { init: init, lock: lock, current: current };
