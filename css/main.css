@@ -339,31 +339,37 @@ pre {
 }
 
 /* ---------- Surface (hero) ---------- */
-.svg-defs {
-  position: absolute;
-}
-
+/* The wave lives in a band of fixed height at the bottom of the opening (--wave-band), not in a share of its
+   height, so the bottom padding can always keep the text above it, whatever the screen and text size. */
 .surface {
+  --wave-band: 6rem;
   position: relative;
   display: flex;
   align-items: center;
   min-height: 100svh;
-  padding-block: calc(var(--nav-height) + 2rem) 18vh;
+  padding-block: calc(var(--nav-height) + 2rem) max(18vh, calc(var(--wave-band) + 1rem));
   color: var(--ink);
 }
 
+/* The sky: a full rectangle above the band, and inside the band only the part above the wave
+   (the same curve as .surface__crest, in the band's own 0-1 coordinates). */
 .surface__sky {
+  --sky-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1V0.5C0.83 0.1 0.67 0.1 0.5 0.5C0.33 0.9 0.17 0.9 0 0.44Z'/%3E%3C/svg%3E");
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, var(--paper), var(--sky-bottom));
-  clip-path: url("#sky-clip");
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave-band) + 1px) no-repeat,
+    var(--sky-wave) bottom / 100% var(--wave-band) no-repeat;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave-band) + 1px) no-repeat,
+    var(--sky-wave) bottom / 100% var(--wave-band) no-repeat;
 }
 
 .surface__crest {
   position: absolute;
-  inset: 0;
+  inset-inline: 0;
+  bottom: 0;
   width: 100%;
-  height: 100%;
+  height: var(--wave-band);
   fill: none;
   stroke: var(--white);
   stroke-width: 3;
@@ -4212,10 +4218,11 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   box-shadow: none;
 }
 
-/* ---------- Opening fits one screen before a track is chosen ---------- */
+/* ---------- Opening fits one screen before a track is chosen ----------
+   The bottom padding clears the wave's highest point (10% into the band), so the note under the cards never touches it. */
 .js:not([data-track]) .surface {
   min-height: 100svh;
-  padding-block: calc(var(--nav-height) + 0.75rem) 2.5rem;
+  padding-block: calc(var(--nav-height) + 0.75rem) calc(var(--wave-band) * 0.9 + 0.75rem);
 }
 
 .surface .row {
@@ -4269,6 +4276,8 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   gap: 0.25rem;
   border: 0;
   border-radius: 1.75rem;
+  /* The diver stands in the card's bottom corner; this keeps every line of text beside it, not under it. */
+  --diver-room: 3.5rem;
   background: radial-gradient(120% 90% at 100% 0%, rgb(38 183 205 / 35%), transparent 60%),
     linear-gradient(160deg, #23245a, #191834);
   box-shadow: 0 24px 50px -22px rgb(25 24 52 / 70%);
@@ -4311,9 +4320,15 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   color: var(--ink);
   font-weight: 700;
   margin-top: 0.5rem;
-  /* Room for the diver beside the call to action. */
-  margin-inline-end: 3.5rem;
   padding: 0.5rem 1.125rem;
+}
+
+/* Room for the diver: text and the call to action never run into its corner, at every text size. */
+.track-card__kicker,
+.track-card__title,
+.track-card__desc,
+.track-card__cta {
+  margin-inline-end: var(--diver-room);
 }
 
 .track-picker__note {
@@ -4467,8 +4482,8 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
 }
 
 @media (max-width: 575.98px) {
-  .js:not([data-track]) .surface {
-    padding-bottom: 1rem;
+  .surface {
+    --wave-band: 4rem;
   }
 
   .track-picker__legend {
