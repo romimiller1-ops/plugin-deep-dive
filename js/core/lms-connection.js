@@ -69,9 +69,10 @@ Dive.lms = (function () {
     return pad(Math.min(Math.floor(seconds / 3600), 9999), 4) + ":" + pad(Math.floor(seconds / 60) % 60, 2) + ":" + pad(seconds % 60, 2);
   }
 
-  /* A clock time in the SCORM 1.2 interaction time format HH:MM:SS. */
-  function clockTime(date) {
-    return pad(date.getHours(), 2) + ":" + pad(date.getMinutes(), 2) + ":" + pad(date.getSeconds(), 2);
+  /* A clock time in the SCORM 1.2 interaction time format HH:MM:SS (or HH:MM, for messages to the learner). */
+  function clockTime(date, withoutSeconds) {
+    var time = pad(date.getHours(), 2) + ":" + pad(date.getMinutes(), 2);
+    return withoutSeconds ? time : time + ":" + pad(date.getSeconds(), 2);
   }
 
   /* Closes the session once; safe to call from several exit paths.

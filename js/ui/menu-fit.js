@@ -63,5 +63,5 @@ Dive.navFit = (function () {
     }
   }
 
-  return { init: init, fit: fit };
+  return { init: init };
 })();

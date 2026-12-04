@@ -561,15 +561,10 @@ Dive.logbook = (function () {
     return outcome.passed || outcome.keptPass ? "ok" : "failed";
   }
 
-  function timeNow() {
-    var now = new Date();
-    return now.getHours() + ":" + (now.getMinutes() < 10 ? "0" : "") + now.getMinutes();
-  }
-
   function onSaveResult(ok) {
     retryButton.hidden = ok;
     if (ok) {
-      showSubmitStatus(outcomeKind(lastOutcome), "נשמר במערכת הלמידה בשעה " + timeNow() + ". " + outcomeText(lastOutcome));
+      showSubmitStatus(outcomeKind(lastOutcome), "נשמר במערכת הלמידה בשעה " + Dive.lms.clockTime(new Date(), true) + ". " + outcomeText(lastOutcome));
     } else {
       showSubmitStatus("error", "השמירה במערכת הלמידה נכשלה. אל תסגרו את החלון ונסו שוב.");
     }

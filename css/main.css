@@ -4990,8 +4990,7 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   font-weight: 600;
 }
 
-.results__detail,
-.results__note {
+.results__detail {
   font-size: var(--text-min);
   color: var(--indigo);
 }
@@ -5088,10 +5087,6 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
 .btn-back .bi {
   width: 1em;
   height: 1em;
-}
-
-.results__note {
-  margin: 0.75rem 0 0;
 }
 
 .results__actions {

@@ -20,14 +20,10 @@ Dive.results = (function () {
   var track = Dive.progress.track;
   var percent = Dive.progress.formPercent;
 
-  function scrollBehavior() {
-    return Dive.motion.isEnabled() ? "smooth" : "auto";
-  }
-
   /* Scrolls an element into view and moves the keyboard focus to its title.
      jump: scroll at once (used when the page under the learner has just changed). */
   function goTo(element, focusTarget, jump) {
-    element.scrollIntoView({ behavior: jump ? "instant" : scrollBehavior(), block: "start" });
+    element.scrollIntoView({ behavior: jump ? "instant" : Dive.motion.scrollBehavior(), block: "start" });
     var target = focusTarget || element;
     if (!target.hasAttribute("tabindex")) {
       target.setAttribute("tabindex", "-1");

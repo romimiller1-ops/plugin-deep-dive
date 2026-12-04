@@ -299,7 +299,7 @@ Dive.wreck = (function () {
 
   function goToStageTitle() {
     var title = document.getElementById("audit-stage-title");
-    title.scrollIntoView({ block: "start", behavior: Dive.motion.isEnabled() ? "smooth" : "auto" });
+    title.scrollIntoView({ block: "start", behavior: Dive.motion.scrollBehavior() });
     title.focus({ preventScroll: true });
   }
 

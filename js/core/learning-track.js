@@ -6,7 +6,6 @@
 window.Dive = window.Dive || {};
 
 Dive.track = (function () {
-  var TRACKS = ["first", "refresh"];
   var root = document.documentElement;
   var ui = Dive.ui;
   var labels = Dive.content.tracks.labels;
@@ -56,7 +55,7 @@ Dive.track = (function () {
   function goTo(sectionId) {
     var target = document.getElementById(sectionId);
     Dive.engine.measure();
-    target.scrollIntoView({ behavior: Dive.motion.isEnabled() ? "smooth" : "auto", block: "start" });
+    target.scrollIntoView({ behavior: Dive.motion.scrollBehavior(), block: "start" });
     var heading = target.querySelector("h2");
     if (heading) {
       heading.setAttribute("tabindex", "-1");
@@ -188,7 +187,7 @@ Dive.track = (function () {
     if (target && target.closest("main")) {
       event.preventDefault();
       var picker = document.getElementById("track-picker");
-      picker.scrollIntoView({ block: "center", behavior: Dive.motion.isEnabled() ? "smooth" : "auto" });
+      picker.scrollIntoView({ block: "center", behavior: Dive.motion.scrollBehavior() });
       cards()[0].focus({ preventScroll: true });
       ui.announce("כדי להתחיל, בחרו מסלול.");
     }
@@ -251,5 +250,5 @@ Dive.track = (function () {
     offerResume();
   }
 
-  return { init: init, lock: lock, current: current };
+  return { init: init, lock: lock };
 })();

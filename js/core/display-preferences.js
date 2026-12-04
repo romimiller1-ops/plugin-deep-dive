@@ -120,8 +120,14 @@ Dive.motion = (function () {
   reducedQuery.addEventListener("change", apply);
   root.classList.toggle("is-motion", isEnabled());
 
+  /* How scripted scrolling moves: smooth while motion is on, at once when it is off. */
+  function scrollBehavior() {
+    return isEnabled() ? "smooth" : "auto";
+  }
+
   return {
     isEnabled: isEnabled,
+    scrollBehavior: scrollBehavior,
     isPaused: function () {
       return paused;
     },
