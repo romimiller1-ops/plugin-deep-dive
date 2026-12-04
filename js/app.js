@@ -36,9 +36,9 @@
   Dive.motion.onChange(renderPauseButton);
   renderPauseButton();
 
-  /* Close the mobile menu after a section is chosen. */
+  /* Close the mobile menu after any choice in it: a section, the track switch or the motion button. */
   navMenu.addEventListener("click", function (event) {
-    if (event.target.closest("a") && navMenu.classList.contains("show")) {
+    if (event.target.closest("a, button") && navMenu.classList.contains("show")) {
       window.bootstrap.Collapse.getOrCreateInstance(navMenu).hide();
     }
   });

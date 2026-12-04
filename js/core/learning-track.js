@@ -215,10 +215,6 @@ Dive.track = (function () {
     document.querySelectorAll(".js-track-change").forEach(function (button) {
       button.addEventListener("click", function () {
         if (current() && !locked) {
-          var menu = document.getElementById("main-menu");
-          if (menu.classList.contains("show")) {
-            window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
-          }
           askToSwitch(other(current()));
         }
       });

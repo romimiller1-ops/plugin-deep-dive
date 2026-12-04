@@ -41,6 +41,23 @@ Dive.glossary = (function () {
     wrap.appendChild(button);
     wrap.appendChild(tip);
     holder.replaceWith(wrap);
+    gluePrefix(wrap);
+  }
+
+  /* A Hebrew prefix written right before a term ("ו", "ה", "ל", "ב", "ש") stays on the same line as the term,
+     so a narrow screen or large text never leaves a single letter at the end of a line. */
+  function gluePrefix(wrap) {
+    var before = wrap.previousSibling;
+    var match = before && before.nodeType === 3 && before.textContent.match(/[\u05D0-\u05EA]+$/);
+    if (!match) {
+      return;
+    }
+    before.textContent = before.textContent.slice(0, -match[0].length);
+    var glue = document.createElement("span");
+    glue.className = "term-glue";
+    wrap.replaceWith(glue);
+    glue.appendChild(document.createTextNode(match[0]));
+    glue.appendChild(wrap);
   }
 
   /* Keeps the bubble inside the screen: shift it sideways if it would cross an edge. */

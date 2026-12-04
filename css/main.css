@@ -2251,8 +2251,10 @@ pre {
 }
 
 /* ---------- Template compare slider ---------- */
+/* Both panes share one grid cell, so the slider is as tall as the longer pane at every text size. */
 .compare {
   position: relative;
+  display: grid;
   min-height: 17rem;
   overflow: hidden;
   border: 2px solid var(--cyan);
@@ -2260,8 +2262,7 @@ pre {
 }
 
 .compare__pane {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   padding: 1rem 1.25rem;
 }
 
@@ -2270,6 +2271,8 @@ pre {
 }
 
 .compare__pane--filled {
+  display: flex;
+  flex-direction: column;
   background: var(--paper);
   color: var(--ink);
   font-weight: 600;
@@ -2292,10 +2295,11 @@ pre {
   font-weight: 700;
 }
 
+/* The filled pane's label sits at the bottom left, in its own line below the text, so it never covers it. */
 .compare__pane--filled .compare__label {
-  position: absolute;
-  bottom: 0.75rem;
-  left: 1rem;
+  order: 1;
+  align-self: flex-end;
+  margin: auto 0 0 !important;
   background: var(--mint);
 }
 
@@ -3080,6 +3084,15 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   display: inline;
 }
 
+/* A one-letter prefix and the term after it never split across lines (js/ui/glossary.js). */
+.term-glue {
+  white-space: nowrap;
+}
+
+.term-glue .term__tip {
+  white-space: normal;
+}
+
 .term__btn {
   display: inline;
   margin: 0;
@@ -3760,9 +3773,12 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   gap: 0.75rem;
 }
 
+/* The "לתיקון" tag sits beside the text, in its own column, so it never covers a line. */
 .output-card {
   position: relative;
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
   width: 100%;
   padding: 0.875rem 1rem;
   border: 2px solid var(--mint);
@@ -3781,6 +3797,8 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
 
 .output-card__lines {
   display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
   gap: 0.125rem;
 }
 
@@ -3789,9 +3807,9 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
 }
 
 .output-card__flag {
-  position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
+  flex: none;
+  margin-inline-start: 0;
+  white-space: nowrap;
 }
 
 .output-card.is-flagged {
