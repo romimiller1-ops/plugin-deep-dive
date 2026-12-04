@@ -59,13 +59,15 @@ Dive.wreck = (function () {
   }
 
   function renderTree() {
+    /* While spotting nothing moves, so the folder names are plain labels, not buttons. */
+    var tag = isSpotting() ? "span" : "button";
     tree.innerHTML = data.folders.map(function (folder) {
       var inside = data.files.filter(function (file) {
         return state.placements[file.id] === folder.id;
       }).map(fileChip).join("");
       return '<div class="dock dock--level-' + folder.level + '" data-folder="' + folder.id + '">' +
-        '<button type="button" class="dock__head" data-folder="' + folder.id + '">' +
-        ui.icon("folder2-open") + '<span dir="ltr" lang="en">' + folder.label + "</span></button>" +
+        "<" + tag + (tag === "button" ? ' type="button" class="dock__head"' : ' class="dock__head dock__head--label"') + ' data-folder="' + folder.id + '">' +
+        ui.icon("folder2-open") + '<span dir="ltr" lang="en">' + folder.label + "</span></" + tag + ">" +
         '<div class="dock__files">' + inside + "</div></div>";
     }).join("");
   }
@@ -117,6 +119,7 @@ Dive.wreck = (function () {
     document.getElementById("wreck-check-label").textContent = spotting ? "בדיקת הזיהוי" : "בדיקת הסידור";
     document.getElementById("wreck-check").hidden = refresh && state.phase === "spotted";
     document.getElementById("audit-next-box").hidden = !(refresh && state.phase === "spotted");
+    document.getElementById("audit-next-quiet").hidden = !(refresh && state.phase === "spotted");
     document.getElementById("wreck-reset-refresh").textContent = state.phase === "fix"
       ? "הקבצים יחזרו למקום שבו עמית השאיר אותם, ותוכלו לתקן שוב. הזיהוי משלב 1 יישאר."
       : "הסימונים יימחקו, ותוכלו לזהות מחדש.";
@@ -125,6 +128,11 @@ Dive.wreck = (function () {
     document.getElementById("audit-stage-title").textContent = stage === "fix"
       ? "שלב 2 מתוך 2: מחזירים את הקבצים הביתה"
       : "שלב 1 מתוך 2: מאתרים קבצים שלא במקום";
+    var spotItem = document.querySelector('[data-audit-step="spot"]');
+    var spotInner = '<span class="audit-steps__n" aria-hidden="true">1</span><span>מאתרים</span>';
+    spotItem.innerHTML = refresh && stage === "fix"
+      ? '<button type="button" class="audit-steps__back" id="audit-back" aria-label="מאתרים: חזרה לשלב 1">' + spotInner + "</button>"
+      : spotInner;
     document.querySelectorAll("[data-audit-step]").forEach(function (item) {
       var step = item.dataset.auditStep;
       item.classList.toggle("is-current", refresh && step === stage);
@@ -236,7 +244,6 @@ Dive.wreck = (function () {
   /* Refresh step 1: one entry per file, then the fix step opens with the misplaced files tagged. */
   function checkAudit() {
     var result = Dive.scoring.scoreAudit(state.flags, arrangement);
-    var notes = Dive.content.tracks.auditNotes;
     var flaggedCount = Object.keys(state.flags).filter(function (id) { return state.flags[id]; }).length;
     if (!flaggedCount) {
       summary.innerHTML = ui.status("missing") + " <span>עוד לא סימנתם אף קובץ. לחצו על קובץ שנראה לכם לא במקום.</span>";
@@ -251,7 +258,14 @@ Dive.wreck = (function () {
     };
     state.phase = "spotted";
     render();
+    showAudit(result);
+    summary.focus();
+  }
 
+  /* The results of step 1: a mark on each file and one entry per file. Also shown again when the learner
+     comes back to step 1 from step 2. */
+  function showAudit(result) {
+    var notes = Dive.content.tracks.auditNotes;
     /* The mark on each file says whether the learner's call about it was right (green ✓) or not (red ✗),
        not whether the file itself is in place. */
     result.results.forEach(function (item) {
@@ -280,20 +294,42 @@ Dive.wreck = (function () {
     };
     summary.innerHTML = ui.status(result.level, "זיהוי: " + result.right + " מתוך 6") + " <span>" + messages[result.level] +
       " כשתסיימו לקרוא, המשיכו לשלב 2 ותקנו את הסידור.</span>";
-    summary.focus();
     ui.announce(messages[result.level] + " כשתסיימו לקרוא, המשיכו לשלב 2.");
   }
 
-  /* Step 2 starts only when the learner asks for it, with a clean board and the misplaced files tagged. */
-  function startFix() {
-    state.phase = "fix";
-    summary.textContent = "";
-    details.innerHTML = "";
-    render();
+  function goToStageTitle() {
     var title = document.getElementById("audit-stage-title");
     title.scrollIntoView({ block: "start", behavior: Dive.motion.isEnabled() ? "smooth" : "auto" });
     title.focus({ preventScroll: true });
+  }
+
+  /* Step 2 starts only when the learner asks for it, with the misplaced files tagged.
+     Coming back from step 1, the files are where the learner left them. */
+  function startFix() {
+    clearReplay();
+    state.phase = "fix";
+    if (state.fixPlacements) {
+      state.placements = state.fixPlacements;
+      state.fixPlacements = null;
+    }
+    summary.textContent = "";
+    details.innerHTML = "";
+    render();
+    goToStageTitle();
     ui.announce("שלב 2 מתוך 2: מחזירים את הקבצים הביתה.");
+  }
+
+  /* Back to step 1 from step 2: the identification and its feedback, as they were checked.
+     The moves made in step 2 are kept for when the learner returns. */
+  function backToSpot() {
+    clearReplay();
+    state.fixPlacements = Object.assign({}, state.placements);
+    state.placements = Object.assign({}, arrangement);
+    state.phase = "spotted";
+    selectedFile = null;
+    render();
+    showAudit(Dive.scoring.scoreAudit(state.flags, arrangement));
+    goToStageTitle();
   }
 
   function check() {
@@ -349,6 +385,7 @@ Dive.wreck = (function () {
     state.phase = isRefresh() ? "spot" : null;
     state.flags = {};
     state.audit = null;
+    state.fixPlacements = null;
   }
 
   /* quiet=true: a full restart (track chosen or changed). A reset from the button in the refresh track's
@@ -357,6 +394,7 @@ Dive.wreck = (function () {
     clearReplay();
     if (quiet !== true && isRefresh() && state.phase === "fix") {
       state.placements = Object.assign({}, arrangement);
+      state.fixPlacements = null;
     } else {
       startState();
     }
@@ -473,6 +511,12 @@ Dive.wreck = (function () {
 
     document.getElementById("wreck-check").addEventListener("click", check);
     document.getElementById("audit-next").addEventListener("click", startFix);
+    document.getElementById("audit-next-quiet").addEventListener("click", startFix);
+    document.getElementById("audit-steps").addEventListener("click", function (event) {
+      if (event.target.closest("#audit-back")) {
+        backToSpot();
+      }
+    });
     document.getElementById("wreck-reset-confirm").addEventListener("click", reset);
   }
 

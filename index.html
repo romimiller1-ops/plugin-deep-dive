@@ -13,31 +13,31 @@
   <meta property="og:locale" content="he_IL">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.rtl.min.css">
-  <link rel="stylesheet" href="css/main.css?v=20261204h">
-  <script src="js/core/display-preferences.js?v=20261204h"></script>
+  <link rel="stylesheet" href="css/main.css?v=20261204i">
+  <script src="js/core/display-preferences.js?v=20261204i"></script>
   <script defer src="assets/vendor/bootstrap/bootstrap.min.js"></script>
   <script defer src="js/vendor/scorm-api-wrapper.js"></script>
-  <script defer src="js/core/lms-connection.js?v=20261204h"></script>
-  <script defer src="js/data/learning-content.js?v=20261204h"></script>
-  <script defer src="js/core/scoring.js?v=20261204h"></script>
-  <script defer src="js/core/learner-state.js?v=20261204h"></script>
-  <script defer src="js/motion/scroll-engine.js?v=20261204h"></script>
-  <script defer src="js/motion/background-animation.js?v=20261204h"></script>
-  <script defer src="js/motion/dive-jump.js?v=20261204h"></script>
-  <script defer src="js/ui/glossary.js?v=20261204h"></script>
-  <script defer src="js/ui/tooltip.js?v=20261204h"></script>
-  <script defer src="js/ui/text-size-buttons.js?v=20261204h"></script>
-  <script defer src="js/ui/menu-fit.js?v=20261204h"></script>
-  <script defer src="js/activities/scratch-cards.js?v=20261204h"></script>
-  <script defer src="js/activities/folder-exploration.js?v=20261204h"></script>
-  <script defer src="js/activities/refresh-checks.js?v=20261204h"></script>
-  <script defer src="js/activities/file-sorting.js?v=20261204h"></script>
-  <script defer src="js/activities/development-stages.js?v=20261204h"></script>
-  <script defer src="js/form/final-form.js?v=20261204h"></script>
-  <script defer src="js/form/lms-report.js?v=20261204h"></script>
-  <script defer src="js/form/results-board.js?v=20261204h"></script>
-  <script defer src="js/core/learning-track.js?v=20261204h"></script>
-  <script defer src="js/app.js?v=20261204h"></script>
+  <script defer src="js/core/lms-connection.js?v=20261204i"></script>
+  <script defer src="js/data/learning-content.js?v=20261204i"></script>
+  <script defer src="js/core/scoring.js?v=20261204i"></script>
+  <script defer src="js/core/learner-state.js?v=20261204i"></script>
+  <script defer src="js/motion/scroll-engine.js?v=20261204i"></script>
+  <script defer src="js/motion/background-animation.js?v=20261204i"></script>
+  <script defer src="js/motion/dive-jump.js?v=20261204i"></script>
+  <script defer src="js/ui/glossary.js?v=20261204i"></script>
+  <script defer src="js/ui/tooltip.js?v=20261204i"></script>
+  <script defer src="js/ui/text-size-buttons.js?v=20261204i"></script>
+  <script defer src="js/ui/menu-fit.js?v=20261204i"></script>
+  <script defer src="js/activities/scratch-cards.js?v=20261204i"></script>
+  <script defer src="js/activities/folder-exploration.js?v=20261204i"></script>
+  <script defer src="js/activities/refresh-checks.js?v=20261204i"></script>
+  <script defer src="js/activities/file-sorting.js?v=20261204i"></script>
+  <script defer src="js/activities/development-stages.js?v=20261204i"></script>
+  <script defer src="js/form/final-form.js?v=20261204i"></script>
+  <script defer src="js/form/lms-report.js?v=20261204i"></script>
+  <script defer src="js/form/results-board.js?v=20261204i"></script>
+  <script defer src="js/core/learning-track.js?v=20261204i"></script>
+  <script defer src="js/app.js?v=20261204i"></script>
 </head>
 <body>
   <!-- Skip link and the live region that announces feedback to screen readers. -->
@@ -627,6 +627,7 @@
           <div class="action-row">
             <button type="button" class="btn btn-action" id="wreck-check"><svg class="bi" aria-hidden="true"><use href="#check-circle"></use></svg><span id="wreck-check-label">בדיקת הסידור</span></button>
             <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#wreck-reset">איפוס התרגול</button>
+            <button type="button" class="btn btn-outline-light" id="audit-next-quiet" hidden>לשלב 2: מתקנים<svg class="bi" aria-hidden="true"><use href="#chevron-down"></use></svg></button>
             <button type="button" class="btn btn-outline-light" id="wreck-skip" hidden>דילוג על ההדגמה</button>
           </div>
           <p id="wreck-stale" class="stale-note" hidden>הסידור השתנה, בדקו שוב.</p>
