@@ -3524,13 +3524,23 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
   font-size: 21px;
 }
 
+/* The bar spans the full window width, so the logo sits at the right edge and the menu gets the room. */
 .site-nav > .container-xxl {
+  max-width: none;
   padding-inline: 12px;
 }
 
 .site-nav .navbar-brand {
   font-weight: 700;
   margin-inline-end: 8px;
+  padding-block: 0;
+}
+
+/* The unit name is the logo: two short lines next to the mark. */
+.site-nav__name > span {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.15;
 }
 
 @media (max-width: 359.98px) {
@@ -3624,6 +3634,8 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
 .site-nav.navbar-expand .site-nav__links {
   flex: 1 1 auto;
   justify-content: space-evenly;
+  gap: 0.75rem;
+  padding-inline: 1rem;
 }
 
 /* ---------- 60 m → 80 m: the two sub-folders hang from the section above ---------- */
