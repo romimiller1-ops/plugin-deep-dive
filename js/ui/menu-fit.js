@@ -2,7 +2,8 @@
    The full menu is shown whenever it fits in one row of the top bar, at any text size and in either track
    (the links differ per track); only when it does not fit does it fold behind the menu button.
    Re-checked on load, when fonts finish loading, and on every resize (the text-size buttons and the
-   track switch also send a resize). Phones (under 768px) always use the menu button. */
+   track switch also send a resize). Phones (under 768px) always use the menu button.
+   Between the two there is a middle step: the links move closer together (.is-tight) before the menu folds. */
 window.Dive = window.Dive || {};
 
 Dive.navFit = (function () {
@@ -22,9 +23,18 @@ Dive.navFit = (function () {
     frame = null;
     nav.classList.remove("navbar-expand-xxl");
     var expand = window.innerWidth >= MIN_WIDTH;
+    nav.classList.remove("is-tight");
     if (expand) {
       nav.classList.add("navbar-expand");
       expand = fits();
+      /* Before folding, try once more with the links closer together. */
+      if (!expand) {
+        nav.classList.add("is-tight");
+        expand = fits();
+      }
+    }
+    if (!expand) {
+      nav.classList.remove("is-tight");
     }
     nav.classList.toggle("navbar-expand", expand);
     if (expand) {
