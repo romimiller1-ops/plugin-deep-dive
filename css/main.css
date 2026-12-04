@@ -3539,6 +3539,7 @@ html:not(.js) [data-track-only]:not([data-track-only~="first"]):not([data-track-
 /* The unit name is the logo: two short lines next to the mark. */
 .site-nav__name > span {
   display: block;
+  text-align: center;
   font-size: 1rem;
   line-height: 1.15;
 }
@@ -5482,31 +5483,50 @@ h2 {
 
 /* ---------- Print: only the dive log, in black on white ---------- */
 @media print {
-  body * {
-    visibility: hidden;
+  /* Only the dive log is printed. Everything that does not hold it is removed from the layout
+     (not just hidden), so the PDF has no blank pages. */
+  body *:not(:has(#debrief)):not(#debrief):not(#debrief *) {
+    display: none !important;
   }
 
-  #debrief,
-  #debrief * {
-    visibility: visible;
+  html,
+  body,
+  :has(#debrief) {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    border: 0 !important;
   }
 
   #debrief {
-    position: absolute;
-    inset: 0 0 auto;
+    position: static;
     margin: 0;
+    padding: 1.5rem;
     border: 2px solid #000;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
     color: #000;
+  }
+
+  #debrief * {
+    color: #000 !important;
   }
 
   #debrief .chain li {
     border-style: solid;
     background: none;
+    break-inside: avoid;
   }
 
   .divelog__actions,
   .chain__controls,
   #logbook-retry {
-    display: none;
+    display: none !important;
   }
 }

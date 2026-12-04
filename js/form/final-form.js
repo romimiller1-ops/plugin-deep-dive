@@ -533,7 +533,8 @@ Dive.logbook = (function () {
     submitStatus.className = "submit-status is-" + kind;
     submitStatus.textContent = text;
     submitStatus.hidden = false;
-    submitStatus.focus();
+    /* The status sits at the top of the dive log, which is already in view: focus it without moving the page. */
+    submitStatus.focus({ preventScroll: true });
   }
 
   var lastOutcome = null;

@@ -24,9 +24,10 @@ Dive.results = (function () {
     return Dive.motion.isEnabled() ? "smooth" : "auto";
   }
 
-  /* Scrolls an element into view and moves the keyboard focus to its title. */
-  function goTo(element, focusTarget) {
-    element.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+  /* Scrolls an element into view and moves the keyboard focus to its title.
+     jump: scroll at once (used when the page under the learner has just changed). */
+  function goTo(element, focusTarget, jump) {
+    element.scrollIntoView({ behavior: jump ? "instant" : scrollBehavior(), block: "start" });
     var target = focusTarget || element;
     if (!target.hasAttribute("tabindex")) {
       target.setAttribute("tabindex", "-1");
@@ -268,9 +269,9 @@ Dive.results = (function () {
       chainLinks()[chainLit - 1].textContent.trim();
   }
 
-  /* Rising bubbles over the page: decorative, short, no flashing, and only after a pass. */
-  function surface(passed) {
-    if (!passed || !Dive.motion.isEnabled()) {
+  /* Rising bubbles over the page when the dive ends (every submit): decorative, short, no flashing. */
+  function surface() {
+    if (!Dive.motion.isEnabled()) {
       return;
     }
     var layer = document.getElementById("surfacing");
@@ -304,8 +305,10 @@ Dive.results = (function () {
     chain.querySelector(".chain__controls").hidden = false;
     divelog.hidden = false;
     divelog.classList.toggle("is-passed", outcome.passed || outcome.keptPass);
-    goTo(divelog, document.getElementById("debrief-title"));
-    surface(outcome.passed || outcome.keptPass);
+    /* The board above was just removed, so the page under the learner moved: jump straight to the log's top,
+       never a slow scroll that starts at the bottom of the log. */
+    goTo(divelog, document.getElementById("debrief-title"), true);
+    surface();
     if (Dive.motion.isEnabled()) {
       autoLight();
     } else {
