@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Motion. Everything here runs only under .is-motion (the motion button turns it off),
+   Motion. The scroll scenes and effects run only under .is-motion (the motion button turns them off),
    except the bubbles after submitting, which respect prefers-reduced-motion.
+   The small hover and press feedback of buttons and cards also lives here.
    Page text never moves on its own; only background layers and decorations do.
    ========================================================================== */
 
@@ -175,7 +176,6 @@
   position: fixed;
   inset: 0;
   z-index: 1040;
-  overflow: hidden;
   pointer-events: none;
 }
 
@@ -184,7 +184,6 @@
 }
 
 .surfacing__light {
-  position: absolute;
   inset: 0;
   background: linear-gradient(to top, rgb(38 183 205 / 0%), rgb(212 239 233 / 45%));
   opacity: 0;
@@ -192,13 +191,11 @@
 }
 
 .surfacing__bubble {
-  position: absolute;
   bottom: -3rem;
   left: var(--x);
   width: var(--size);
   height: var(--size);
   border: 2px solid rgb(38 183 205 / 70%);
-  border-radius: 50%;
   background: rgb(255 255 255 / 35%);
   animation: surfacing-rise 1.9s ease-in var(--delay) forwards;
 }
@@ -240,6 +237,47 @@
     opacity: 0;
     transform: translate(-50%, -50%) scale(2.2);
   }
+}
+
+/* ---------- Hover and press feedback (buttons and cards, on every screen) ---------- */
+
+/* Smooth changes for the main buttons and the transcript chevron. */
+.btn-dive,
+.btn-action {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.transcript-btn {
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.transcript-btn__chevron {
+  transition: transform 0.2s;
+}
+
+/* Lift on hover. */
+.track-card:hover {
+  transform: translateY(-4px);
+}
+
+.option-btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-dive:hover,
+.btn-action:hover,
+.transcript-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Pressed state for the custom (non-Bootstrap) buttons: a small push down while held,
+   so every button answers a click, not only a hover. Bootstrap buttons use their own --bs-btn-active-* vars. */
+:is(.term__btn, .term__close, .chat-chip, .dock__head, .output-card, .pathwalk__seg):active {
+  transform: translateY(1px);
+}
+
+.transcript-btn:active {
+  transform: translateY(2px);
 }
 
 /* ---------- Screen sizes and preferences (one block per breakpoint) ---------- */

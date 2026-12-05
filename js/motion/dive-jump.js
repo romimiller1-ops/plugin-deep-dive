@@ -57,7 +57,7 @@ Dive.diveJump = (function () {
     var layer = document.createElement("div");
     layer.className = "dive-jump dive-jump--" + card.dataset.track;
     layer.setAttribute("aria-hidden", "true");
-    layer.innerHTML = '<svg class="dive-jump__diver"><use href="#diver"></use></svg><span class="dive-jump__splash"></span>';
+    layer.innerHTML = '<svg class="dive-jump__diver position-absolute d-block"><use href="#diver"></use></svg><span class="dive-jump__splash position-absolute rounded-circle"></span>';
     document.body.appendChild(layer);
     var diver = layer.firstChild;
     var splash = layer.lastChild;

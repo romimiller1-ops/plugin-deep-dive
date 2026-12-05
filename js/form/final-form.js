@@ -1,6 +1,6 @@
-/* Final form, the results board after a check, and the dive log after submitting.
-   Each track has its own five questions (first track: the original set; refresh: "plugin checker" questions
-   about the same example). One engine runs both: matching game, per-answer feedback, check, submit. */
+/* Final form: the engine both tracks share - feedback, the check, the submit and its confirmation.
+   Each track has its own five questions (quiz-first.js: the original set; quiz-refresh.js: "plugin checker"
+   questions about the same example); the matching game is in matching-game.js. */
 window.Dive = window.Dive || {};
 
 Dive.logbook = (function () {
@@ -73,7 +73,7 @@ Dive.logbook = (function () {
       return '<li class="' + (good ? "is-right" : "is-wrong") + '">' + ui.status(good ? "ok" : "bad", picked[key] ? "סימנתם" : "לא סימנתם") +
         " <span>״" + labelFor(key).textContent.trim() + "״ – " + ui.codeify(picked[key] ? def.picked : def.missed) + "</span></li>";
     }).join("");
-    return "<span>" + head + '</span><ul class="feedback__list">' + items + "</ul>";
+    return "<span>" + head + '</span><ul class="feedback__list d-grid">' + items + "</ul>";
   }
 
   function markChecks(selector, attr, picked, defs) {
@@ -91,7 +91,7 @@ Dive.logbook = (function () {
     var value = document.getElementById(fieldId).value.trim();
     var box = document.getElementById(feedbackId);
     box.classList.remove("is-stale");
-    box.innerHTML = value ? '<p class="thanks">' + data.form.thanks + "</p>" : "";
+    box.innerHTML = value ? '<p class="thanks m-0 fw-bold">' + data.form.thanks + "</p>" : "";
   }
 
   /* ---------- Steps shared by both tracks' checks ---------- */
@@ -182,7 +182,7 @@ Dive.logbook = (function () {
     keys.forEach(function (key, index) {
       var box = document.getElementById("fb-" + FEEDBACK_IDS[track()][key]);
       var next = keys[index + 1];
-      box.insertAdjacentHTML("beforeend", '<p class="feedback__nav">' +
+      box.insertAdjacentHTML("beforeend", '<p class="feedback__nav d-flex flex-wrap gap-2">' +
         (next ? '<button type="button" class="btn btn-dive btn-sm" data-goto="q:' + next + '">לשאלה הבאה לתיקון</button>' : "") +
         '<button type="button" class="btn btn-back btn-sm" data-goto="results">חזרה ללוח התוצאות<svg class="bi" aria-hidden="true"><use href="#chevron-down"></use></svg></button></p>');
     });
@@ -200,216 +200,26 @@ Dive.logbook = (function () {
     });
   }
 
-  /* ---------- First track: the original five questions ---------- */
-  function createFirstQuiz() {
-    var ROLE_ORDER = ["template", "readme", "output", "manifest", "skillfile"];
-    var match = Dive.matchGame.create(document.getElementById("match-game"), {
-      isLocked: function () { return submitted; },
-      items: data.form.matchRoles.map(function (item) {
-        var name = ui.byId(data.files, item.file).name;
-        return { id: item.file, answer: item.file, prompt: ui.fileName(name), short: ui.fileName(name), plain: name, why: item.why };
-      }),
-      options: ROLE_ORDER.map(function (id) {
-        var role = ui.byId(data.form.matchRoles.map(function (item) { return { id: item.file, role: item.role }; }), id).role;
-        return { id: id, label: role, quoted: "״" + role + "״" };
-      }),
-      progress: "קובץ",
-      complete: "כל הקבצים הותאמו. אפשר להמשיך לשאלה הבאה.",
-      allRight: "כל חמשת הקבצים הותאמו לתפקיד שלהם.",
-      someRight: "קבצים הותאמו לתפקיד שלהם. הנה פירוט לכל קובץ:",
-      but: "אבל התפקיד שלו הוא",
-      onChange: function () { markStale("match"); }
-    });
-
-    function labelFor(key) {
-      return document.querySelector('label[for="q-check-' + key + '"]');
-    }
-
-    /* Every number gets an answer that explains it; large counts are possible in other plugins, not in ours. */
-    function countFeedback(result) {
-      var text = data.form.count.feedback;
-      var value = result.value;
-      var answer;
-      if (result.status === "ok") {
-        answer = text.right;
-      } else if (value === 3) {
-        answer = text.three;
-      } else if (value === 1) {
-        answer = text.one;
-      } else if (value === 0) {
-        answer = text.zero;
-      } else {
-        answer = "כתבתם " + value + ". " + (value >= 10 ? text.many : text.few);
-      }
-      return answer + '<p class="feedback__link">' + data.form.count.link + "</p>";
-    }
-
-    function check() {
-      var step = document.getElementById("q-first");
-      var count = document.getElementById("q-count");
-      var picked = readTicks("q-check-", data.form.checks);
-      var results = {
-        match: scoring.scoreMatch(match.pairs()),
-        first: scoring.scoreFirstStep(step.value),
-        checks: scoring.scoreChecks(picked),
-        count: scoring.scoreCount(count.value, count.validity.badInput)
-      };
-
-      var problems = [];
-      var missing = missingReporter(results, problems);
-      missing("match", "match", results.match.remaining === 1 ? "נותר קובץ אחד בלי תפקיד." : "נותרו " + results.match.remaining + " קבצים בלי תפקיד.", match.firstButton());
-      missing("first", "first", "בחרו פעולה.", step);
-      missing("checks", "checks", "סמנו לפחות אפשרות אחת.", document.getElementById("q-check-grounded"));
-      checkTickLimit(picked, data.form.checksMax, "checks", data.form.checksTooMany, document.getElementById("q-check-grounded"), problems);
-      missing("count", "count", "כתבו מספר.", count);
-      if (results.count.status === "invalid") {
-        setFeedback("count", "invalid", data.form.count.feedback[results.count.reason]);
-        problems.push({ element: count, kind: "invalid" });
-      }
-      learnedFeedback("q-learned", "fb-learned");
-      markField(step, results.first.status === "missing");
-      markField(count, results.count.status === "missing" || results.count.status === "invalid");
-
-      finishCheck(results, problems, { pairs: Object.assign({}, match.pairs()), first: step.value, picked: picked, count: count.value }, function () {
-        setFeedback("match", results.match.status, match.feedback(results.match));
-        setFeedback("first", results.first.status, data.form.firstStep.feedback[results.first.value]);
-        markResult(step, results.first.status);
-        markResult(count, results.count.status);
-        setFeedback("checks", results.checks.status, checksFeedback(results.checks, picked, data.form.checks, labelFor));
-        markChecks("[data-check]", "data-check", picked, data.form.checks);
-        setFeedback("count", results.count.status, countFeedback(results.count));
-      });
-    }
-
-    function listen() {
-      document.getElementById("q-first").addEventListener("change", function () { markResult(this, null); markStale("first"); });
-      document.getElementById("q-count").addEventListener("input", function () { markResult(this, null); markStale("count"); });
-      clearMarksOnChange("[data-check] input", "[data-check]", "checks");
-    }
-
-    return {
-      learnedId: "q-learned",
-      learnedFb: "fb-learned",
-      match: match,
-      check: check,
-      listen: listen,
-      reset: function () {
-        match.reset();
-        document.querySelectorAll("[data-check]").forEach(function (row) { row.classList.remove("is-right", "is-wrong"); });
-        markField(document.getElementById("q-first"), false);
-        markField(document.getElementById("q-count"), false);
-        markResult(document.getElementById("q-first"), null);
-        markResult(document.getElementById("q-count"), null);
-      },
-      /* Where to go back to after a check that was not perfect. */
-      links: function (result, wreckScore) {
-        var links = [];
-        if (wreckScore < 6 || result.results.count.status !== "ok") {
-          links.push('<a href="#dive">מבנה התיקיות</a>');
-        }
-        if (result.results.first.status !== "ok" || result.results.checks.status !== "ok") {
-          links.push('<a href="#ascent">שלבי הפיתוח</a>');
-        }
-        return links;
-      }
+  /* ---------- The two tracks' questions (quiz-first.js, quiz-refresh.js) ----------
+     Each track builds its own questions; these shared steps are handed to it. */
+  function createQuizzes() {
+    var kit = {
+      setFeedback: setFeedback,
+      markField: markField,
+      markResult: markResult,
+      markStale: markStale,
+      readTicks: readTicks,
+      missingReporter: missingReporter,
+      checkTickLimit: checkTickLimit,
+      learnedFeedback: learnedFeedback,
+      finishCheck: finishCheck,
+      checksFeedback: checksFeedback,
+      markChecks: markChecks,
+      clearMarksOnChange: clearMarksOnChange,
+      isLocked: function () { return submitted; }
     };
-  }
-
-  /* ---------- Refresh track: same plugin, from the angle of finding what to fix ---------- */
-  function createRefreshQuiz() {
-    var cfg = data.refreshForm;
-    var match = Dive.matchGame.create(document.getElementById("r-match-game"), {
-      isLocked: function () { return submitted; },
-      items: cfg.match.items.map(function (item) {
-        return { id: item.id, answer: item.answer, prompt: ui.codeify(item.prompt), short: "<span class=\"match__symptom\">" + ui.codeify(item.prompt) + "</span>", plain: item.prompt, why: item.why };
-      }),
-      options: cfg.match.order.map(function (id) {
-        var name = ui.byId(data.files, id).name;
-        return { id: id, label: ui.fileName(name), quoted: name };
-      }),
-      promptClass: "match__file--symptom",
-      progress: "תקלה",
-      complete: "לכל התקלות נבחר קובץ. אפשר להמשיך לשאלה הבאה.",
-      allRight: "לכל חמש התקלות מצאתם את הקובץ הנכון.",
-      someRight: "תקלות קיבלו את הקובץ הנכון. הנה פירוט לכל תקלה:",
-      but: "אבל כאן כדאי לבדוק את",
-      onChange: function () { markStale("r-match"); }
-    });
-
-    function labelFor(key) {
-      return document.querySelector('label[for="r-check-' + key + '"]');
-    }
-
-    function pickedValue() {
-      var chosen = document.querySelector('input[name="r-pick"]:checked');
-      return chosen ? chosen.value : "";
-    }
-
-    function check() {
-      var stage = document.getElementById("r-stage");
-      var picked = readTicks("r-check-", cfg.checks);
-      var pick = pickedValue();
-      var results = {
-        match: scoring.scoreMatch(match.pairs(), cfg.match.items),
-        stage: scoring.scoreFirstStep(stage.value, cfg.stage.right),
-        checks: scoring.scoreChecks(picked, cfg.checks),
-        pick: scoring.scorePick(pick, cfg.pick.right)
-      };
-
-      var problems = [];
-      var missing = missingReporter(results, problems);
-      missing("match", "r-match", results.match.remaining === 1 ? "נותרה תקלה אחת בלי קובץ." : "נותרו " + results.match.remaining + " תקלות בלי קובץ.", match.firstButton());
-      missing("stage", "r-stage", "בחרו שלב.", stage);
-      missing("checks", "r-checks", "סמנו לפחות אפשרות אחת.", document.getElementById("r-check-skillspot"));
-      checkTickLimit(picked, cfg.checksMax, "r-checks", cfg.checksTooMany, document.getElementById("r-check-skillspot"), problems);
-      missing("pick", "r-pick", "בחרו קובץ אחד.", document.getElementById("r-pick-skillfile"));
-      learnedFeedback("r-learned", "fb-r-learned");
-      markField(stage, results.stage.status === "missing");
-
-      finishCheck(results, problems, { pairs: Object.assign({}, match.pairs()), stage: stage.value, picked: picked, pick: pick }, function () {
-        setFeedback("r-match", results.match.status, match.feedback(results.match));
-        setFeedback("r-stage", results.stage.status, cfg.stage.feedback[results.stage.value]);
-        markResult(stage, results.stage.status);
-        setFeedback("r-checks", results.checks.status, checksFeedback(results.checks, picked, cfg.checks, labelFor));
-        markChecks("[data-r-check]", "data-r-check", picked, cfg.checks);
-        document.querySelectorAll("[data-r-pick]").forEach(function (row) {
-          var chosen = row.getAttribute("data-r-pick") === pick;
-          row.classList.toggle("is-right", chosen && results.pick.status === "ok");
-          row.classList.toggle("is-wrong", chosen && results.pick.status !== "ok");
-        });
-        setFeedback("r-pick", results.pick.status, ui.codeify(cfg.pick.feedback[pick]) + '<p class="feedback__link">' + ui.codeify(cfg.pick.link) + "</p>");
-      });
-    }
-
-    function listen() {
-      document.getElementById("r-stage").addEventListener("change", function () { markResult(this, null); markStale("r-stage"); });
-      clearMarksOnChange("[data-r-check] input", "[data-r-check]", "r-checks");
-      clearMarksOnChange('input[name="r-pick"]', "[data-r-pick]", "r-pick");
-    }
-
-    return {
-      learnedId: "r-learned",
-      learnedFb: "fb-r-learned",
-      match: match,
-      check: check,
-      listen: listen,
-      reset: function () {
-        match.reset();
-        document.querySelectorAll("[data-r-check], [data-r-pick]").forEach(function (row) { row.classList.remove("is-right", "is-wrong"); });
-        markField(document.getElementById("r-stage"), false);
-        markResult(document.getElementById("r-stage"), null);
-      },
-      links: function (result, wreckScore) {
-        var links = [];
-        if (wreckScore < 6 || result.results.pick.status !== "ok" || result.results.match.status !== "ok") {
-          links.push('<a href="#wreck">בדיקת הסידור</a>');
-        }
-        if (result.results.stage.status !== "ok" || result.results.checks.status !== "ok") {
-          links.push('<a href="#checks">בדיקת הנתיבים והתוצר</a>');
-        }
-        return links;
-      }
-    };
+    quizzes.first = Dive.quizzes.first(kit);
+    quizzes.refresh = Dive.quizzes.refresh(kit);
   }
 
   /* ---------- Submit ---------- */
@@ -565,8 +375,7 @@ Dive.logbook = (function () {
     submitStatus = document.getElementById("logbook-submit-status");
     retryButton = document.getElementById("logbook-retry");
 
-    quizzes.first = createFirstQuiz();
-    quizzes.refresh = createRefreshQuiz();
+    createQuizzes();
 
     confirmModal = window.bootstrap.Modal.getOrCreateInstance(document.getElementById("submit-confirm"));
     submitButton.addEventListener("click", confirmSubmit);

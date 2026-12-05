@@ -9,7 +9,6 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  overflow: hidden;
 }
 
 .world__water,
@@ -32,10 +31,8 @@
 }
 
 .surface__crest {
-  position: absolute;
   inset-inline: 0;
   bottom: 0;
-  width: 100%;
   height: var(--wave-band);
   fill: none;
   stroke: var(--white);
@@ -48,19 +45,15 @@
 }
 
 .logbook__waves {
-  position: absolute;
   inset: -1px 0 auto;
   height: 5rem;
-  overflow: hidden;
   pointer-events: none;
   transform: scaleY(-1);
 }
 
 .wave {
-  position: absolute;
   bottom: 0;
   left: 0;
-  width: 100%;
   height: 100%;
 }
 
@@ -84,7 +77,6 @@
 }
 
 .drift {
-  position: absolute;
   width: 70vw;
   height: 40vw;
   fill: none;
@@ -115,10 +107,8 @@
 }
 
 .blob {
-  position: absolute;
   width: 34vw;
   height: 34vw;
-  border-radius: 50%;
   background: radial-gradient(circle, rgb(97 189 175 / 22%), transparent 70%);
 }
 
@@ -158,7 +148,6 @@
 .art-title {
   fill: var(--white);
   font-size: 24px;
-  font-weight: 700;
 }
 
 .art-cable {
@@ -194,7 +183,6 @@
   fill: var(--ink);
   font-family: var(--font-code);
   font-size: 20px;
-  font-weight: 700;
 }
 
 .art-file--main {
@@ -217,7 +205,6 @@
   fill: var(--ink);
   font-family: var(--font-code);
   font-size: 30px;
-  font-weight: 700;
 }
 
 /* ---------- The divers: depth gauge, track cards and the jump ---------- */
@@ -225,7 +212,6 @@
 /* Each track has its own colour (fins and mask): cyan for the first track, mint for the refresh track.
    The rail diver takes the colour of the chosen track, so the diver that jumped is the one that rides the rail. */
 .track-card__diver {
-  position: absolute;
   bottom: 1rem;
   inset-inline-end: 1.25rem;
   width: 2.75rem;
@@ -255,14 +241,12 @@
 }
 
 .depth-hud__rail {
-  position: relative;
   width: 2px;
   background: rgb(255 255 255 / 50%);
 }
 
 /* A small diver rides the rail: head down on the way in, head up on the way back. */
 .depth-hud__diver {
-  position: absolute;
   top: calc(var(--depth-ratio) * 100%);
   left: 50%;
   width: 1.75em;
@@ -272,8 +256,6 @@
 }
 
 .depth-hud__figure {
-  display: block;
-  width: 100%;
   height: 100%;
   transition: transform 0.6s ease;
 }
@@ -307,13 +289,11 @@
 }
 
 .depth-hud__bubble {
-  position: absolute;
   left: 60%;
   bottom: 0;
   width: 0.4em;
   height: 0.4em;
   border: 1.5px solid var(--white);
-  border-radius: 50%;
   opacity: 0;
 }
 
@@ -323,10 +303,7 @@
 }
 
 .depth-hud__readout {
-  display: flex;
-  flex-direction: column;
   align-self: center;
-  align-items: flex-start;
   gap: 0.25em;
   padding: 0.5em 0.75em;
   font-variant-numeric: tabular-nums;
@@ -380,21 +357,17 @@
 }
 
 .dive-jump__diver {
-  position: absolute;
   top: 0;
   left: 0;
-  display: block;
   transform-origin: 50% 50%;
   filter: drop-shadow(0 0 10px var(--glow));
   will-change: transform;
 }
 
 .dive-jump__splash {
-  position: absolute;
   width: 120px;
   height: 36px;
   border: 2px solid rgb(255 255 255 / 85%);
-  border-radius: 50%;
   opacity: 0;
 }
 

@@ -31,7 +31,7 @@ Dive.stations = (function () {
           '<label class="btn option-btn" for="' + id + '">' + option.text + "</label>";
       }).join("");
       return '<fieldset class="lens-ring" data-ring="' + ring.id + '"><legend>' + ring.legend + "</legend>" +
-        '<div class="lens-ring__options">' + options + "</div>" +
+        '<div class="lens-ring__options flex-wrap">' + options + "</div>" +
         '<p class="choice-feedback" id="lens-fb-' + ring.id + '" aria-live="polite"></p></fieldset>';
     }).join("");
 
@@ -121,7 +121,7 @@ Dive.stations = (function () {
     var game = data.inspector;
 
     root.innerHTML = game.map(function (sentence, index) {
-      return '<button type="button" class="inspect-line" aria-pressed="false" data-id="' + sentence.id + '"><span class="inspect-line__n">' + (index + 1) + "</span><span>" + sentence.text + "</span></button>";
+      return '<button type="button" class="inspect-line d-flex align-items-center fw-semibold" aria-pressed="false" data-id="' + sentence.id + '"><span class="inspect-line__n num-badge">' + (index + 1) + "</span><span>" + sentence.text + "</span></button>";
     }).join("");
 
     root.addEventListener("click", function (event) {

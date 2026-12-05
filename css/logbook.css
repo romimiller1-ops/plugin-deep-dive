@@ -22,8 +22,6 @@
 }
 
 .logbook__actions {
-  display: flex;
-  flex-wrap: wrap;
   gap: 0.75rem;
 }
 
@@ -106,10 +104,6 @@
   max-width: 8rem;
 }
 
-.feedback {
-  margin-top: 0.5rem;
-}
-
 /* Old feedback fades after an answer changes; the buttons under it stay crisp and clickable. */
 .feedback.is-stale > :not(.feedback__nav) {
   opacity: 0.7;
@@ -142,20 +136,9 @@
   cursor: pointer;
 }
 
-.match__progress {
-  margin-bottom: 0.25rem;
-  font-weight: 600;
-}
-
 .match__file {
   margin-bottom: 0.75rem;
   font-size: var(--text-h3);
-  font-weight: 700;
-}
-
-.match__roles {
-  display: grid;
-  gap: 0.5rem;
 }
 
 .logbook .option-btn {
@@ -177,7 +160,6 @@
   margin: 1rem 0 0;
   padding: 0.75rem 0 0;
   border-top: 1px solid var(--indigo);
-  list-style: none;
 }
 
 .match__done li {
@@ -197,7 +179,6 @@
 }
 
 .feedback__list {
-  display: grid;
   gap: 0.375rem;
   margin: 0.5rem 0 0;
   padding: 0;
@@ -232,17 +213,14 @@
 
 .optional {
   font-size: var(--text-min);
-  font-weight: 600;
   color: var(--indigo);
 }
 
 .thanks {
-  margin: 0;
   padding: 0.75rem 1rem;
   border-radius: 0.75rem;
   background: rgb(38 183 205 / 16%);
   color: var(--ink);
-  font-weight: 700;
 }
 
 /* Links on the white form background need a dark colour to keep 4.5:1 contrast. */
@@ -263,10 +241,6 @@
 .match__file--symptom {
   font-size: 1.25rem;
   line-height: 1.4;
-}
-
-.match__symptom {
-  font-weight: 600;
 }
 
 .mini-tree {
@@ -313,9 +287,6 @@
 
 /* Next steps under each question's feedback. */
 .feedback__nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
   margin: 0.75rem 0 0;
 }
 
@@ -396,7 +367,6 @@
 
 .chain__note {
   margin-top: 0.75rem;
-  font-weight: 700;
 }
 
 .file-legend-box summary {
@@ -450,9 +420,6 @@
 }
 
 .results__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
   gap: 0.5rem 1rem;
 }
 
@@ -475,20 +442,16 @@
 
 .results__line {
   flex-basis: 100%;
-  font-weight: 600;
 }
 
 /* Score gauge with a mark at the pass score. */
 .gauge {
-  position: relative;
   height: 0.75rem;
-  margin-top: 1rem;
   border-radius: 1rem;
   background: var(--sky-bottom);
 }
 
 .gauge__fill {
-  position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
   width: var(--value);
@@ -505,7 +468,6 @@
 }
 
 .gauge__pass {
-  position: absolute;
   inset-block: -0.375rem;
   inset-inline-start: var(--pass);
   width: 3px;
@@ -517,7 +479,6 @@
   margin: 0.375rem 0 0;
   padding-inline-start: calc(var(--pass) - 1.5rem);
   font-size: var(--text-min);
-  font-weight: 700;
 }
 
 .results__label {
@@ -526,27 +487,11 @@
   color: var(--indigo);
 }
 
-.results__rows {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .results__row {
-  display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr) auto;
   gap: 0.75rem;
-  align-items: center;
   padding-block: 0.75rem;
   border-top: 1px solid var(--line-light);
-}
-
-.results__what {
-  display: grid;
-}
-
-.results__title {
-  font-weight: 600;
 }
 
 .results__detail {
@@ -594,7 +539,6 @@
 
 .summary__links {
   margin: 0.75rem 0 0;
-  font-weight: 700;
 }
 
 .summary__links a {
@@ -641,10 +585,7 @@
 }
 
 .results__actions {
-  display: flex;
-  flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--sky-bottom);
 }
@@ -659,8 +600,6 @@
   bottom: 0;
   z-index: 1020;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: 0.5rem 0.75rem;
   padding: 0.625rem max(1rem, env(safe-area-inset-left));
   padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
@@ -676,7 +615,6 @@
 
 .results-bar__text {
   flex: 1;
-  font-weight: 600;
 }
 
 .results-bar .bi {
@@ -702,14 +640,11 @@
 }
 
 .divelog__kicker {
-  margin: 0;
   color: var(--indigo);
   font-size: var(--text-min);
-  font-weight: 700;
 }
 
 .divelog__meta {
-  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: 0.75rem;
   margin: 1rem 0;
@@ -756,9 +691,7 @@
 }
 
 .divelog__quote-title {
-  margin: 0;
   font-size: var(--text-min);
-  font-weight: 700;
   color: var(--indigo);
 }
 
@@ -794,19 +727,12 @@
 
 .chain__controls {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: 0.75rem;
   margin-top: 0.75rem;
 }
 
 .chain__status {
   font-size: var(--text-min);
-  font-weight: 600;
-}
-
-.divelog__actions {
-  margin-top: 1.5rem;
 }
 
 .divelog__actions .btn {

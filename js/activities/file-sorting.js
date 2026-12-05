@@ -47,15 +47,15 @@ Dive.wreck = (function () {
     if (isSpotting()) {
       var flagged = Boolean(state.flags[file.id]);
       var done = state.phase === "spotted" ? ' aria-disabled="true"' : "";
-      return '<button type="button" class="file-chip file-chip--spot' + (flagged ? " is-flagged" : "") + '" data-file="' + file.id + '" aria-pressed="' + flagged + '"' + done + '>' +
+      return '<button type="button" class="file-chip file-chip--spot flex-wrap flex-sm-nowrap' + (flagged ? " is-flagged" : "") + '" data-file="' + file.id + '" aria-pressed="' + flagged + '"' + done + '>' +
         ui.icon("file-earmark-text") + '<span class="visually-hidden">סימון לתיקון: </span><span dir="ltr" lang="en">' + file.name + "</span>" +
-        '<span class="file-chip__flag" aria-hidden="true">' + ui.icon("exclamation-triangle") + "לתיקון</span></button>";
+        '<span class="file-chip__flag align-items-center gap-1 fw-bold" aria-hidden="true">' + ui.icon("exclamation-triangle") + "לתיקון</span></button>";
     }
     var pressed = selectedFile === file.id;
     var toFix = isRefresh() && state.audit && state.audit.wrongIds.indexOf(file.id) !== -1;
-    return '<button type="button" class="file-chip' + (toFix ? " is-flagged" : "") + '" data-file="' + file.id + '" aria-pressed="' + pressed + '">' +
+    return '<button type="button" class="file-chip flex-wrap flex-sm-nowrap' + (toFix ? " is-flagged" : "") + '" data-file="' + file.id + '" aria-pressed="' + pressed + '">' +
       ui.icon("file-earmark-text") + '<span dir="ltr" lang="en">' + file.name + "</span>" +
-      (toFix ? '<span class="file-chip__flag">' + ui.icon("exclamation-triangle") + "לתיקון</span>" : "") + "</button>";
+      (toFix ? '<span class="file-chip__flag align-items-center gap-1 fw-bold">' + ui.icon("exclamation-triangle") + "לתיקון</span>" : "") + "</button>";
   }
 
   function renderTree() {
@@ -66,7 +66,7 @@ Dive.wreck = (function () {
         return state.placements[file.id] === folder.id;
       }).map(fileChip).join("");
       return '<div class="dock dock--level-' + folder.level + '" data-folder="' + folder.id + '">' +
-        "<" + tag + (tag === "button" ? ' type="button" class="dock__head"' : ' class="dock__head dock__head--label"') + ' data-folder="' + folder.id + '">' +
+        "<" + tag + (tag === "button" ? ' type="button" class="dock__head d-inline-flex align-items-center gap-2 fw-bold"' : ' class="dock__head dock__head--label d-inline-flex align-items-center gap-2 fw-bold"') + ' data-folder="' + folder.id + '">' +
         ui.icon("folder2-open") + '<span dir="ltr" lang="en">' + folder.label + "</span></" + tag + ">" +
         '<div class="dock__files d-flex flex-wrap gap-2">' + inside + "</div></div>";
     }).join("");
@@ -129,9 +129,9 @@ Dive.wreck = (function () {
       ? "שלב 2 מתוך 2: מחזירים את הקבצים הביתה"
       : "שלב 1 מתוך 2: מאתרים קבצים שלא במקום";
     var spotItem = document.querySelector('[data-audit-step="spot"]');
-    var spotInner = '<span class="audit-steps__n" aria-hidden="true">1</span><span>מאתרים</span>';
+    var spotInner = '<span class="audit-steps__n d-grid rounded-circle fw-bold" aria-hidden="true">1</span><span>מאתרים</span>';
     spotItem.innerHTML = refresh && stage === "fix"
-      ? '<button type="button" class="audit-steps__back" id="audit-back" aria-label="מאתרים: חזרה לשלב 1">' + spotInner + "</button>"
+      ? '<button type="button" class="audit-steps__back d-inline-flex align-items-center gap-2" id="audit-back" aria-label="מאתרים: חזרה לשלב 1">' + spotInner + "</button>"
       : spotInner;
     document.querySelectorAll("[data-audit-step]").forEach(function (item) {
       var step = item.dataset.auditStep;

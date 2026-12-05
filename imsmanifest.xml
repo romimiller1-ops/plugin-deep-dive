@@ -56,6 +56,8 @@
       <file href="js/core/learning-track.js"/>
       <file href="js/data/learning-content.js"/>
       <file href="js/form/matching-game.js"/>
+      <file href="js/form/quiz-first.js"/>
+      <file href="js/form/quiz-refresh.js"/>
       <file href="js/form/final-form.js"/>
       <file href="js/form/lms-report.js"/>
       <file href="js/form/results-board.js"/>

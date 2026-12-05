@@ -36,7 +36,7 @@ Dive.glossary = (function () {
     tip.id = tipId;
     tip.hidden = true;
     tip.innerHTML = '<span class="term__tip-text"><strong>' + item.term + ":</strong> " + item.def + "</span>" +
-      '<button type="button" class="term__close" aria-label="סגירת ההסבר על ' + item.term.replace(/\s*\(.*\)/, "") + '">' + ui.icon("x-circle") + "</button>";
+      '<button type="button" class="term__close d-grid rounded-circle" aria-label="סגירת ההסבר על ' + item.term.replace(/\s*\(.*\)/, "") + '">' + ui.icon("x-circle") + "</button>";
 
     wrap.appendChild(button);
     wrap.appendChild(tip);

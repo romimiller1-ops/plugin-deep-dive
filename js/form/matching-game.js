@@ -32,15 +32,15 @@ Dive.matchGame = (function () {
         var buttons = cfg.options.filter(function (opt) { return used.indexOf(opt.id) === -1; }).map(function (opt) {
           return '<button type="button" class="btn option-btn match-role" data-role="' + opt.id + '">' + opt.label + "</button>";
         }).join("");
-        html += '<p class="match__progress">' + cfg.progress + " " + (done + 1) + " מתוך " + total + "</p>" +
-          '<p class="match__file' + (cfg.promptClass ? " " + cfg.promptClass : "") + '">' + item.prompt + "</p>" +
-          '<div class="match__roles">' + buttons + "</div>";
+        html += '<p class="match__progress mb-1 fw-semibold">' + cfg.progress + " " + (done + 1) + " מתוך " + total + "</p>" +
+          '<p class="match__file fw-bold' + (cfg.promptClass ? " " + cfg.promptClass : "") + '">' + item.prompt + "</p>" +
+          '<div class="match__roles d-grid gap-2">' + buttons + "</div>";
       } else {
-        html += '<p class="match__progress" tabindex="-1" data-match-complete>' + cfg.complete + "</p>";
+        html += '<p class="match__progress mb-1 fw-semibold" tabindex="-1" data-match-complete>' + cfg.complete + "</p>";
       }
 
       if (done) {
-        html += '<ul class="match__done">' + cfg.items.filter(function (item) { return pairs[item.id]; }).map(function (item) {
+        html += '<ul class="match__done list-unstyled">' + cfg.items.filter(function (item) { return pairs[item.id]; }).map(function (item) {
           return "<li>" + item.short + "<span>" + option(pairs[item.id]).label + "</span>" +
             '<button type="button" class="btn btn-outline-dark match-edit" data-edit="' + item.id + '">שינוי<span class="visually-hidden"> של ' + item.plain + "</span></button></li>";
         }).join("") + "</ul>";
@@ -93,7 +93,7 @@ Dive.matchGame = (function () {
         return '<li class="' + (correct ? "is-right" : "is-wrong") + '">' + ui.status(correct ? "ok" : "bad") + " " + item.short +
           " <span>" + ui.codeify(body) + "</span></li>";
       }).join("");
-      return "<span>" + head + '</span><ul class="feedback__list">' + items + "</ul>";
+      return "<span>" + head + '</span><ul class="feedback__list d-grid">' + items + "</ul>";
     }
 
     return {

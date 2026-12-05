@@ -6,30 +6,16 @@
 /* ---------- Scratch cards ---------- */
 
 .scratch-list {
-  display: grid;
   gap: 0.75rem;
   margin: 0.75rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.scratch__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
 }
 
 .btn-action--small {
   margin-inline-start: auto;
   min-width: 5rem;
-  justify-content: center;
 }
 
 .scratch__surface {
-  position: relative;
-  overflow: hidden;
   border-radius: 0.75rem;
   background: var(--indigo);
 }
@@ -60,12 +46,6 @@
 }
 
 /* ---------- Sorting practice and the refresh sorting check (folders, file chips, steps) ---------- */
-
-.wreck {
-  display: grid;
-  gap: 1.5rem;
-  margin-top: 1rem;
-}
 
 .file-chip {
   display: inline-flex;
@@ -124,9 +104,6 @@
 }
 
 .dock__head {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
   min-height: 2.75rem;
   padding-inline: 0.5rem;
   border: 0;
@@ -135,7 +112,6 @@
   color: var(--white);
   font-family: var(--font-code);
   font-size: var(--text-min);
-  font-weight: 700;
 }
 
 .dock__head:hover {
@@ -151,9 +127,7 @@
 
 .wreck__hint {
   min-height: 1.6em;
-  margin: 0;
   color: var(--mint);
-  font-weight: 700;
 }
 
 .is-picking .dock {
@@ -249,32 +223,20 @@
 }
 
 .audit-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
   margin: 0 0 0.75rem;
-  padding: 0;
-  list-style: none;
 }
 
 .audit-steps__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
   padding: 0.375rem 0.875rem 0.375rem 0.5rem;
   border: 2px solid rgb(255 255 255 / 40%);
   border-radius: 2rem;
-  font-weight: 600;
 }
 
 .audit-steps__n {
-  display: grid;
   place-items: center;
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: 50%;
   background: rgb(255 255 255 / 18%);
-  font-weight: 700;
 }
 
 .audit-steps__item.is-current {
@@ -302,9 +264,6 @@
 }
 
 .audit-steps__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0.375rem 0.875rem 0.375rem 0.5rem;
   border: 0;
@@ -341,8 +300,6 @@
 
 .file-chip__flag {
   display: none;
-  align-items: center;
-  gap: 0.25rem;
   margin-inline-start: 0.25rem;
   padding: 0.125rem 0.5rem;
   border-radius: 1rem;
@@ -350,7 +307,6 @@
   color: var(--ink);
   font-family: var(--font-base);
   font-size: 0.875rem;
-  font-weight: 700;
 }
 
 .file-chip__flag .bi {
@@ -371,14 +327,10 @@
 }
 
 .output-audit {
-  display: grid;
   gap: 0.75rem;
 }
 
 .stage-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: 0.75rem 1rem;
   margin: 1rem 0 0.75rem;
   padding: 0.75rem 1rem;
@@ -392,7 +344,6 @@
 }
 
 .stage-head__title {
-  margin: 0;
   font-size: var(--text-h3);
 }
 
@@ -443,9 +394,6 @@
 
 .audit-next {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
   gap: 0.75rem 1rem;
   margin-top: 1.25rem;
   padding: 1rem 1.25rem;
@@ -459,9 +407,7 @@
 }
 
 .audit-next__text {
-  margin: 0;
   font-size: 1.125rem;
-  font-weight: 700;
 }
 
 .audit-next__btn {
@@ -475,7 +421,6 @@
   background: var(--cyan);
   color: var(--ink);
   font-size: 1.125rem;
-  font-weight: 700;
   box-shadow: 0 4px 0 rgb(16 15 36 / 55%);
 }
 
@@ -487,23 +432,10 @@
 
 /* ---------- X-ray lens ---------- */
 
-.xray-grid {
-  display: grid;
-  gap: 1rem;
-}
-
 .xray {
-  display: grid;
   grid-template-rows: auto 1fr auto;
   gap: 0.625rem;
   margin: 0;
-}
-
-.xray__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
 }
 
 .xray__who {
@@ -513,15 +445,12 @@
   background: var(--paper);
   color: var(--ink);
   font-size: var(--text-min);
-  font-weight: 700;
 }
 
 .xray__window {
   --mx: 50%;
   --my: 50%;
-  position: relative;
   min-height: 15rem;
-  overflow: hidden;
   border: 2px solid var(--cyan);
   border-radius: 0.875rem;
   background: var(--ink);
@@ -533,17 +462,9 @@
   padding: 1rem;
 }
 
-.xray__intro {
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-}
-
 .fields {
   display: grid;
   gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .fields li {
@@ -566,11 +487,7 @@
 
 /* The closed file. It hides the content until the lens passes over it. */
 .xray__cover {
-  position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   gap: 0.875rem;
   padding: 1.5rem;
   background: repeating-linear-gradient(135deg, var(--indigo) 0 14px, var(--stripe) 14px 28px);
@@ -644,8 +561,6 @@
 /* ---------- Chat simulation (the description field) ---------- */
 
 .desc-line {
-  display: grid;
-  gap: 0.25rem;
   padding: 0.75rem 1rem;
   border: 1px dashed var(--mint);
   border-radius: 0.75rem;
@@ -658,8 +573,6 @@
 }
 
 .chat {
-  position: relative;
-  display: grid;
   gap: 0.75rem;
   padding: 1rem;
   border: 2px solid var(--panel-border);
@@ -668,9 +581,6 @@
 }
 
 .chat__window {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
   min-height: 9rem;
 }
 
@@ -681,7 +591,6 @@
 
 .chat__bubble {
   max-width: 90%;
-  margin: 0;
   padding: 0.625rem 0.875rem;
   border-radius: 1rem;
 }
@@ -691,7 +600,6 @@
   border-start-start-radius: 0.25rem;
   background: var(--paper);
   color: var(--ink);
-  font-weight: 600;
 }
 
 .chat__bubble--bot {
@@ -702,8 +610,6 @@
 }
 
 .chat__bubble--typing {
-  display: flex;
-  gap: 0.25rem;
   align-self: flex-end;
   background: var(--indigo);
 }
@@ -717,9 +623,6 @@
 }
 
 .chat__skill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
   justify-self: end;
   padding: 0.25rem 0.875rem;
   border: 2px solid rgb(255 255 255 / 30%);
@@ -731,7 +634,6 @@
 .chat__skill-dot {
   width: 0.75rem;
   height: 0.75rem;
-  border-radius: 50%;
   background: rgb(255 255 255 / 30%);
   transition: background-color 0.3s;
 }
@@ -755,11 +657,6 @@
   background: var(--bad);
 }
 
-.chat__chips {
-  display: grid;
-  gap: 0.5rem;
-}
-
 .chat-chip {
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
@@ -767,7 +664,6 @@
   border-radius: 1.5rem;
   background: transparent;
   color: var(--white);
-  font-weight: 600;
   text-align: start;
   transition: background-color 0.15s, color 0.15s, transform 0.15s;
 }
@@ -787,8 +683,6 @@
 /* ---------- Cable tracer (paths in the folder tree) ---------- */
 
 .cable {
-  position: relative;
-  display: grid;
   gap: 1.25rem;
   padding: 1rem;
   border-radius: 0.875rem;
@@ -796,13 +690,11 @@
 }
 
 .cable__lines {
-  display: grid;
   gap: 0.625rem;
   align-content: start;
 }
 
 .cable__caption {
-  margin: 0;
   font-size: var(--text-min);
   text-align: right;
 }
@@ -860,9 +752,7 @@
 }
 
 .cable__wires {
-  position: absolute;
   inset: 0;
-  width: 100%;
   height: 100%;
   overflow: visible;
   pointer-events: none;
@@ -886,17 +776,13 @@
 .cable__note {
   min-height: 1.6em;
   margin-top: 0.75rem;
-  font-weight: 600;
 }
 
 /* ---------- Template compare slider ---------- */
 
 /* Both panes share one grid cell, so the slider is as tall as the longer pane at every text size. */
 .compare {
-  position: relative;
-  display: grid;
   min-height: 17rem;
-  overflow: hidden;
   border: 2px solid var(--cyan);
   border-radius: 0.875rem;
 }
@@ -912,7 +798,6 @@
 
 .compare__pane--filled {
   display: flex;
-  flex-direction: column;
   background: var(--paper);
   color: var(--ink);
   font-weight: 600;
@@ -974,11 +859,8 @@
 }
 
 .compare__range {
-  position: absolute;
   inset: 0;
-  width: 100%;
   height: 100%;
-  margin: 0;
   opacity: 0;
   cursor: ew-resize;
   direction: ltr;
@@ -997,8 +879,6 @@
 }
 
 .flip__inner {
-  position: relative;
-  display: grid;
   min-height: inherit;
 }
 
@@ -1022,7 +902,6 @@
 
 .flip__file {
   font-size: var(--text-min);
-  font-weight: 700;
 }
 
 .flip__face--back .flip__file code {
@@ -1030,7 +909,6 @@
 }
 
 .flip__more {
-  margin: 0;
   font-size: var(--text-min);
   font-style: italic;
 }
@@ -1048,7 +926,6 @@
 
 .lens__text {
   font-size: var(--text-h3);
-  font-weight: 700;
   color: var(--mint);
 }
 
@@ -1090,17 +967,12 @@
   margin: 0;
 }
 
-.lens__count {
-  font-weight: 700;
-}
-
 .lens.is-sharp .lens__text {
   color: var(--ok);
 }
 
 .lens-ring__options {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -1170,8 +1042,6 @@
 }
 
 .saboteur-notes {
-  display: grid;
-  gap: 0.5rem;
   margin: 0.75rem 0 0;
   padding: 0;
   list-style: none;
@@ -1203,11 +1073,8 @@
 
 /* ---------- Path walk, line inspector and the broken path ---------- */
 
-.pathwalk__line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem;
+/* One line of a path in code, on a dark strip (the path walk and the broken path). */
+.code-line {
   margin: 0.75rem 0;
   padding: 0.75rem;
   border-radius: 0.75rem;
@@ -1233,9 +1100,7 @@
 }
 
 .pathwalk__steps {
-  display: grid;
   gap: 0.375rem;
-  margin: 0;
   padding-inline-start: 1.5rem;
 }
 
@@ -1254,13 +1119,10 @@
 }
 
 .inspector {
-  display: grid;
   gap: 0.625rem;
 }
 
 .inspect-line {
-  display: flex;
-  align-items: center;
   gap: 0.75rem;
   min-height: 3rem;
   padding: 0.625rem 0.875rem;
@@ -1268,7 +1130,6 @@
   border-radius: 0.75rem;
   background: var(--paper);
   color: var(--ink);
-  font-weight: 600;
   text-align: right;
   box-shadow: 0 4px 0 rgb(16 15 36 / 55%);
   cursor: pointer;
@@ -1276,12 +1137,6 @@
 }
 
 .inspect-line__n {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
   background: var(--indigo);
   color: var(--white);
   font-weight: 800;
@@ -1332,11 +1187,6 @@
 }
 
 .pathbreak__line {
-  margin: 0.75rem 0;
-  padding: 0.75rem;
-  border-radius: 0.75rem;
-  background: var(--ink);
-  font-family: var(--font-code);
   overflow-wrap: anywhere;
 }
 
@@ -1364,12 +1214,8 @@
 }
 
 .quick-check__n {
-  display: grid;
-  flex: none;
-  place-items: center;
   width: 1.875rem;
   height: 1.875rem;
-  border-radius: 50%;
   background: var(--indigo);
   color: var(--white);
   font-size: var(--text-min);
@@ -1379,7 +1225,6 @@
   margin: 0 0 0.5rem;
   color: var(--indigo);
   font-size: var(--text-min);
-  font-weight: 600;
 }
 
 .quick-check .option-btn {
@@ -1442,11 +1287,7 @@
 
 /* The "לתיקון" tag sits beside the text, in its own column, so it never covers a line. */
 .output-card {
-  position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  width: 100%;
   padding: 0.875rem 1rem;
   border: 2px solid var(--mint);
   border-radius: 0.75rem;
@@ -1463,14 +1304,9 @@
 }
 
 .output-card__lines {
-  display: grid;
   flex: 1 1 auto;
   min-width: 0;
   gap: 0.125rem;
-}
-
-.output-card__q {
-  font-weight: 700;
 }
 
 .output-card__flag {
@@ -1511,13 +1347,7 @@
   background: rgb(43 44 104 / 55%);
 }
 
-.output-rules__title {
-  margin-bottom: 0.5rem;
-  font-weight: 700;
-}
-
 .output-rules__grid {
-  display: grid;
   gap: 0.75rem;
 }
 
@@ -1526,7 +1356,6 @@
 }
 
 .template-box {
-  margin: 0;
   padding: 0.75rem 1rem;
   padding-inline-start: 2rem;
   border: 2px dashed var(--mint);
@@ -1575,7 +1404,6 @@
   }
 
   .file-chip {
-    flex-wrap: wrap;
     gap: 0.25rem;
     padding-inline: 0.5rem;
   }

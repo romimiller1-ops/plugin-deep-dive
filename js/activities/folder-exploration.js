@@ -72,13 +72,13 @@ Dive.explore = (function () {
           other.classList.toggle("is-sent", other === chip);
         });
         skill.classList.remove("is-awake", "is-asleep");
-        log.innerHTML = '<p class="chat__bubble chat__bubble--user">' + message.text + "</p>" +
-          '<p class="chat__bubble chat__bubble--typing" aria-hidden="true"><span></span><span></span><span></span></p>';
+        log.innerHTML = '<p class="chat__bubble chat__bubble--user m-0 fw-semibold">' + message.text + "</p>" +
+          '<p class="chat__bubble chat__bubble--typing m-0 d-flex gap-1" aria-hidden="true"><span></span><span></span><span></span></p>';
 
         function answer() {
           skill.classList.add(message.wakes ? "is-awake" : "is-asleep");
-          log.innerHTML = '<p class="chat__bubble chat__bubble--user">' + message.text + "</p>" +
-            '<p class="chat__bubble chat__bubble--bot">' + ui.status(message.wakes ? "ok" : "bad", message.wakes ? "המיומנות התעוררה" : "המיומנות לא התעוררה") +
+          log.innerHTML = '<p class="chat__bubble chat__bubble--user m-0 fw-semibold">' + message.text + "</p>" +
+            '<p class="chat__bubble chat__bubble--bot m-0">' + ui.status(message.wakes ? "ok" : "bad", message.wakes ? "המיומנות התעוררה" : "המיומנות לא התעוררה") +
             " <span>" + message.reply + "</span></p>";
         }
         if (Dive.motion.isEnabled()) {

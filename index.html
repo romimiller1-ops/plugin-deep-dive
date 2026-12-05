@@ -13,37 +13,39 @@
   <meta property="og:locale" content="he_IL">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.rtl.min.css">
-  <link rel="stylesheet" href="css/main.css?v=20261204n">
-  <link rel="stylesheet" href="css/activities.css?v=20261204n">
-  <link rel="stylesheet" href="css/logbook.css?v=20261204n">
-  <link rel="stylesheet" href="css/characters.css?v=20261204n">
-  <link rel="stylesheet" href="css/animations.css?v=20261204n">
-  <link rel="stylesheet" href="css/print.css?v=20261204n" media="print">
-  <script src="js/core/display-preferences.js?v=20261204n"></script>
+  <link rel="stylesheet" href="css/main.css?v=20261205d">
+  <link rel="stylesheet" href="css/activities.css?v=20261205d">
+  <link rel="stylesheet" href="css/logbook.css?v=20261205d">
+  <link rel="stylesheet" href="css/characters.css?v=20261205d">
+  <link rel="stylesheet" href="css/animations.css?v=20261205d">
+  <link rel="stylesheet" href="css/print.css?v=20261205d" media="print">
+  <script src="js/core/display-preferences.js?v=20261205d"></script>
   <script defer src="assets/vendor/bootstrap/bootstrap.min.js"></script>
   <script defer src="js/vendor/scorm-api-wrapper.js"></script>
-  <script defer src="js/core/lms-connection.js?v=20261204n"></script>
-  <script defer src="js/data/learning-content.js?v=20261204n"></script>
-  <script defer src="js/core/scoring.js?v=20261204n"></script>
-  <script defer src="js/core/learner-state.js?v=20261204n"></script>
-  <script defer src="js/motion/scroll-engine.js?v=20261204n"></script>
-  <script defer src="js/motion/background-animation.js?v=20261204n"></script>
-  <script defer src="js/motion/dive-jump.js?v=20261204n"></script>
-  <script defer src="js/ui/glossary.js?v=20261204n"></script>
-  <script defer src="js/ui/tooltip.js?v=20261204n"></script>
-  <script defer src="js/ui/text-size-buttons.js?v=20261204n"></script>
-  <script defer src="js/ui/menu-fit.js?v=20261204n"></script>
-  <script defer src="js/activities/scratch-cards.js?v=20261204n"></script>
-  <script defer src="js/activities/folder-exploration.js?v=20261204n"></script>
-  <script defer src="js/activities/refresh-checks.js?v=20261204n"></script>
-  <script defer src="js/activities/file-sorting.js?v=20261204n"></script>
-  <script defer src="js/activities/development-stages.js?v=20261204n"></script>
-  <script defer src="js/form/matching-game.js?v=20261204n"></script>
-  <script defer src="js/form/final-form.js?v=20261204n"></script>
-  <script defer src="js/form/lms-report.js?v=20261204n"></script>
-  <script defer src="js/form/results-board.js?v=20261204n"></script>
-  <script defer src="js/core/learning-track.js?v=20261204n"></script>
-  <script defer src="js/app.js?v=20261204n"></script>
+  <script defer src="js/core/lms-connection.js?v=20261205d"></script>
+  <script defer src="js/data/learning-content.js?v=20261205d"></script>
+  <script defer src="js/core/scoring.js?v=20261205d"></script>
+  <script defer src="js/core/learner-state.js?v=20261205d"></script>
+  <script defer src="js/motion/scroll-engine.js?v=20261205d"></script>
+  <script defer src="js/motion/background-animation.js?v=20261205d"></script>
+  <script defer src="js/motion/dive-jump.js?v=20261205d"></script>
+  <script defer src="js/ui/glossary.js?v=20261205d"></script>
+  <script defer src="js/ui/tooltip.js?v=20261205d"></script>
+  <script defer src="js/ui/text-size-buttons.js?v=20261205d"></script>
+  <script defer src="js/ui/menu-fit.js?v=20261205d"></script>
+  <script defer src="js/activities/scratch-cards.js?v=20261205d"></script>
+  <script defer src="js/activities/folder-exploration.js?v=20261205d"></script>
+  <script defer src="js/activities/refresh-checks.js?v=20261205d"></script>
+  <script defer src="js/activities/file-sorting.js?v=20261205d"></script>
+  <script defer src="js/activities/development-stages.js?v=20261205d"></script>
+  <script defer src="js/form/matching-game.js?v=20261205d"></script>
+  <script defer src="js/form/quiz-first.js?v=20261205d"></script>
+  <script defer src="js/form/quiz-refresh.js?v=20261205d"></script>
+  <script defer src="js/form/final-form.js?v=20261205d"></script>
+  <script defer src="js/form/lms-report.js?v=20261205d"></script>
+  <script defer src="js/form/results-board.js?v=20261205d"></script>
+  <script defer src="js/core/learning-track.js?v=20261205d"></script>
+  <script defer src="js/app.js?v=20261205d"></script>
 </head>
 <body>
   <!-- Skip link and the live region that announces feedback to screen readers. -->
@@ -104,30 +106,30 @@
   </svg>
 
   <!-- Fixed depth world behind the page; decorative only. -->
-  <div class="world" aria-hidden="true">
+  <div class="world overflow-hidden" aria-hidden="true">
     <div class="world__water"></div>
     <div class="world__rays"></div>
     <div class="world__far">
-      <svg class="drift drift--1"><use href="#folder-shape"></use></svg>
-      <svg class="drift drift--2"><use href="#folder-shape"></use></svg>
-      <svg class="drift drift--3"><use href="#folder-shape"></use></svg>
-      <svg class="drift drift--4"><use href="#folder-shape"></use></svg>
+      <svg class="drift drift--1 position-absolute"><use href="#folder-shape"></use></svg>
+      <svg class="drift drift--2 position-absolute"><use href="#folder-shape"></use></svg>
+      <svg class="drift drift--3 position-absolute"><use href="#folder-shape"></use></svg>
+      <svg class="drift drift--4 position-absolute"><use href="#folder-shape"></use></svg>
     </div>
     <canvas id="ambient" class="world__canvas"></canvas>
     <div class="world__near">
-      <span class="blob blob--1"></span><span class="blob blob--2"></span><span class="blob blob--3"></span>
+      <span class="blob blob--1 position-absolute rounded-circle"></span><span class="blob blob--2 position-absolute rounded-circle"></span><span class="blob blob--3 position-absolute rounded-circle"></span>
     </div>
   </div>
 
   <div class="depth-hud d-none d-xl-flex" aria-hidden="true">
-    <div class="depth-hud__rail">
-      <span class="depth-hud__diver">
-        <svg class="depth-hud__figure"><use href="#diver"></use></svg>
-        <span class="depth-hud__bubble depth-hud__bubble--1"></span>
-        <span class="depth-hud__bubble depth-hud__bubble--2"></span>
+    <div class="depth-hud__rail position-relative">
+      <span class="depth-hud__diver position-absolute">
+        <svg class="depth-hud__figure d-block w-100"><use href="#diver"></use></svg>
+        <span class="depth-hud__bubble depth-hud__bubble--1 position-absolute rounded-circle"></span>
+        <span class="depth-hud__bubble depth-hud__bubble--2 position-absolute rounded-circle"></span>
       </span>
     </div>
-    <div class="depth-hud__readout">
+    <div class="depth-hud__readout d-flex flex-column align-items-start">
       <span><span id="hud-depth">0</span> מ׳</span>
       <span id="hud-path" class="depth-hud__path">quiz-plugin/</span>
     </div>
@@ -142,16 +144,16 @@
           <span class="site-nav__name"><span>צוללים</span> <span>לתוך הפלאגין</span></span>
         </a>
         <!-- Always visible, also on phones: text size, the glossary and the motion pause. -->
-        <div class="nav-tools">
+        <div class="nav-tools d-flex align-items-center">
           <span class="nav-tools__wide">
             <button type="button" class="btn btn-outline-light track-chip js-track-change" id="track-chip" hidden>
               <svg class="bi" aria-hidden="true"><use href="#arrow-repeat"></use></svg><span>שינוי מסלול</span>
             </button>
           </span>
-          <div class="text-size" role="group" aria-label="גודל הטקסט">
-            <button type="button" class="text-size__btn text-size__btn--normal" data-size="normal" aria-label="טקסט בגודל רגיל" data-tip="טקסט בגודל רגיל" aria-pressed="true"><span aria-hidden="true">א</span></button>
-            <button type="button" class="text-size__btn text-size__btn--medium" data-size="medium" aria-label="טקסט בגודל בינוני" data-tip="טקסט בגודל בינוני" aria-pressed="false"><span aria-hidden="true">א</span></button>
-            <button type="button" class="text-size__btn text-size__btn--large" data-size="large" aria-label="טקסט בגודל גדול" data-tip="טקסט בגודל גדול" aria-pressed="false"><span aria-hidden="true">א</span></button>
+          <div class="text-size d-inline-flex align-items-stretch" role="group" aria-label="גודל הטקסט">
+            <button type="button" class="text-size__btn text-size__btn--normal fw-bold" data-size="normal" aria-label="טקסט בגודל רגיל" data-tip="טקסט בגודל רגיל" aria-pressed="true"><span aria-hidden="true">א</span></button>
+            <button type="button" class="text-size__btn text-size__btn--medium fw-bold" data-size="medium" aria-label="טקסט בגודל בינוני" data-tip="טקסט בגודל בינוני" aria-pressed="false"><span aria-hidden="true">א</span></button>
+            <button type="button" class="text-size__btn text-size__btn--large fw-bold" data-size="large" aria-label="טקסט בגודל גדול" data-tip="טקסט בגודל גדול" aria-pressed="false"><span aria-hidden="true">א</span></button>
           </div>
           <button type="button" class="btn btn-outline-light nav-icon" aria-label="מילון מושגים" data-tip="מילון מושגים" data-bs-toggle="offcanvas" data-bs-target="#glossary" aria-controls="glossary">
             <svg class="bi" aria-hidden="true"><use href="#book"></use></svg>
@@ -177,7 +179,7 @@
             <li class="nav-item" data-track-only="first refresh"><a class="nav-link" href="#logbook" data-nav="logbook">בדיקת הבנה</a></li>
           </ul>
           <!-- On narrow screens these two live in the menu, with their names written out. -->
-          <div class="site-nav__menu-tools d-flex d-md-none">
+          <div class="site-nav__menu-tools d-md-none flex-wrap d-flex">
             <button type="button" class="btn btn-outline-light js-track-change" id="track-chip-menu" hidden>
               <svg class="bi" aria-hidden="true"><use href="#arrow-repeat"></use></svg><span>שינוי מסלול</span>
             </button>
@@ -187,22 +189,22 @@
           </div>
         </div>
       </div>
-      <div class="site-nav__progress" aria-hidden="true"></div>
+      <div class="site-nav__progress position-absolute" aria-hidden="true"></div>
     </nav>
 
     <!-- Opening: greeting from the LMS, title, and the two learning-track cards. Nothing below opens before a choice. -->
-    <section id="surface" class="surface" data-scene data-depth="0" data-path="quiz-plugin/">
-      <div class="surface__sky" aria-hidden="true"></div>
-      <svg class="surface__crest" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+    <section id="surface" class="surface position-relative d-flex align-items-center" data-scene data-depth="0" data-path="quiz-plugin/">
+      <div class="surface__sky position-absolute" aria-hidden="true"></div>
+      <svg class="surface__crest position-absolute w-100" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
         <path d="M1 0.5 C0.83 0.1 0.67 0.1 0.5 0.5 C0.33 0.9 0.17 0.9 0 0.44"/>
       </svg>
-      <div class="container-xxl surface__content">
-        <div class="row align-items-center g-4">
+      <div class="container-xxl surface__content position-relative">
+        <div class="row g-4 align-items-center">
           <div class="col-lg-7">
-            <p id="lms-notice" class="lms-notice" role="status" hidden></p>
-            <p id="learner-greeting" class="learner-greeting">שלום לכם, צוללים! ברוכים הבאים לצלילה.</p>
+            <p id="lms-notice" class="lms-notice fw-semibold" role="status" hidden></p>
+            <p id="learner-greeting" class="learner-greeting fw-bold">שלום לכם, צוללים! ברוכים הבאים לצלילה.</p>
             <div id="resume" class="resume" role="region" aria-labelledby="resume-text" hidden>
-              <p id="resume-text" class="resume__text"></p>
+              <p id="resume-text" class="resume__text m-0 fw-bold"></p>
               <p class="resume__note">המקום נשמר, התשובות בתרגולים מתחילות מחדש.</p>
               <div class="resume__actions d-flex flex-wrap gap-2">
                 <button type="button" class="btn btn-action" id="resume-go">ממשיכים משם</button>
@@ -213,7 +215,7 @@
             <p class="lead-text">נצלול יחד אל תוך עולם ה<span data-term="plugin">פלאגין</span>: ממה הוא בנוי, איך מפתחים אותו, ואיך בודקים שהוא עובד.</p>
           </div>
           <div class="col-lg-5 d-none d-lg-block">
-            <svg class="hero-art" viewBox="0 0 520 440" role="img" aria-label="תיקיית פלאגין עם שלושה קבצים, שמתחברת לחלון של צ׳אט">
+            <svg class="hero-art d-block" viewBox="0 0 520 440" role="img" aria-label="תיקיית פלאגין עם שלושה קבצים, שמתחברת לחלון של צ׳אט">
               <defs>
                 <linearGradient id="art-folder" x1="0" y1="0" x2="0" y2="1">
                   <stop class="art-stop-a" offset="0"/>
@@ -223,7 +225,7 @@
               <rect class="art-ink" x="306" y="8" width="208" height="176" rx="20"/>
               <circle class="art-mint" cx="330" cy="32" r="6"/>
               <circle class="art-cyan" cx="350" cy="32" r="6"/>
-              <text class="art-title" x="496" y="40" text-anchor="start" direction="rtl">צ׳אט</text>
+              <text class="art-title fw-bold" x="496" y="40" text-anchor="start" direction="rtl">צ׳אט</text>
               <rect class="art-indigo" x="326" y="58" width="120" height="30" rx="13"/>
               <rect class="art-mint" x="374" y="98" width="120" height="30" rx="13"/>
               <rect class="art-indigo" x="326" y="138" width="96" height="30" rx="13"/>
@@ -231,43 +233,43 @@
               <circle class="art-plug" cx="420" cy="190" r="11"/>
               <path class="art-back" d="M6 236a16 16 0 0 1 16-16h96l24 26h178a16 16 0 0 1 16 16v152a16 16 0 0 1-16 16H22a16 16 0 0 1-16-16Z"/>
               <rect class="art-card" x="34" y="104" width="270" height="90" rx="10"/>
-              <text class="art-file" x="52" y="136" text-anchor="start" direction="ltr">plugin.json</text>
+              <text class="art-file fw-bold" x="52" y="136" text-anchor="start" direction="ltr">plugin.json</text>
               <rect class="art-card" x="34" y="150" width="270" height="90" rx="10"/>
-              <text class="art-file" x="52" y="182" text-anchor="start" direction="ltr">README.md</text>
+              <text class="art-file fw-bold" x="52" y="182" text-anchor="start" direction="ltr">README.md</text>
               <rect class="art-card art-card--main" x="34" y="196" width="270" height="110" rx="10"/>
-              <text class="art-file art-file--main" x="52" y="230" text-anchor="start" direction="ltr">SKILL.md</text>
+              <text class="art-file art-file--main fw-bold" x="52" y="230" text-anchor="start" direction="ltr">SKILL.md</text>
               <rect class="art-front" x="6" y="282" width="330" height="150" rx="16"/>
-              <text class="art-name" x="171" y="368" text-anchor="middle" direction="ltr">quiz-plugin/</text>
+              <text class="art-name fw-bold" x="171" y="368" text-anchor="middle" direction="ltr">quiz-plugin/</text>
             </svg>
           </div>
           <div class="col-12">
-            <div class="track-picker" id="track-picker" role="group" aria-labelledby="track-picker-title" tabindex="-1">
-              <h2 class="track-picker__legend" id="track-picker-title">רגע לפני שקופצים למים: איך תרצו לצלול?</h2>
-              <div class="track-picker__options">
-                <button type="button" class="track-card track-card--first" data-track="first" aria-pressed="false" aria-describedby="track-first-desc">
-                  <span class="track-card__top">
-                    <span class="track-card__icon" aria-hidden="true"><svg class="bi"><use href="#folder2-open"></use></svg></span>
-                    <span class="track-card__meta"><svg class="bi" aria-hidden="true"><use href="#i-clock"></use></svg>כ־10 דקות</span>
+            <div class="track-picker mt-0" id="track-picker" role="group" aria-labelledby="track-picker-title" tabindex="-1">
+              <h2 class="track-picker__legend fw-bold" id="track-picker-title">רגע לפני שקופצים למים: איך תרצו לצלול?</h2>
+              <div class="track-picker__options d-grid">
+                <button type="button" class="track-card track-card--first position-relative d-flex flex-column align-items-start gap-1 w-100 m-0 overflow-hidden" data-track="first" aria-pressed="false" aria-describedby="track-first-desc">
+                  <span class="track-card__top d-flex justify-content-between align-items-center w-100 mb-0 mb-sm-1">
+                    <span class="track-card__icon d-grid" aria-hidden="true"><svg class="bi"><use href="#folder2-open"></use></svg></span>
+                    <span class="track-card__meta d-inline-flex align-items-center fw-bold"><svg class="bi" aria-hidden="true"><use href="#i-clock"></use></svg>כ־10 דקות</span>
                   </span>
-                  <span class="track-card__kicker">עוד לא בניתי פלאגין</span>
+                  <span class="track-card__kicker fw-bold">עוד לא בניתי פלאגין</span>
                   <strong class="track-card__title">התנסות ראשונה</strong>
-                  <span class="track-card__desc d-none d-sm-block" id="track-first-desc">נכיר כל קובץ ואת התפקיד שלו, ונסדר את הפלאגין יחד, שכבה אחרי שכבה.</span>
-                  <span class="track-card__cta" aria-hidden="true">צוללים פנימה<svg class="bi"><use href="#chevron-down"></use></svg></span>
-                  <svg class="track-card__diver" aria-hidden="true"><use href="#diver"></use></svg>
+                  <span class="track-card__desc d-none d-sm-block fw-medium" id="track-first-desc">נכיר כל קובץ ואת התפקיד שלו, ונסדר את הפלאגין יחד, שכבה אחרי שכבה.</span>
+                  <span class="track-card__cta d-inline-flex align-items-center gap-2 mt-1 mt-sm-2 fw-bold" aria-hidden="true">צוללים פנימה<svg class="bi"><use href="#chevron-down"></use></svg></span>
+                  <svg class="track-card__diver position-absolute" aria-hidden="true"><use href="#diver"></use></svg>
                 </button>
-                <button type="button" class="track-card track-card--refresh" data-track="refresh" aria-pressed="false" aria-describedby="track-refresh-desc">
-                  <span class="track-card__top">
-                    <span class="track-card__icon" aria-hidden="true"><svg class="bi"><use href="#i-search"></use></svg></span>
-                    <span class="track-card__meta"><svg class="bi" aria-hidden="true"><use href="#i-clock"></use></svg>כ־6 דקות</span>
+                <button type="button" class="track-card track-card--refresh position-relative d-flex flex-column align-items-start gap-1 w-100 m-0 overflow-hidden" data-track="refresh" aria-pressed="false" aria-describedby="track-refresh-desc">
+                  <span class="track-card__top d-flex justify-content-between align-items-center w-100 mb-0 mb-sm-1">
+                    <span class="track-card__icon d-grid" aria-hidden="true"><svg class="bi"><use href="#i-search"></use></svg></span>
+                    <span class="track-card__meta d-inline-flex align-items-center fw-bold"><svg class="bi" aria-hidden="true"><use href="#i-clock"></use></svg>כ־6 דקות</span>
                   </span>
-                  <span class="track-card__kicker">כבר בניתי דוגמה פשוטה</span>
+                  <span class="track-card__kicker fw-bold">כבר בניתי דוגמה פשוטה</span>
                   <strong class="track-card__title">ריענון לאחר התנסות</strong>
-                  <span class="track-card__desc d-none d-sm-block" id="track-refresh-desc">נבדוק פלאגין שמישהו כבר בנה, נמצא מה התקלקל ונתקן.</span>
-                  <span class="track-card__cta" aria-hidden="true">יוצאים לבדיקה<svg class="bi"><use href="#chevron-down"></use></svg></span>
-                  <svg class="track-card__diver" aria-hidden="true"><use href="#diver"></use></svg>
+                  <span class="track-card__desc d-none d-sm-block fw-medium" id="track-refresh-desc">נבדוק פלאגין שמישהו כבר בנה, נמצא מה התקלקל ונתקן.</span>
+                  <span class="track-card__cta d-inline-flex align-items-center gap-2 mt-1 mt-sm-2 fw-bold" aria-hidden="true">יוצאים לבדיקה<svg class="bi"><use href="#chevron-down"></use></svg></span>
+                  <svg class="track-card__diver position-absolute" aria-hidden="true"><use href="#diver"></use></svg>
                 </button>
               </div>
-              <p class="track-picker__note" id="track-picker-note">אפשר להחליף מסלול בכל שלב עד ההגשה.</p>
+              <p class="track-picker__note fw-semibold" id="track-picker-note">אפשר להחליף מסלול בכל שלב עד ההגשה.</p>
             </div>
           </div>
         </div>
@@ -294,22 +296,22 @@
         <div class="panel">
           <p class="definition"><strong>בקצרה: <span data-term="plugin">פלאגין</span> הוא ״ערכת עבודה״ שמוסיפים ל־ChatGPT, כדי שיעשה משימה אחת שוב ושוב, בדיוק באותה צורה.</strong> את דרך העבודה כותבים פעם אחת, וחוסכים את ההסבר מחדש בכל שיחה.</p>
           <p>בתוך הערכה יש <span data-term="skill"><span lang="en" dir="ltr">Skills</span></span> ו<span data-term="assets">חומרי עזר</span>, וכל אחד מהם שמור בקובץ משלו. הסרטון מראה איך החלקים מתחברים לצ׳אט.</p>
-          <p class="watch-cue"><svg class="bi" aria-hidden="true"><use href="#play-circle"></use></svg><span>צפו בסרטון הקצר (כחצי דקה):</span><span class="watch-cue__credit">קריינות באמצעות <span dir="ltr" lang="en">elevenlabs.io</span></span></p>
+          <p class="watch-cue d-flex flex-wrap align-items-center gap-2 fw-bold"><svg class="bi" aria-hidden="true"><use href="#play-circle"></use></svg><span>צפו בסרטון הקצר (כחצי דקה):</span><span class="watch-cue__credit">קריינות באמצעות <span dir="ltr" lang="en">elevenlabs.io</span></span></p>
           <div class="video-wrap">
-            <div class="ratio ratio-16x9 video-frame">
+            <div class="ratio ratio-16x9 video-frame overflow-hidden">
               <video id="explainer" controls playsinline preload="metadata" poster="assets/media/plugin-explainer-poster.jpg" aria-label="סרטון הסבר: מה זה פלאגין ב־ChatGPT ומה התפקיד שלו">
                 <source src="assets/media/plugin-explainer.he.mp4?v=20261122" type="video/mp4">
                 <track kind="captions" src="assets/media/plugin-explainer.he.vtt?v=20261122" srclang="he" label="עברית" default>
                 הדפדפן שלכם לא מציג וידאו. התוכן המלא מופיע בתמליל.
               </video>
             </div>
-            <button class="transcript-btn" id="transcript-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#clip-transcript" aria-expanded="false" aria-controls="clip-transcript">
+            <button class="transcript-btn d-inline-flex align-items-center mt-4 fw-bold" id="transcript-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#clip-transcript" aria-expanded="false" aria-controls="clip-transcript">
               <svg class="bi" aria-hidden="true"><use href="#i-captions"></use></svg>
               <span>לקריאת תמליל הסרטון</span>
               <svg class="bi transcript-btn__chevron" aria-hidden="true"><use href="#chevron-down"></use></svg>
             </button>
             <div id="clip-transcript" class="collapse">
-              <div class="transcript">
+              <div class="transcript mt-3">
                 <p>ChatGPT יודע לענות כמעט על הכול, אבל בכל שיחה חדשה מסבירים מחדש מה רוצים. פלאגין הוא תוסף שמלמד את ChatGPT לבצע משימה מסוימת, באותה דרך בכל פעם. הוא מוסיף לצ׳אט מיומנויות, חומרי עזר, ולפעמים גם חיבור לכלים אחרים. כל זה כתוב בכמה קבצים, ולכל קובץ יש תפקיד חשוב. ביחידה הזו נצלול יחד לתוך הקבצים האלה.</p>
                 <p class="transcript__visual"><strong>מה רואים בסרטון:</strong> שתי שיחות חדשות עם הצ׳אט, ובכל אחת מסבירים לו מחדש איך לעבוד. אחר כך תיקייה בשם ״פלאגין״ מתחברת בכבל לחלון השיחה. מהתיקייה עולים שני חלקים: מיומנויות וחומרי עזר. אחר כך מופיעים מעליה שלושה קבצים: <span dir="ltr" lang="en">plugin.json</span>, <span dir="ltr" lang="en">README.md</span> ו־<span dir="ltr" lang="en">SKILL.md</span>. בסוף מופיעה הכותרת ״צוללים לתוך הקבצים״.</p>
               </div>
@@ -323,44 +325,44 @@
     <section id="example" class="scene scene--tight" data-scene data-depth="10" data-path="quiz-plugin/" data-nav-section="what-is-plugin example" aria-labelledby="example-title">
       <div class="container-xxl">
         <div class="panel example">
-          <p class="eyebrow" data-track-only="first">מכאן ועד סוף היחידה</p>
-          <p class="eyebrow" data-track-only="refresh">לפני שמתחילים לבדוק</p>
+          <p class="eyebrow mb-1 fw-bold" data-track-only="first">מכאן ועד סוף היחידה</p>
+          <p class="eyebrow mb-1 fw-bold" data-track-only="refresh">לפני שמתחילים לבדוק</p>
           <h2 id="example-title"><span data-track-only="first">הדוגמה שתלווה אותנו</span><span data-track-only="refresh">הכירו את הפלאגין שנבדוק</span></h2>
           <p class="example__lead">איש למידה מדביק קטע הדרכה, ומקבל שלוש שאלות תרגול עם משוב. השאלות מבוססות רק על הקטע.</p>
-          <ol class="flow" id="example-flow">
-            <li class="flow__step flow__step--in">
-              <span class="flow__icon"><svg class="bi" aria-hidden="true"><use href="#file-earmark-text"></use></svg></span>
+          <ol class="flow position-relative d-grid gap-3 gap-md-5 p-0 list-unstyled" id="example-flow">
+            <li class="flow__step flow__step--in d-flex flex-column align-items-center gap-1 text-center">
+              <span class="flow__icon mb-1"><svg class="bi" aria-hidden="true"><use href="#file-earmark-text"></use></svg></span>
               <strong>נותנים</strong>
               <span>קטע הדרכה על פישינג</span>
             </li>
-            <li class="flow__step flow__step--plugin">
-              <span class="flow__icon flow__icon--folder"><svg class="bi" aria-hidden="true"><use href="#folder2"></use></svg></span>
+            <li class="flow__step flow__step--plugin d-flex flex-column align-items-center gap-1 text-center">
+              <span class="flow__icon flow__icon--folder mb-1"><svg class="bi" aria-hidden="true"><use href="#folder2"></use></svg></span>
               <strong>הפלאגין עובד</strong>
               <code class="fname" dir="ltr" lang="en">quiz-plugin</code>
             </li>
-            <li class="flow__step flow__step--out">
-              <span class="flow__icon flow__icon--qs" aria-hidden="true"><b>?</b><b>?</b><b>?</b></span>
+            <li class="flow__step flow__step--out d-flex flex-column align-items-center gap-1 text-center">
+              <span class="flow__icon flow__icon--qs mb-1" aria-hidden="true"><b>?</b><b>?</b><b>?</b></span>
               <strong>מקבלים</strong>
               <span>3 שאלות עם משוב</span>
             </li>
           </ol>
           <button type="button" class="btn btn-action" id="example-play"><svg class="bi" aria-hidden="true"><use href="#play-circle"></use></svg>הפעלת הדוגמה</button>
-          <dl class="example__facts">
+          <dl class="example__facts d-grid">
             <div><dt>למי?</dt><dd>איש למידה</dd></div>
             <div><dt>מה נותנים?</dt><dd>קטע הדרכה</dd></div>
             <div><dt>מה מקבלים?</dt><dd>שלוש שאלות עם משוב</dd></div>
             <div><dt>על מה מסתמכים?</dt><dd>רק על הקטע</dd></div>
           </dl>
-          <p class="example__note"><strong>פישינג</strong> - הודעה מתחזה שמנסה לגרום לנו למסור פרטים אישיים, כמו סיסמה.</p>
-          <div class="mission" data-track-only="refresh">
+          <p class="example__note m-0"><strong>פישינג</strong> - הודעה מתחזה שמנסה לגרום לנו למסור פרטים אישיים, כמו סיסמה.</p>
+          <div class="mission mt-4" data-track-only="refresh">
             <h3 class="mission__title">עמית מהצוות בנה את <code class="fname" dir="ltr" lang="en">quiz-plugin</code>, אבל הוא לא עובד כמו שצריך</h3>
             <p>נבדוק אותו בשלושה שלבים, באותו סדר שבו בודקים כל <span data-term="plugin">פלאגין</span> קיים:</p>
             <ol class="mission__steps list-unstyled m-0 d-grid gap-2">
-              <li><span class="mission__n" aria-hidden="true">1</span><span><strong>בדיקת הסידור:</strong> כל קובץ בתיקייה שלו?</span></li>
-              <li><span class="mission__n" aria-hidden="true">2</span><span><strong>בדיקת הנתיבים וההפעלה:</strong> ההוראות מוצאות את הקבצים? המיומנות מתעוררת בזמן?</span></li>
-              <li><span class="mission__n" aria-hidden="true">3</span><span><strong>בדיקת התוצר:</strong> השאלות שיצאו באמת תקינות?</span></li>
+              <li><span class="mission__n num-badge fw-bold" aria-hidden="true">1</span><span><strong>בדיקת הסידור:</strong> כל קובץ בתיקייה שלו?</span></li>
+              <li><span class="mission__n num-badge fw-bold" aria-hidden="true">2</span><span><strong>בדיקת הנתיבים וההפעלה:</strong> ההוראות מוצאות את הקבצים? המיומנות מתעוררת בזמן?</span></li>
+              <li><span class="mission__n num-badge fw-bold" aria-hidden="true">3</span><span><strong>בדיקת התוצר:</strong> השאלות שיצאו באמת תקינות?</span></li>
             </ol>
-            <h4 class="mission__sub">לפני שמתחילים: שני הסברים קצרים</h4>
+            <h4 class="mission__sub fw-bold">לפני שמתחילים: שני הסברים קצרים</h4>
             <details class="file-legend-box">
               <summary><svg class="bi" aria-hidden="true"><use href="#chevron-down"></use></svg><span>מה אומרים השמות של הפלאגין והתיקיות בדוגמה?</span></summary>
               <p class="names-story">הפלאגין נקרא <code class="fname" dir="ltr" lang="en">quiz-plugin</code>, וזה גם שם התיקייה הראשית שלו (<em>quiz</em> הוא ״חידון״ באנגלית). בתוכה יש תיקייה בשם <code class="fname" dir="ltr" lang="en">skills/</code> לכל ה<span data-term="skill">מיומנויות</span> של הפלאגין. בדוגמה יש מיומנות אחת בלבד, והיא נקראת <code class="fname" dir="ltr" lang="en">quiz-maker</code> (״יוצר החידונים״): זו המיומנות שמכינה את שלוש השאלות. למיומנות יש תיקייה משלה, ובתוכה שתי תיקיות משנה: <code class="fname" dir="ltr" lang="en">assets/</code> ל<span data-term="assets">חומרי עזר</span>, ו־<code class="fname" dir="ltr" lang="en">references/</code> לדוגמאות.</p>
@@ -387,59 +389,59 @@
         <div class="panel content-col dive__intro">
           <p>כל <span data-term="plugin">פלאגין</span> הוא <strong>תיקייה</strong>, ובתוכה תיקיות וקבצים. לכל תיקייה ולכל קובץ יש תפקיד.</p>
           <p>כדי לראות אותם, נפתח את התיקייה של <code class="fname" dir="ltr" lang="en">quiz-plugin</code>, הפלאגין מהדוגמה, ונצלול בה שכבה אחרי שכבה. בכל עומק נעצור, נבין מה התיקייה ולמה צריך אותה, ונכיר את הקבצים שבה.</p>
-          <p class="route__title">המסלול שלנו, תיקייה בתוך תיקייה:</p>
-          <ol class="route" aria-label="המסלול שלנו בתוך התיקיות">
-            <li class="route__item" style="--lvl: 0"><svg class="bi" aria-hidden="true"><use href="#folder2-open"></use></svg><code dir="ltr" lang="en">quiz-plugin/</code><span>התיקייה הראשית</span></li>
-            <li class="route__item" style="--lvl: 1"><svg class="bi" aria-hidden="true"><use href="#folder2-open"></use></svg><code dir="ltr" lang="en">skills/</code><span>המיומנויות</span></li>
-            <li class="route__item" style="--lvl: 2"><svg class="bi" aria-hidden="true"><use href="#folder2-open"></use></svg><code dir="ltr" lang="en">quiz-maker/</code><span>המיומנות שלנו</span></li>
-            <li class="route__item" style="--lvl: 3"><svg class="bi" aria-hidden="true"><use href="#folder2-open"></use></svg><code dir="ltr" lang="en">assets/</code><span>חומרי עזר</span></li>
-            <li class="route__item" style="--lvl: 3"><svg class="bi" aria-hidden="true"><use href="#folder2-open"></use></svg><code dir="ltr" lang="en">references/</code><span>דוגמאות</span></li>
+          <p class="route__title fw-bold">המסלול שלנו, תיקייה בתוך תיקייה:</p>
+          <ol class="route d-grid m-0 p-0 list-unstyled" aria-label="המסלול שלנו בתוך התיקיות">
+            <li class="route__item d-flex flex-wrap align-items-center" style="--lvl: 0"><svg class="bi" aria-hidden="true"><use href="#folder2-open"></use></svg><code dir="ltr" lang="en">quiz-plugin/</code><span>התיקייה הראשית</span></li>
+            <li class="route__item d-flex flex-wrap align-items-center" style="--lvl: 1"><svg class="bi" aria-hidden="true"><use href="#folder2-open"></use></svg><code dir="ltr" lang="en">skills/</code><span>המיומנויות</span></li>
+            <li class="route__item d-flex flex-wrap align-items-center" style="--lvl: 2"><svg class="bi" aria-hidden="true"><use href="#folder2-open"></use></svg><code dir="ltr" lang="en">quiz-maker/</code><span>המיומנות שלנו</span></li>
+            <li class="route__item d-flex flex-wrap align-items-center" style="--lvl: 3"><svg class="bi" aria-hidden="true"><use href="#folder2-open"></use></svg><code dir="ltr" lang="en">assets/</code><span>חומרי עזר</span></li>
+            <li class="route__item d-flex flex-wrap align-items-center" style="--lvl: 3"><svg class="bi" aria-hidden="true"><use href="#folder2-open"></use></svg><code dir="ltr" lang="en">references/</code><span>דוגמאות</span></li>
           </ol>
         </div>
       </div>
 
-      <div class="stop" data-depth="20" data-path="quiz-plugin/">
+      <div class="stop position-relative" data-depth="20" data-path="quiz-plugin/">
         <div class="container-xxl">
           <article class="panel stop__panel content-col">
-            <p class="stop__depth">עומק 20 מ׳ · התיקייה הראשית</p>
+            <p class="stop__depth mb-1 fw-semibold">עומק 20 מ׳ · התיקייה הראשית</p>
             <h3><span class="kind">תיקייה</span> <code class="fname" dir="ltr" lang="en">quiz-plugin/</code></h3>
-            <dl class="why">
+            <dl class="why d-grid">
               <div><dt>מה זו?</dt><dd>התיקייה הראשית של הפלאגין. כל מה שהפלאגין צריך נמצא בתוכה.</dd></div>
               <div><dt>למה צריך אותה?</dt><dd>דרכה ChatGPT מזהה את הפלאגין, ודרכה אנשים מבינים מה הוא עושה. לכן יש בה שני קבצים: אחד למערכת ואחד לאנשים.</dd></div>
             </dl>
-            <p class="task"><svg class="bi" aria-hidden="true"><use href="#i-search"></use></svg><span><strong>מה עושים כאן?</strong> העבירו את זכוכית המגדלת על כל קובץ כדי לראות מה כתוב בתוכו. אפשר גם ללחוץ על ״פתיחת הקובץ״.</span></p>
-            <div class="xray-grid">
-              <figure class="xray" data-xray>
-                <figcaption class="xray__head"><span class="kind kind--file">קובץ</span><code class="fname" dir="ltr" lang="en">plugin.json</code><span class="xray__who">למערכת</span></figcaption>
-                <div class="xray__window">
+            <p class="task d-flex"><svg class="bi" aria-hidden="true"><use href="#i-search"></use></svg><span><strong>מה עושים כאן?</strong> העבירו את זכוכית המגדלת על כל קובץ כדי לראות מה כתוב בתוכו. אפשר גם ללחוץ על ״פתיחת הקובץ״.</span></p>
+            <div class="xray-grid d-grid gap-3">
+              <figure class="xray d-grid" data-xray>
+                <figcaption class="xray__head d-flex flex-wrap align-items-center gap-2"><span class="kind kind--file">קובץ</span><code class="fname" dir="ltr" lang="en">plugin.json</code><span class="xray__who fw-bold">למערכת</span></figcaption>
+                <div class="xray__window position-relative overflow-hidden">
                   <div class="xray__inside">
-                    <p class="xray__intro">קובץ הזיהוי של הפלאגין. הוא בנוי משדות: לכל שדה יש שם, ואחריו הערך שלו.</p>
-                    <ul class="fields">
+                    <p class="xray__intro mb-2 fw-semibold">קובץ הזיהוי של הפלאגין. הוא בנוי משדות: לכל שדה יש שם, ואחריו הערך שלו.</p>
+                    <ul class="fields m-0 p-0 list-unstyled">
                       <li><code dir="ltr" lang="en"><b>name</b>: "quiz-plugin"</code><span>שדה <b dir="ltr">name</b>: השם של הפלאגין.</span></li>
                       <li><code dir="ltr" lang="en"><b>version</b>: "1.0.0"</code><span>שדה <b dir="ltr">version</b>: מספר הגרסה.</span></li>
                       <li><code dir="ltr" lang="en"><b>description</b>: "…three practice questions…"</code><span>שדה <b dir="ltr">description</b>: תיאור קצר של מה הפלאגין עושה.</span></li>
                     </ul>
                   </div>
-                  <div class="xray__cover" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <div class="xray__cover position-absolute d-flex flex-column justify-content-center" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                   <span class="xray__lens" aria-hidden="true"></span>
                 </div>
-                <button type="button" class="btn btn-action btn-action--small xray__open">פתיחת הקובץ</button>
+                <button type="button" class="btn btn-action btn-action--small xray__open justify-content-center">פתיחת הקובץ</button>
               </figure>
-              <figure class="xray" data-xray>
-                <figcaption class="xray__head"><span class="kind kind--file">קובץ</span><code class="fname" dir="ltr" lang="en">README.md</code><span class="xray__who">לאנשים</span></figcaption>
-                <div class="xray__window">
+              <figure class="xray d-grid" data-xray>
+                <figcaption class="xray__head d-flex flex-wrap align-items-center gap-2"><span class="kind kind--file">קובץ</span><code class="fname" dir="ltr" lang="en">README.md</code><span class="xray__who fw-bold">לאנשים</span></figcaption>
+                <div class="xray__window position-relative overflow-hidden">
                   <div class="xray__inside">
-                    <p class="xray__intro">קובץ טקסט רגיל, שנכתב בשביל אנשים ולא בשביל המערכת.</p>
-                    <ul class="fields">
+                    <p class="xray__intro mb-2 fw-semibold">קובץ טקסט רגיל, שנכתב בשביל אנשים ולא בשביל המערכת.</p>
+                    <ul class="fields m-0 p-0 list-unstyled">
                       <li><span><strong>מה הפלאגין עושה:</strong> יוצר שלוש שאלות תרגול מתוך קטע הדרכה.</span></li>
                       <li><span><strong>למי הוא מיועד:</strong> לאנשי למידה.</span></li>
                       <li><span><strong>איך משתמשים בו:</strong> מדביקים קטע ומבקשים שאלות.</span></li>
                     </ul>
                   </div>
-                  <div class="xray__cover" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <div class="xray__cover position-absolute d-flex flex-column justify-content-center" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                   <span class="xray__lens" aria-hidden="true"></span>
                 </div>
-                <button type="button" class="btn btn-action btn-action--small xray__open">פתיחת הקובץ</button>
+                <button type="button" class="btn btn-action btn-action--small xray__open justify-content-center">פתיחת הקובץ</button>
               </figure>
             </div>
           </article>
@@ -455,30 +457,30 @@
         </div>
       </div>
 
-      <div class="stop" data-depth="40" data-path="quiz-plugin/skills/">
+      <div class="stop position-relative" data-depth="40" data-path="quiz-plugin/skills/">
         <div class="container-xxl">
           <article class="panel stop__panel content-col">
-            <p class="stop__depth">עומק 40 מ׳ · תיקיית המיומנויות</p>
+            <p class="stop__depth mb-1 fw-semibold">עומק 40 מ׳ · תיקיית המיומנויות</p>
             <h3><span class="kind">תיקייה</span> <code class="fname" dir="ltr" lang="en">skills/</code></h3>
-            <dl class="why">
+            <dl class="why d-grid">
               <div><dt>מה זו?</dt><dd>התיקייה שבה נשמרות המיומנויות (<span data-term="skill"><span lang="en" dir="ltr">Skills</span></span>) של הפלאגין. <strong>מיומנות</strong> היא מתכון עבודה כתוב: מתי לפעול, מה לעשות ואיך ייראה התוצר.</dd></div>
               <div><dt>למה צריך אותה?</dt><dd>לפלאגין יכולות להיות כמה מיומנויות, וכל אחת מקבלת כאן תיקייה משלה. בדוגמה שלנו יש מיומנות אחת: <code class="fname" dir="ltr" lang="en">quiz-maker</code>.</dd></div>
             </dl>
-            <h4 class="sub-title">מתי המיומנות מתעוררת?</h4>
+            <h4 class="sub-title fw-bold">מתי המיומנות מתעוררת?</h4>
             <p>לכל מיומנות יש <strong>שדה</strong> בשם <code class="fname" dir="ltr" lang="en">description</code>: שורה אחת שמתארת מה המיומנות עושה. ChatGPT קורא את השורה הזו, ולפיה מחליט אם להפעיל את המיומנות. במיומנות שלנו כתוב בשדה:</p>
-            <p class="desc-line"><code dir="ltr" lang="en">description: Create three practice questions from a supplied training passage.</code><span>(״צור שלוש שאלות תרגול מתוך קטע ההדרכה הנתון״)</span></p>
-            <p class="task"><svg class="bi" aria-hidden="true"><use href="#i-chat"></use></svg><span><strong>מה עושים כאן?</strong> שלחו לצ׳אט אחת משלוש ההודעות, ובדקו אם המיומנות מתעוררת.</span></p>
-            <div class="chat" id="chat-sim">
-              <div class="chat__window" id="chat-log" aria-live="polite">
+            <p class="desc-line d-grid gap-1"><code dir="ltr" lang="en">description: Create three practice questions from a supplied training passage.</code><span>(״צור שלוש שאלות תרגול מתוך קטע ההדרכה הנתון״)</span></p>
+            <p class="task d-flex"><svg class="bi" aria-hidden="true"><use href="#i-chat"></use></svg><span><strong>מה עושים כאן?</strong> שלחו לצ׳אט אחת משלוש ההודעות, ובדקו אם המיומנות מתעוררת.</span></p>
+            <div class="chat position-relative d-grid" id="chat-sim">
+              <div class="chat__window d-flex flex-column gap-2" id="chat-log" aria-live="polite">
                 <p class="chat__empty">כאן תופיע השיחה.</p>
               </div>
-              <div class="chat__skill" id="chat-skill" aria-hidden="true">
-                <span class="chat__skill-dot"></span><code dir="ltr" lang="en">quiz-maker</code>
+              <div class="chat__skill d-inline-flex align-items-center gap-2" id="chat-skill" aria-hidden="true">
+                <span class="chat__skill-dot rounded-circle"></span><code dir="ltr" lang="en">quiz-maker</code>
               </div>
-              <div class="chat__chips" role="group" aria-label="הודעות לשליחה">
-                <button type="button" class="chat-chip" data-msg="0">הנה קטע על פישינג. תכין ממנו 3 שאלות תרגול.</button>
-                <button type="button" class="chat-chip" data-msg="1">תסכם לי את הפגישה של אתמול.</button>
-                <button type="button" class="chat-chip" data-msg="2">תכתוב לי חידון על בירות העולם.</button>
+              <div class="chat__chips d-grid gap-2" role="group" aria-label="הודעות לשליחה">
+                <button type="button" class="chat-chip fw-semibold" data-msg="0">הנה קטע על פישינג. תכין ממנו 3 שאלות תרגול.</button>
+                <button type="button" class="chat-chip fw-semibold" data-msg="1">תסכם לי את הפגישה של אתמול.</button>
+                <button type="button" class="chat-chip fw-semibold" data-msg="2">תכתוב לי חידון על בירות העולם.</button>
               </div>
             </div>
             <p class="small-note"><strong>שימו לב:</strong> זו המחשה פשוטה. ChatGPT לא מחפש בהודעה את אותן מילים שכתובות בשדה <code dir="ltr" lang="en">description</code>, אלא מבין מה ביקשו ממנו. למשל, גם ההודעה ״תעשה לי תרגול מהטקסט הזה״ תעיר את המיומנות, אף שאין בה את המילה ״שאלות״.</p>
@@ -495,28 +497,28 @@
         </div>
       </div>
 
-      <div class="stop stop--branches" data-depth="60" data-path="quiz-plugin/skills/quiz-maker/">
+      <div class="stop stop--branches position-relative" data-depth="60" data-path="quiz-plugin/skills/quiz-maker/">
         <div class="container-xxl">
           <article class="panel stop__panel content-col">
-            <p class="stop__depth">עומק 60 מ׳ · תיקיית המיומנות</p>
+            <p class="stop__depth mb-1 fw-semibold">עומק 60 מ׳ · תיקיית המיומנות</p>
             <h3><span class="kind">תיקייה</span> <code class="fname" dir="ltr" lang="en">quiz-maker/</code></h3>
-            <dl class="why">
+            <dl class="why d-grid">
               <div><dt>מה זו?</dt><dd>התיקייה של המיומנות שיוצרת שאלות. כל מה שהמיומנות צריכה נמצא כאן.</dd></div>
               <div><dt>למה צריך אותה?</dt><dd>כך ההוראות, התבנית והדוגמאות של מיומנות אחת נשמרים יחד, ולא מתערבבים עם מיומנויות אחרות.</dd></div>
             </dl>
-            <p class="task"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> גרדו את הכרטיס כדי לגלות מה הקובץ המרכזי עושה. אפשר גם ללחוץ על ״חשיפה״.</span></p>
-            <ul class="scratch-list">
+            <p class="task d-flex"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> גרדו את הכרטיס כדי לגלות מה הקובץ המרכזי עושה. אפשר גם ללחוץ על ״חשיפה״.</span></p>
+            <ul class="scratch-list d-grid p-0 list-unstyled">
               <li class="scratch">
-                <div class="scratch__head"><span class="kind kind--file">קובץ</span><code class="fname" dir="ltr" lang="en">SKILL.md</code><button type="button" class="btn btn-action btn-action--small scratch__reveal">חשיפה</button></div>
-                <div class="scratch__surface"><p><strong>קובץ ההוראות של המיומנות.</strong> בראשו השדות <code dir="ltr" lang="en">name</code> ו־<code dir="ltr" lang="en">description</code>, ואחריהם ההוראות עצמן: מה לעשות, צעד אחרי צעד, ולאילו קבצים לפנות.</p></div>
+                <div class="scratch__head d-flex flex-wrap align-items-center gap-2 mb-2"><span class="kind kind--file">קובץ</span><code class="fname" dir="ltr" lang="en">SKILL.md</code><button type="button" class="btn btn-action btn-action--small scratch__reveal justify-content-center">חשיפה</button></div>
+                <div class="scratch__surface position-relative overflow-hidden"><p><strong>קובץ ההוראות של המיומנות.</strong> בראשו השדות <code dir="ltr" lang="en">name</code> ו־<code dir="ltr" lang="en">description</code>, ואחריהם ההוראות עצמן: מה לעשות, צעד אחרי צעד, ולאילו קבצים לפנות.</p></div>
               </li>
             </ul>
-            <h4 class="sub-title">ההוראות מפנות לקבצים אחרים</h4>
+            <h4 class="sub-title fw-bold">ההוראות מפנות לקבצים אחרים</h4>
             <p>ב־<code class="fname" dir="ltr" lang="en">SKILL.md</code>, <span data-term="instructions">קובץ ההוראות</span> של המיומנות, יש בסוף שתי שורות שמפנות לקבצים בתיקיות שמתחת. כל שורה היא נתיב: הדרך לקובץ, תיקייה אחרי תיקייה.</p>
-            <p class="task"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> לחצו על כל אחת משתי השורות, ועקבו אחרי הכבל עד הקובץ שהיא מפנה אליו.</span></p>
-            <div class="cable" id="cable">
-              <div class="cable__lines" dir="ltr" lang="en">
-                <p class="cable__caption" dir="rtl" lang="he">מתוך <code>SKILL.md</code>:</p>
+            <p class="task d-flex"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> לחצו על כל אחת משתי השורות, ועקבו אחרי הכבל עד הקובץ שהיא מפנה אליו.</span></p>
+            <div class="cable position-relative d-grid" id="cable">
+              <div class="cable__lines d-grid" dir="ltr" lang="en">
+                <p class="cable__caption m-0" dir="rtl" lang="he">מתוך <code>SKILL.md</code>:</p>
                 <button type="button" class="cable__line" aria-pressed="false" data-targets="template" data-note="השורה Template מפנה לתבנית [question-template.md] שבתיקייה [assets/]. כך התוצר תמיד ייבנה לפי אותו שלד."><b>Template:</b> assets/question-template.md</button>
                 <button type="button" class="cable__line" aria-pressed="false" data-targets="input output" data-note="השורה Examples מפנה לשתי דוגמאות שבתיקייה [references/]: דוגמת קלט ודוגמת פלט. כך ChatGPT רואה איך נראה תוצר תקין."><b>Examples:</b> references/sample-input.txt, sample-output.md</button>
               </div>
@@ -528,28 +530,28 @@
                 <li class="l2" data-node="input">sample-input.txt</li>
                 <li class="l2" data-node="output">sample-output.md</li>
               </ul>
-              <svg class="cable__wires" aria-hidden="true"></svg>
+              <svg class="cable__wires position-absolute w-100" aria-hidden="true"></svg>
             </div>
-            <p id="cable-note" class="cable__note" aria-live="polite"></p>
-            <p class="key-line">קובץ משפיע על התוצר רק אם ההוראות מפנות אליו.</p>
-            <p class="branch-cue">שתי השורות מובילות שכבה אחת למטה, לשתי תיקיות שיושבות זו לצד זו בתוך <code class="fname" dir="ltr" lang="en">quiz-maker/</code>. בואו נציץ בהן.</p>
+            <p id="cable-note" class="cable__note fw-semibold" aria-live="polite"></p>
+            <p class="key-line fw-bold">קובץ משפיע על התוצר רק אם ההוראות מפנות אליו.</p>
+            <p class="branch-cue fw-semibold">שתי השורות מובילות שכבה אחת למטה, לשתי תיקיות שיושבות זו לצד זו בתוך <code class="fname" dir="ltr" lang="en">quiz-maker/</code>. בואו נציץ בהן.</p>
           </article>
         </div>
       </div>
 
-      <div class="siblings" data-depth="80" aria-label="שתי התיקיות בתוך quiz-maker" role="group" data-path="quiz-plugin/skills/quiz-maker/">
+      <div class="siblings position-relative" data-depth="80" aria-label="שתי התיקיות בתוך quiz-maker" role="group" data-path="quiz-plugin/skills/quiz-maker/">
         <div class="container-xxl">
-          <div class="siblings__track">
+          <div class="siblings__track d-grid">
             <article class="panel">
-              <p class="stop__depth">עומק 80 מ׳ · לכאן מובילה השורה <span dir="ltr" lang="en">Template</span></p>
+              <p class="stop__depth mb-1 fw-semibold">עומק 80 מ׳ · לכאן מובילה השורה <span dir="ltr" lang="en">Template</span></p>
               <h3><span class="kind">תיקייה</span> <code class="fname" dir="ltr" lang="en">assets/</code></h3>
-              <dl class="why">
+              <dl class="why d-grid">
                 <div><dt>מה זו?</dt><dd>תיקייה ל<span data-term="assets">חומרי עזר</span> שהמיומנות משתמשת בהם בזמן העבודה.</dd></div>
                 <div><dt>למה צריך אותה?</dt><dd>כך ההוראות נשארות קצרות, וחומרי העזר נשמרים בנפרד. בדוגמה שלנו יש בה קובץ אחד: התבנית <code class="fname" dir="ltr" lang="en">question-template.md</code>, השלד של התוצר.</dd></div>
               </dl>
-              <p class="task"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> גררו את הידית כדי להשוות בין התבנית הריקה לבין שאלה שנכתבה לפיה.</span></p>
-              <div class="compare" id="compare" style="--split: 50%">
-                <div class="compare__pane compare__pane--filled" aria-hidden="true">
+              <p class="task d-flex"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> גררו את הידית כדי להשוות בין התבנית הריקה לבין שאלה שנכתבה לפיה.</span></p>
+              <div class="compare position-relative d-grid overflow-hidden" id="compare" style="--split: 50%">
+                <div class="compare__pane compare__pane--filled flex-column" aria-hidden="true">
                   <p class="compare__label">שאלה לפי התבנית</p>
                   <p>שאלה 2: מהו סימן אזהרה לפי הקטע?</p>
                   <p>אפשרות א: הודעה קצרה.</p>
@@ -569,32 +571,32 @@
                 </div>
                 <span class="compare__handle" aria-hidden="true"></span>
                 <label class="visually-hidden" for="compare-range">השוואה בין התבנית הריקה לבין שאלה שנכתבה לפיה</label>
-                <input class="compare__range" id="compare-range" type="range" min="0" max="100" value="50" aria-valuetext="מחצית תבנית ומחצית שאלה">
+                <input class="compare__range position-absolute w-100 m-0" id="compare-range" type="range" min="0" max="100" value="50" aria-valuetext="מחצית תבנית ומחצית שאלה">
               </div>
               <p class="visually-hidden">התבנית: שאלה, שלוש אפשרויות, תשובה נכונה ומשוב. השאלה שנכתבה לפיה: מהו סימן אזהרה לפי הקטע? אפשרות א: הודעה קצרה. אפשרות ב: בקשה דחופה למסור סיסמה. אפשרות ג: כותרת בצבע כחול. תשובה נכונה: ב. משוב: הקטע מציג בקשה דחופה למסור סיסמה כסימן אזהרה.</p>
             </article>
             <article class="panel">
-              <p class="stop__depth">עומק 80 מ׳ · לכאן מובילה השורה <span dir="ltr" lang="en">Examples</span></p>
+              <p class="stop__depth mb-1 fw-semibold">עומק 80 מ׳ · לכאן מובילה השורה <span dir="ltr" lang="en">Examples</span></p>
               <h3><span class="kind">תיקייה</span> <code class="fname" dir="ltr" lang="en">references/</code></h3>
-              <dl class="why">
+              <dl class="why d-grid">
                 <div><dt>מה זו?</dt><dd>תיקייה לדוגמאות של קלט ופלט.</dd></div>
                 <div><dt>למה צריך אותה?</dt><dd>דוגמה מראה ל־ChatGPT בדיוק מה נכנס ומה צריך לצאת, וכך התוצאה עקבית. יש בה שני קבצים: <code class="fname" dir="ltr" lang="en">sample-input.txt</code> (דוגמת קלט) ו־<code class="fname" dir="ltr" lang="en">sample-output.md</code> (דוגמת פלט).</dd></div>
               </dl>
-              <p class="task"><svg class="bi" aria-hidden="true"><use href="#i-flip"></use></svg><span><strong>מה עושים כאן?</strong> לחצו על הכרטיס כדי להפוך אותו: מצד אחד הקלט, ומהצד השני הפלט שנוצר ממנו.</span></p>
+              <p class="task d-flex"><svg class="bi" aria-hidden="true"><use href="#i-flip"></use></svg><span><strong>מה עושים כאן?</strong> לחצו על הכרטיס כדי להפוך אותו: מצד אחד הקלט, ומהצד השני הפלט שנוצר ממנו.</span></p>
               <div class="flip" id="flip">
-                <div class="flip__inner">
+                <div class="flip__inner position-relative d-grid">
                   <div class="flip__face flip__face--front">
-                    <p class="flip__file"><code dir="ltr" lang="en">sample-input.txt</code> · דוגמת קלט</p>
+                    <p class="flip__file fw-bold"><code dir="ltr" lang="en">sample-input.txt</code> · דוגמת קלט</p>
                     <p>״לפני לחיצה על קישור יש לבדוק את כתובת השולח. בקשה דחופה למסור סיסמה היא סימן אזהרה. כאשר הודעה נראית חשודה, אין ללחוץ על הקישור ויש לדווח לגורם המוסמך.״</p>
                   </div>
                   <div class="flip__face flip__face--back">
-                    <p class="flip__file"><code dir="ltr" lang="en">sample-output.md</code> · דוגמת פלט, לפי התבנית</p>
+                    <p class="flip__file fw-bold"><code dir="ltr" lang="en">sample-output.md</code> · דוגמת פלט, לפי התבנית</p>
                     <p class="flip__q">שאלה 1: מה צריך לבדוק לפני לחיצה על קישור?<br>אפשרות א: כתובת השולח.<br>אפשרות ב: צבע הרקע.<br>אפשרות ג: מספר השורות בהודעה.<br>תשובה נכונה: א.<br>משוב: בקטע מוסבר שיש לבדוק את כתובת השולח לפני לחיצה על קישור.</p>
-                    <p class="flip__more">ועוד שתי שאלות באותו מבנה.</p>
+                    <p class="flip__more m-0">ועוד שתי שאלות באותו מבנה.</p>
                   </div>
                 </div>
               </div>
-              <button type="button" class="btn btn-action btn-action--small" id="flip-btn" aria-pressed="false"><svg class="bi" aria-hidden="true"><use href="#i-flip"></use></svg><span>הצגת הפלט</span></button>
+              <button type="button" class="btn btn-action btn-action--small justify-content-center" id="flip-btn" aria-pressed="false"><svg class="bi" aria-hidden="true"><use href="#i-flip"></use></svg><span>הצגת הפלט</span></button>
             </article>
           </div>
         </div>
@@ -606,42 +608,42 @@
     <section id="wreck" class="scene scene--seabed" data-depth="100" data-path="quiz-plugin/skills/quiz-maker/" data-nav-section="wreck">
       <div class="container-xxl">
         <div class="panel">
-          <p class="stop__depth"><span data-track-only="refresh">בדיקה 1 מתוך 3 · </span>עומק 100 מ׳</p>
+          <p class="stop__depth mb-1 fw-semibold"><span data-track-only="refresh">בדיקה 1 מתוך 3 · </span>עומק 100 מ׳</p>
           <h2 data-track-only="first">מסדרים את הקבצים</h2>
           <h2 data-track-only="refresh">בודקים סידור קיים</h2>
-          <p class="task" data-track-only="first"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> הקבצים התפזרו. גררו כל קובץ לתיקייה שלו, או לחצו על קובץ ואז על התיקייה. בסוף לחצו על ״בדיקת הסידור״.</span></p>
+          <p class="task d-flex" data-track-only="first"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> הקבצים התפזרו. גררו כל קובץ לתיקייה שלו, או לחצו על קובץ ואז על התיקייה. בסוף לחצו על ״בדיקת הסידור״.</span></p>
           <div data-track-only="refresh">
             <p class="audit__story">כך עמית סידר את <code class="fname" dir="ltr" lang="en">quiz-plugin</code>. נראה ששלושה קבצים נמצאים במקום הלא נכון. תפקידכם: למצוא אותם ולהחזיר אותם הביתה.</p>
-            <div class="stage-head">
-              <ol class="audit-steps" id="audit-steps" aria-label="שני שלבים בתרגול">
-                <li class="audit-steps__item" data-audit-step="spot"><span class="audit-steps__n" aria-hidden="true">1</span><span>מאתרים</span></li>
-                <li class="audit-steps__item" data-audit-step="fix"><span class="audit-steps__n" aria-hidden="true">2</span><span>מתקנים</span></li>
+            <div class="stage-head d-flex flex-wrap align-items-center">
+              <ol class="audit-steps d-flex flex-wrap gap-2 p-0 list-unstyled" id="audit-steps" aria-label="שני שלבים בתרגול">
+                <li class="audit-steps__item d-inline-flex align-items-center gap-2 fw-semibold" data-audit-step="spot"><span class="audit-steps__n d-grid rounded-circle fw-bold" aria-hidden="true">1</span><span>מאתרים</span></li>
+                <li class="audit-steps__item d-inline-flex align-items-center gap-2 fw-semibold" data-audit-step="fix"><span class="audit-steps__n d-grid rounded-circle fw-bold" aria-hidden="true">2</span><span>מתקנים</span></li>
               </ol>
-              <h3 class="stage-head__title" id="audit-stage-title" tabindex="-1">שלב 1 מתוך 2: מאתרים קבצים שלא במקום</h3>
+              <h3 class="stage-head__title m-0" id="audit-stage-title" tabindex="-1">שלב 1 מתוך 2: מאתרים קבצים שלא במקום</h3>
             </div>
-            <p class="task" id="audit-task-spot"><svg class="bi" aria-hidden="true"><use href="#i-search"></use></svg><span><strong>מה עושים כאן?</strong> בשלב הזה רק מאתרים, עוד לא מזיזים. לחצו על כל קובץ שנראה לכם שנמצא בתיקייה הלא נכונה, כדי לסמן אותו ״לתיקון״. לחיצה נוספת מבטלת את הסימון. בסוף לחצו על ״בדיקת הזיהוי״.</span></p>
-            <p class="task" id="audit-task-fix" hidden><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> הקבצים שמסומנים ״לתיקון״ נמצאים בתיקייה הלא נכונה. גררו כל אחד מהם לתיקייה שלו, או לחצו על הקובץ ואז על התיקייה. בסוף לחצו על ״בדיקת הסידור״, ונראה אם הבקשה עוברת את כל הדרך.</span></p>
+            <p class="task d-flex" id="audit-task-spot"><svg class="bi" aria-hidden="true"><use href="#i-search"></use></svg><span><strong>מה עושים כאן?</strong> בשלב הזה רק מאתרים, עוד לא מזיזים. לחצו על כל קובץ שנראה לכם שנמצא בתיקייה הלא נכונה, כדי לסמן אותו ״לתיקון״. לחיצה נוספת מבטלת את הסימון. בסוף לחצו על ״בדיקת הזיהוי״.</span></p>
+            <p class="task d-flex" id="audit-task-fix" hidden><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> הקבצים שמסומנים ״לתיקון״ נמצאים בתיקייה הלא נכונה. גררו כל אחד מהם לתיקייה שלו, או לחצו על הקובץ ואז על התיקייה. בסוף לחצו על ״בדיקת הסידור״, ונראה אם הבקשה עוברת את כל הדרך.</span></p>
           </div>
-          <p id="wreck-hint" class="wreck__hint" aria-hidden="true"></p>
-          <div id="wreck-area" class="wreck">
+          <p id="wreck-hint" class="wreck__hint m-0 fw-bold" aria-hidden="true"></p>
+          <div id="wreck-area" class="wreck d-grid gap-4 mt-3">
             <div class="wreck__tray" id="wreck-tray-box">
               <h3>קבצים לשיבוץ</h3>
               <div id="wreck-tray" class="wreck__chips d-flex flex-wrap gap-2"></div>
             </div>
             <div class="wreck__tree" id="wreck-tree"></div>
           </div>
-          <div class="action-row">
+          <div class="action-row d-flex flex-wrap">
             <button type="button" class="btn btn-action" id="wreck-check"><svg class="bi" aria-hidden="true"><use href="#check-circle"></use></svg><span id="wreck-check-label">בדיקת הסידור</span></button>
             <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#wreck-reset">איפוס התרגול</button>
             <button type="button" class="btn btn-outline-light" id="audit-next-quiet" hidden>לשלב 2: מתקנים<svg class="bi" aria-hidden="true"><use href="#chevron-down"></use></svg></button>
             <button type="button" class="btn btn-outline-light" id="wreck-skip" hidden>דילוג על ההדגמה</button>
           </div>
           <p id="wreck-stale" class="stale-note" hidden>הסידור השתנה, בדקו שוב.</p>
-          <p id="wreck-summary" class="result-line" tabindex="-1"></p>
+          <p id="wreck-summary" class="result-line fw-semibold" tabindex="-1"></p>
           <ul id="wreck-details" class="wreck__details"></ul>
-          <div class="audit-next" id="audit-next-box" hidden>
-            <p class="audit-next__text">קראתם את המשוב? עכשיו מתקנים.</p>
-            <button type="button" class="btn audit-next__btn" id="audit-next">ממשיכים לשלב 2: מחזירים את הקבצים הביתה<svg class="bi" aria-hidden="true"><use href="#chevron-down"></use></svg></button>
+          <div class="audit-next flex-wrap align-items-center justify-content-between" id="audit-next-box" hidden>
+            <p class="audit-next__text m-0 fw-bold">קראתם את המשוב? עכשיו מתקנים.</p>
+            <button type="button" class="btn audit-next__btn fw-bold" id="audit-next">ממשיכים לשלב 2: מחזירים את הקבצים הביתה<svg class="bi" aria-hidden="true"><use href="#chevron-down"></use></svg></button>
           </div>
           <p>זו הדגמה של מה שקורה לבקשה, ולא הרצה אמיתית של פלאגין.</p>
         </div>
@@ -654,50 +656,50 @@
         <h2 id="checks-title" class="visually-hidden">בדיקות 2 ו־3: נתיבים, הפעלה ותוצר</h2>
       </div>
 
-      <div class="stop" data-depth="60" data-path="SKILL.md: Template, description" data-ascent>
+      <div class="stop position-relative" data-depth="60" data-path="SKILL.md: Template, description" data-ascent>
         <div class="container-xxl">
           <article class="panel stop__panel content-col">
-            <p class="stop__depth">בדיקה 2 מתוך 3 · עומק 60 מ׳</p>
+            <p class="stop__depth mb-1 fw-semibold">בדיקה 2 מתוך 3 · עומק 60 מ׳</p>
             <h3>בודקים נתיבים והפעלה</h3>
             <p>הקבצים במקום, אבל זה לא מספיק: צריך גם ש<span data-term="instructions">קובץ ההוראות</span> ימצא אותם, ושהמיומנות תתעורר בזמן.</p>
             <p>בסוף <code class="fname" dir="ltr" lang="en">SKILL.md</code> יש שורה בשם <code class="fname" dir="ltr" lang="en">Template</code>. היא כתובה כנתיב, תיקייה אחרי תיקייה, ומובילה לתבנית: הקובץ שקובע איך כל שאלה צריכה להיראות. אם הנתיב לא מוביל לקובץ, ChatGPT לא ימצא את התבנית.</p>
             <div class="pathbreak" id="pathbreak">
-              <p class="task"><svg class="bi" aria-hidden="true"><use href="#i-search"></use></svg><span><strong>מה עושים כאן?</strong> בגרסה ישנה של הפלאגין של עמית, התבנית לא נמצאה. הנה מה שכתוב בהוראות, ומתחתיו מה שהיה בתיקיות בפועל. ענו על שאלה 1.</span></p>
-              <p class="pathbreak__line" dir="ltr" lang="en"><b>Template:</b> quiz-maker/assets/question-template.md</p>
+              <p class="task d-flex"><svg class="bi" aria-hidden="true"><use href="#i-search"></use></svg><span><strong>מה עושים כאן?</strong> בגרסה ישנה של הפלאגין של עמית, התבנית לא נמצאה. הנה מה שכתוב בהוראות, ומתחתיו מה שהיה בתיקיות בפועל. ענו על שאלה 1.</span></p>
+              <p class="pathbreak__line code-line" dir="ltr" lang="en"><b>Template:</b> quiz-maker/assets/question-template.md</p>
               <ul class="code-tree pathbreak__tree" dir="ltr" lang="en" aria-label="מה יש בתיקיות בפועל">
                 <li>quiz-maker/ <span>SKILL.md</span></li>
                 <li class="l1">assets/ <span class="pathbreak__empty" lang="he" dir="rtl">(ריקה)</span></li>
                 <li class="l1">references/ <span>question-template.md</span> <span>sample-input.txt</span> <span>sample-output.md</span></li>
               </ul>
-              <div class="quick-checks" data-quick-checks="path"></div>
+              <div class="quick-checks mt-3" data-quick-checks="path"></div>
             </div>
-            <h4 class="sub-title">ומה עם השדה <code class="fname" dir="ltr" lang="en">description</code>?</h4>
+            <h4 class="sub-title fw-bold">ומה עם השדה <code class="fname" dir="ltr" lang="en">description</code>?</h4>
             <p>בראש <code class="fname" dir="ltr" lang="en">SKILL.md</code> יש שדה בשם <code class="fname" dir="ltr" lang="en">description</code>: שורה אחת שמתארת מה המיומנות עושה. לפיה ChatGPT מחליט מתי להפעיל אותה.</p>
-            <p class="task"><svg class="bi" aria-hidden="true"><use href="#i-chat"></use></svg><span><strong>מה עושים כאן?</strong> ענו על שאלות 2 ו־3. לחצו על התשובה שנראית לכם נכונה, וקבלו משוב מיד.</span></p>
-            <div class="quick-checks" data-quick-checks="skills"></div>
+            <p class="task d-flex"><svg class="bi" aria-hidden="true"><use href="#i-chat"></use></svg><span><strong>מה עושים כאן?</strong> ענו על שאלות 2 ו־3. לחצו על התשובה שנראית לכם נכונה, וקבלו משוב מיד.</span></p>
+            <div class="quick-checks mt-3" data-quick-checks="skills"></div>
           </article>
         </div>
       </div>
 
-      <div class="stop" id="output-check" data-depth="30" data-path="ChatGPT: בדיקת דוגמת שימוש" data-ascent>
+      <div class="stop position-relative" id="output-check" data-depth="30" data-path="ChatGPT: בדיקת דוגמת שימוש" data-ascent>
         <div class="container-xxl">
           <article class="panel stop__panel content-col">
-            <p class="stop__depth">בדיקה 3 מתוך 3 · עומק 30 מ׳</p>
+            <p class="stop__depth mb-1 fw-semibold">בדיקה 3 מתוך 3 · עומק 30 מ׳</p>
             <h3>בודקים את התוצר</h3>
             <p>הבדיקה האחרונה היא <span data-term="example">דוגמת שימוש</span>: עמית הדביק את קטע הפישינג, וקיבל את שלוש השאלות האלה. לא כולן תקינות.</p>
             <div class="passage">
-              <p class="passage__label">קטע ההדרכה שהודבק:</p>
+              <p class="passage__label mb-1 fw-bold">קטע ההדרכה שהודבק:</p>
               <p>״לפני לחיצה על קישור יש לבדוק את כתובת השולח. בקשה דחופה למסור סיסמה היא סימן אזהרה. כאשר הודעה נראית חשודה, אין ללחוץ על הקישור ויש לדווח לגורם המוסמך.״</p>
             </div>
             <div class="output-rules">
-              <p class="output-rules__title">שאלה תקינה עומדת בשני תנאים:</p>
-              <div class="output-rules__grid">
+              <p class="output-rules__title mb-2 fw-bold">שאלה תקינה עומדת בשני תנאים:</p>
+              <div class="output-rules__grid d-grid">
                 <div class="output-rules__rule">
                   <p><strong>1. התוכן:</strong> מבוסס רק על מה שכתוב בקטע.</p>
                 </div>
                 <div class="output-rules__rule">
                   <p><strong>2. המבנה:</strong> בנוי לפי התבנית, <code class="fname" dir="ltr" lang="en">question-template.md</code>. זה השלד שההוראות מפנות אליו, וכל שאלה צריכה למלא אותו:</p>
-                  <ol class="template-box" aria-label="התבנית">
+                  <ol class="template-box m-0" aria-label="התבנית">
                     <li>שאלה [מספר]: [נוסח השאלה]</li>
                     <li>שלוש אפשרויות: א, ב, ג</li>
                     <li>תשובה נכונה: [אות]</li>
@@ -706,12 +708,12 @@
                 </div>
               </div>
             </div>
-            <p class="task"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> בדקו כל שאלה מול שני התנאים. לחצו על כל שאלה שטעונה תיקון כדי לסמן אותה, ואז לחצו ״בדיקת התוצר״.</span></p>
-            <div class="output-audit" id="output-audit" role="group" aria-label="השאלות שהפלאגין יצר"></div>
-            <div class="action-row">
+            <p class="task d-flex"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> בדקו כל שאלה מול שני התנאים. לחצו על כל שאלה שטעונה תיקון כדי לסמן אותה, ואז לחצו ״בדיקת התוצר״.</span></p>
+            <div class="output-audit d-grid" id="output-audit" role="group" aria-label="השאלות שהפלאגין יצר"></div>
+            <div class="action-row d-flex flex-wrap">
               <button type="button" class="btn btn-action" id="output-audit-check"><svg class="bi" aria-hidden="true"><use href="#check-circle"></use></svg>בדיקת התוצר</button>
             </div>
-            <p id="output-audit-summary" class="result-line" tabindex="-1"></p>
+            <p id="output-audit-summary" class="result-line fw-semibold" tabindex="-1"></p>
             <ul id="output-audit-details" class="wreck__details"></ul>
           </article>
         </div>
@@ -725,66 +727,66 @@
         <p class="ascent__intro panel content-col">עכשיו, כשאנחנו מכירים את החלקים, נעלה חזרה לפני המים דרך ארבעת השלבים שבהם בונים פלאגין כזה. בכל שלב נראה למה הוא חשוב ואיפה בפלאגין הוא קורה.</p>
       </div>
 
-      <div class="stop" data-depth="80" data-path="שלב 1: הגדרת משימה" data-ascent>
+      <div class="stop position-relative" data-depth="80" data-path="שלב 1: הגדרת משימה" data-ascent>
         <div class="container-xxl">
           <article class="panel stop__panel content-col">
-            <p class="stop__depth">עומק 80 מ׳ · שלב 1 מתוך 4</p>
+            <p class="stop__depth mb-1 fw-semibold">עומק 80 מ׳ · שלב 1 מתוך 4</p>
             <h3>1. הגדרת המשימה</h3>
-            <dl class="why">
+            <dl class="why d-grid">
               <div><dt>למה?</dt><dd>לפני שכותבים משהו, מחליטים בדיוק מה הפלאגין צריך לעשות. בלי הגדרה ברורה, ChatGPT ממלא את החסר בעצמו, והתוצאה משתנה מפעם לפעם.</dd></div>
               <div><dt>איפה?</dt><dd>ההגדרה המרכזית כתובה בקובץ <code class="fname" dir="ltr" lang="en">SKILL.md</code>: בשדה <code class="fname" dir="ltr" lang="en">description</code> ובפסקה הראשונה של ההוראות. היא מופיעה גם ב־<code class="fname" dir="ltr" lang="en">README.md</code>, כדי שמי שמשתמש בפלאגין יבין מה הוא עושה.</dd></div>
             </dl>
-            <p class="task"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> חזרו לדוגמה שמלווה אותנו. בכל שאלה לחצו על התשובה שמתאימה לה, וראו איך המשימה מתחדדת.</span></p>
+            <p class="task d-flex"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> חזרו לדוגמה שמלווה אותנו. בכל שאלה לחצו על התשובה שמתאימה לה, וראו איך המשימה מתחדדת.</span></p>
             <div id="lens" class="lens">
               <p class="lens__label">המשימה, כפי שתיכתב בהוראות לפלאגין:</p>
-              <p id="lens-text" class="lens__text">צור שאלות.</p>
-              <p id="lens-count" class="lens__count" aria-live="polite">דיוק: 0 מתוך 4</p>
+              <p id="lens-text" class="lens__text fw-bold">צור שאלות.</p>
+              <p id="lens-count" class="lens__count fw-bold" aria-live="polite">דיוק: 0 מתוך 4</p>
               <div id="lens-rings"></div>
             </div>
           </article>
         </div>
       </div>
 
-      <div class="stop" data-depth="60" data-path="שלב 2: כתיבת הוראות" data-ascent>
+      <div class="stop position-relative" data-depth="60" data-path="שלב 2: כתיבת הוראות" data-ascent>
         <div class="container-xxl">
           <article class="panel stop__panel">
-            <p class="stop__depth">עומק 60 מ׳ · שלב 2 מתוך 4</p>
+            <p class="stop__depth mb-1 fw-semibold">עומק 60 מ׳ · שלב 2 מתוך 4</p>
             <h3>2. כתיבת ההוראות</h3>
-            <dl class="why content-col">
+            <dl class="why content-col d-grid">
               <div><dt>למה?</dt><dd>ההוראות הן מה ש־ChatGPT מבצע בפועל, צעד אחרי צעד. כל שורה שחסרה בהן נותנת לו מקום לאלתר.</dd></div>
               <div><dt>איפה?</dt><dd>בגוף הקובץ <code class="fname" dir="ltr" lang="en">SKILL.md</code>, מתחת לשדה <code class="fname" dir="ltr" lang="en">description</code>.</dd></div>
             </dl>
             <div class="passage content-col">
-              <p class="passage__label">קטע ההדרכה שהדבקנו:</p>
+              <p class="passage__label mb-1 fw-bold">קטע ההדרכה שהדבקנו:</p>
               <p>״לפני לחיצה על קישור יש לבדוק את כתובת השולח. בקשה דחופה למסור סיסמה היא סימן אזהרה. כאשר הודעה נראית חשודה, אין ללחוץ על הקישור ויש לדווח לגורם המוסמך.״</p>
             </div>
-            <p class="task content-col"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> מימין ארבע שורות מתוך ההוראות, ומשמאל השאלה שהפלאגין יצר מהקטע. כבו שורה, וראו מה משתבש בשאלה כשהשורה חסרה.</span></p>
+            <p class="task content-col d-flex"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> מימין ארבע שורות מתוך ההוראות, ומשמאל השאלה שהפלאגין יצר מהקטע. כבו שורה, וראו מה משתבש בשאלה כשהשורה חסרה.</span></p>
             <div class="row g-4">
               <div class="col-md-5"><h4 class="saboteur-title">שורות מתוך ההוראות</h4><div id="saboteur"></div></div>
               <div class="col-md-7"><h4 class="saboteur-title">השאלה שנוצרה</h4>
                 <div id="saboteur-output" class="saboteur-output" aria-live="polite"></div>
-                <ul id="saboteur-notes" class="saboteur-notes" aria-live="polite"></ul></div>
+                <ul id="saboteur-notes" class="saboteur-notes d-grid gap-2" aria-live="polite"></ul></div>
             </div>
           </article>
         </div>
       </div>
 
-      <div class="stop" data-depth="40" data-path="שלב 3: ארגון הקבצים" data-ascent>
+      <div class="stop position-relative" data-depth="40" data-path="שלב 3: ארגון הקבצים" data-ascent>
         <div class="container-xxl">
           <article class="panel stop__panel content-col">
-            <p class="stop__depth">עומק 40 מ׳ · שלב 3 מתוך 4</p>
+            <p class="stop__depth mb-1 fw-semibold">עומק 40 מ׳ · שלב 3 מתוך 4</p>
             <h3>3. ארגון הקבצים</h3>
-            <p class="recall">זוכרים שסידרתם את הקבצים בתיקיות? זה בדיוק השלב הזה.</p>
-            <dl class="why">
+            <p class="recall fw-bold">זוכרים שסידרתם את הקבצים בתיקיות? זה בדיוק השלב הזה.</p>
+            <dl class="why d-grid">
               <div><dt>למה?</dt><dd>ההוראות מוצאות קובץ רק לפי הנתיב שכתוב בהן. אם הקובץ לא נמצא בדיוק שם, ChatGPT לא ימצא אותו, והתוצר יאבד את המבנה או את הדוגמאות.</dd></div>
               <div><dt>איפה?</dt><dd>בתיקייה של הפלאגין עצמה: כל קובץ נשמר בתיקייה שלו, וב־<code class="fname" dir="ltr" lang="en">SKILL.md</code> כתוב הנתיב אליו.</dd></div>
             </dl>
-            <p class="task"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> העבירו את העכבר על כל חלק בנתיב (או לחצו עליו), וראו לאיזו תיקייה הוא מוביל.</span></p>
+            <p class="task d-flex"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> העבירו את העכבר על כל חלק בנתיב (או לחצו עליו), וראו לאיזו תיקייה הוא מוביל.</span></p>
             <div class="pathwalk" id="pathwalk">
-              <p class="pathwalk__line" dir="ltr" lang="en"><b>Template:</b>
+              <p class="pathwalk__line code-line d-flex flex-wrap align-items-center gap-1" dir="ltr" lang="en"><b>Template:</b>
                 <button type="button" class="pathwalk__seg" data-step="0">quiz-maker/</button><button type="button" class="pathwalk__seg" data-step="1">assets/</button><button type="button" class="pathwalk__seg" data-step="2">question-template.md</button>
               </p>
-              <ol class="pathwalk__steps" id="pathwalk-steps">
+              <ol class="pathwalk__steps d-grid m-0" id="pathwalk-steps">
                 <li data-step="0">מתחילים בתיקייה של המיומנות, שבה נמצא <code dir="ltr" lang="en">SKILL.md</code>.</li>
                 <li data-step="1">נכנסים לתיקייה <code dir="ltr" lang="en">assets/</code>, תיקיית חומרי העזר.</li>
                 <li data-step="2">מגיעים לקובץ התבנית עצמו. אם הוא לא כאן, הנתיב מוביל למקום ריק.</li>
@@ -794,19 +796,19 @@
         </div>
       </div>
 
-      <div class="stop" data-depth="20" data-path="שלב 4: בדיקת דוגמת שימוש" data-ascent>
+      <div class="stop position-relative" data-depth="20" data-path="שלב 4: בדיקת דוגמת שימוש" data-ascent>
         <div class="container-xxl">
           <article class="panel stop__panel content-col">
-            <p class="stop__depth">עומק 20 מ׳ · שלב 4 מתוך 4</p>
+            <p class="stop__depth mb-1 fw-semibold">עומק 20 מ׳ · שלב 4 מתוך 4</p>
             <h3>4. בדיקת דוגמת שימוש</h3>
-            <dl class="why">
+            <dl class="why d-grid">
               <div><dt>למה?</dt><dd>רק ב<span data-term="example">דוגמת שימוש</span>, כשמריצים את הפלאגין על קטע אמיתי, רואים אם ההוראות באמת עובדות. שאלה אחת שלא מבוססת על הקטע מספיקה כדי ללמד את הלומדים מידע שגוי.</dd></div>
               <div><dt>איפה?</dt><dd>ב־ChatGPT עצמו: מדביקים קטע הדרכה, ומשווים את מה שהתקבל לקטע ולדוגמה שבקובץ <code class="fname" dir="ltr" lang="en">sample-output.md</code>.</dd></div>
             </dl>
             <p>הדבקנו את קטע ההדרכה על <strong>פישינג</strong>, וקיבלנו את השאלות האלה.</p>
-            <p class="task"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> לחצו על השאלה שאינה מבוססת על הקטע.</span></p>
-            <div id="inspector" class="inspector" role="group" aria-label="השאלות שהפלאגין יצר"></div>
-            <p id="inspector-feedback" class="result-line" aria-live="polite"></p>
+            <p class="task d-flex"><svg class="bi" aria-hidden="true"><use href="#pointer"></use></svg><span><strong>מה עושים כאן?</strong> לחצו על השאלה שאינה מבוססת על הקטע.</span></p>
+            <div id="inspector" class="inspector d-grid" role="group" aria-label="השאלות שהפלאגין יצר"></div>
+            <p id="inspector-feedback" class="result-line fw-semibold" aria-live="polite"></p>
           </article>
         </div>
       </div>
@@ -814,7 +816,7 @@
 
     <!-- Final form: one question set per track, feedback per answer, submit to the LMS, then the summary. -->
     <section id="logbook" class="logbook" data-depth="0" data-path="quiz-plugin/" data-ascent data-nav-section="logbook">
-      <div class="logbook__waves" aria-hidden="true"><svg class="wave wave--paper"><use href="#wave-shape"></use></svg></div>
+      <div class="logbook__waves position-absolute overflow-hidden" aria-hidden="true"><svg class="wave wave--paper position-absolute w-100"><use href="#wave-shape"></use></svg></div>
       <div class="container-xxl">
         <h2>בודקים הבנה</h2>
         <p class="logbook__lead" data-track-only="first">עליתם לפני המים! זה הזמן לבדוק מה נשאר איתכם מהצלילה: מה התפקיד של כל קובץ, ומה עושים בכל שלב. אל דאגה, אפשר לבדוק, לתקן ולבדוק שוב, כמה פעמים שתרצו.</p>
@@ -825,7 +827,7 @@
             <legend>1. איזה קובץ בודקים לכל תקלה?</legend>
             <p class="question__hint">לכל תקלה שמופיעה, לחצו על הקובץ שכדאי לבדוק ולתקן.</p>
             <div id="r-match-game" class="match"></div>
-            <div id="fb-r-match" class="feedback"></div>
+            <div id="fb-r-match" class="feedback mt-2"></div>
           </fieldset>
 
           <div class="question">
@@ -838,7 +840,7 @@
               <option value="write">כתיבת הוראות</option>
               <option value="task">הגדרת המשימה</option>
             </select>
-            <div id="fb-r-stage" class="feedback"></div>
+            <div id="fb-r-stage" class="feedback mt-2"></div>
           </div>
 
           <fieldset class="question" aria-describedby="fb-r-checks">
@@ -847,7 +849,7 @@
             <div class="form-check" data-r-check="skillspot"><input class="form-check-input" type="checkbox" id="r-check-skillspot"><label class="form-check-label" for="r-check-skillspot"><span dir="ltr" lang="en">SKILL.md</span> שמור בתיקייה <span dir="ltr" lang="en">skills/</span>, ולא בתוך <span dir="ltr" lang="en">quiz-maker/</span></label></div>
             <div class="form-check" data-r-check="path"><input class="form-check-input" type="checkbox" id="r-check-path"><label class="form-check-label" for="r-check-path">השורה <span dir="ltr" lang="en">Template</span> מפנה אל <span dir="ltr" lang="en">assets/</span>, אבל התבנית שמורה ב־<span dir="ltr" lang="en">references/</span></label></div>
             <div class="form-check" data-r-check="readme"><input class="form-check-input" type="checkbox" id="r-check-readme"><label class="form-check-label" for="r-check-readme"><span dir="ltr" lang="en">README.md</span> שמור בתיקייה הראשית</label></div>
-            <div id="fb-r-checks" class="feedback"></div>
+            <div id="fb-r-checks" class="feedback mt-2"></div>
           </fieldset>
 
           <fieldset class="question" aria-describedby="r-pick-tree fb-r-pick">
@@ -865,15 +867,15 @@
               <div class="form-check" data-r-pick="input"><input class="form-check-input" type="radio" name="r-pick" id="r-pick-input" value="input"><label class="form-check-label" for="r-pick-input" dir="ltr" lang="en">sample-input.txt</label></div>
               <div class="form-check" data-r-pick="output"><input class="form-check-input" type="radio" name="r-pick" id="r-pick-output" value="output"><label class="form-check-label" for="r-pick-output" dir="ltr" lang="en">sample-output.md</label></div>
             </div>
-            <div id="fb-r-pick" class="feedback"></div>
+            <div id="fb-r-pick" class="feedback mt-2"></div>
           </fieldset>
 
           <div class="question question--open">
-            <label class="form-label question__title" for="r-learned">5. דבר אחד שאבדוק מעכשיו בפלאגין שלי <span class="optional">(רשות)</span></label>
+            <label class="form-label question__title" for="r-learned">5. דבר אחד שאבדוק מעכשיו בפלאגין שלי <span class="optional fw-semibold">(רשות)</span></label>
             <p class="question__hint" id="r-learned-hint">אין כאן תשובה נכונה או שגויה. כתבו במילים שלכם.</p>
             <textarea class="form-control" id="r-learned" rows="3" maxlength="255" aria-describedby="r-learned-hint r-learned-count fb-r-learned"></textarea>
             <p id="r-learned-count" class="char-count">0/255 תווים</p>
-            <div id="fb-r-learned" class="feedback" aria-live="polite"></div>
+            <div id="fb-r-learned" class="feedback mt-2" aria-live="polite"></div>
           </div>
           </div>
 
@@ -882,7 +884,7 @@
             <legend>1. מה התפקיד של כל קובץ?</legend>
             <p class="question__hint">לכל קובץ שמופיע, לחצו על התפקיד המתאים.</p>
             <div id="match-game" class="match"></div>
-            <div id="fb-match" class="feedback"></div>
+            <div id="fb-match" class="feedback mt-2"></div>
           </fieldset>
 
           <div class="question">
@@ -895,7 +897,7 @@
               <option value="task">הגדרת המשימה</option>
               <option value="write">כתיבת הוראות</option>
             </select>
-            <div id="fb-first" class="feedback"></div>
+            <div id="fb-first" class="feedback mt-2"></div>
           </div>
 
           <fieldset class="question" aria-describedby="fb-checks">
@@ -904,31 +906,31 @@
             <div class="form-check" data-check="grounded"><input class="form-check-input" type="checkbox" id="q-check-grounded"><label class="form-check-label" for="q-check-grounded">השאלות מבוססות על קטע ההדרכה</label></div>
             <div class="form-check" data-check="format"><input class="form-check-input" type="checkbox" id="q-check-format"><label class="form-check-label" for="q-check-format">התוצר בנוי לפי התבנית</label></div>
             <div class="form-check" data-check="folders"><input class="form-check-input" type="checkbox" id="q-check-folders"><label class="form-check-label" for="q-check-folders">מספר התיקיות שווה למספר השאלות</label></div>
-            <div id="fb-checks" class="feedback"></div>
+            <div id="fb-checks" class="feedback mt-2"></div>
           </fieldset>
 
           <div class="question">
             <label class="form-label question__title" for="q-count">4. לכמה תיקיות שונות מפנה הקובץ <span dir="ltr" lang="en">SKILL.md</span> בדוגמה שלנו?</label>
             <p class="question__hint">הקלידו מספר. הכוונה לתיקיות שאליהן מפנות השורות <span dir="ltr" lang="en">Template</span> ו־<span dir="ltr" lang="en">Examples</span> בסוף ההוראות.</p>
             <input class="form-control question__number" type="number" id="q-count" inputmode="numeric" step="any" aria-describedby="fb-count">
-            <div id="fb-count" class="feedback"></div>
+            <div id="fb-count" class="feedback mt-2"></div>
           </div>
 
           <div class="question question--open">
-            <label class="form-label question__title" for="q-learned">5. דבר אחד שלמדתי ביחידה <span class="optional">(רשות)</span></label>
+            <label class="form-label question__title" for="q-learned">5. דבר אחד שלמדתי ביחידה <span class="optional fw-semibold">(רשות)</span></label>
             <p class="question__hint" id="q-learned-hint">אין כאן תשובה נכונה או שגויה. כתבו במילים שלכם.</p>
             <textarea class="form-control" id="q-learned" rows="3" maxlength="255" aria-describedby="q-learned-hint q-learned-count fb-learned"></textarea>
             <p id="q-learned-count" class="char-count">0/255 תווים</p>
-            <div id="fb-learned" class="feedback" aria-live="polite"></div>
+            <div id="fb-learned" class="feedback mt-2" aria-live="polite"></div>
           </div>
           </div>
 
-          <div class="logbook__actions">
+          <div class="logbook__actions d-flex flex-wrap">
             <button type="submit" id="logbook-check" class="btn btn-dive">בדיקת התשובות</button>
           </div>
           <p class="submit-hint">אחרי הבדיקה יופיע לוח תוצאות. משם מתקנים, ומשם גם מגישים.</p>
           <p id="logbook-stale" class="stale-note stale-note--light" hidden>שיניתם תשובה, בדקו שוב.</p>
-          <p id="logbook-summary" class="result-line" tabindex="-1"></p>
+          <p id="logbook-summary" class="result-line fw-semibold" tabindex="-1"></p>
         </form>
 
         <!-- Results board: everything after a check, in one place (score, summary, per question, the chain, submit). -->
@@ -937,7 +939,7 @@
           <div id="results-score" class="results__score"></div>
 
           <h3 class="results__label">שאלה אחרי שאלה</h3>
-          <ul id="results-questions" class="results__rows"></ul>
+          <ul id="results-questions" class="results__rows m-0 p-0 list-unstyled"></ul>
 
           <!-- Summary: the activities, what to go back to, and how the parts work together (the plugin as it should be).
                After submitting, the chain part moves into the dive log, so its text exists once. -->
@@ -954,12 +956,12 @@
                 <li data-link="refs">השורות <code class="fname" dir="ltr" lang="en">Template</code> ו־<code class="fname" dir="ltr" lang="en">Examples</code>: מובילות לתבנית שב־<code class="fname" dir="ltr" lang="en">assets/</code> ולדוגמאות שב־<code class="fname" dir="ltr" lang="en">references/</code>.</li>
                 <li data-link="result"><strong>התוצאה:</strong> שלוש שאלות במבנה קבוע, על סמך הקטע בלבד.</li>
               </ol>
-              <div class="chain__controls" hidden>
+              <div class="chain__controls flex-wrap align-items-center" hidden>
                 <button type="button" class="btn btn-outline-dark btn-sm" id="divelog-chain-step">הבקשה מתקדמת חוליה אחת</button>
-                <span id="divelog-chain-status" class="chain__status" aria-live="polite"></span>
+                <span id="divelog-chain-status" class="chain__status fw-semibold" aria-live="polite"></span>
               </div>
-              <p class="chain__note">כל קובץ במקום שלו הוא חוליה בשרשרת. קובץ שזז ממקומו שובר את השרשרת מאותה נקודה והלאה.</p>
-              <div class="checklist" data-track-only="refresh">
+              <p class="chain__note fw-bold">כל קובץ במקום שלו הוא חוליה בשרשרת. קובץ שזז ממקומו שובר את השרשרת מאותה נקודה והלאה.</p>
+              <div class="checklist mt-4" data-track-only="refresh">
                 <h4 class="chain__title">רשימת בדיקה לפלאגין הבא שלכם</h4>
                 <p>חמש בדיקות קצרות שאפשר לעשות על כל פלאגין שכבר בניתם:</p>
                 <ul class="checklist__list list-unstyled m-0 d-grid gap-2" id="refresh-checklist"></ul>
@@ -968,7 +970,7 @@
           </div>
 
           <p id="results-stale" class="stale-note stale-note--light" hidden>שיניתם תשובה אחרי הבדיקה. בדקו שוב כדי לעדכן את הלוח ולהגיש.</p>
-          <div class="results__actions">
+          <div class="results__actions d-flex flex-wrap mt-4">
             <button type="button" id="results-fix" class="btn btn-dive" hidden></button>
             <button type="button" id="results-recheck" class="btn btn-dive" hidden>בדיקה חוזרת</button>
             <button type="button" id="logbook-submit" class="btn btn-outline-dark" disabled>הגשה</button>
@@ -977,24 +979,24 @@
         </section>
 
         <!-- Action bar: appears after a check while the learner is in the form and the board is out of view. -->
-        <div id="results-bar" class="results-bar" role="region" aria-label="קיצור דרך ללוח התוצאות" hidden>
+        <div id="results-bar" class="results-bar flex-wrap align-items-center" role="region" aria-label="קיצור דרך ללוח התוצאות" hidden>
           <span id="results-bar-status" class="results-bar__status"></span>
-          <span id="results-bar-text" class="results-bar__text"></span>
+          <span id="results-bar-text" class="results-bar__text fw-semibold"></span>
           <button type="button" id="results-bar-recheck" class="btn btn-dive btn-sm" hidden>בדיקה חוזרת</button>
           <button type="button" id="results-bar-go" class="btn btn-back btn-sm">ללוח התוצאות<svg class="bi" aria-hidden="true"><use href="#chevron-down"></use></svg></button>
         </div>
 
         <!-- Dive log: the closing card after submitting. -->
         <section id="debrief" class="divelog" aria-labelledby="debrief-title" hidden>
-          <p class="divelog__kicker">יומן צלילה</p>
+          <p class="divelog__kicker m-0 fw-bold">יומן צלילה</p>
           <h2 id="debrief-title" tabindex="-1">יומן הצלילה</h2>
-          <dl id="divelog-meta" class="divelog__meta"></dl>
+          <dl id="divelog-meta" class="divelog__meta d-grid"></dl>
           <div id="debrief-result" class="divelog__result"></div>
           <div id="logbook-submit-status" class="submit-status" role="status" tabindex="-1" hidden></div>
           <button type="button" id="logbook-retry" class="btn btn-dive" hidden>ניסיון חוזר לשמירה</button>
           <blockquote id="divelog-quote" class="divelog__quote" hidden></blockquote>
           <!-- The chain block from the board moves here after submitting. -->
-          <div class="divelog__actions">
+          <div class="divelog__actions mt-4">
             <button type="button" class="btn btn-outline-dark" id="divelog-print"><svg class="bi" aria-hidden="true"><use href="#file-earmark-text"></use></svg>הדפסה או שמירה כ־PDF</button>
           </div>
         </section>
@@ -1003,7 +1005,7 @@
   </main>
 
   <!-- Surfacing effect after submitting: decorative only, filled by final-form.js. -->
-  <div id="surfacing" class="surfacing" aria-hidden="true" hidden></div>
+  <div id="surfacing" class="surfacing overflow-hidden" aria-hidden="true" hidden></div>
 
   <!-- Dialog: confirm before submitting. -->
   <div class="modal fade" id="submit-confirm" tabindex="-1" aria-labelledby="submit-confirm-title" aria-describedby="submit-confirm-body" aria-hidden="true">
@@ -1042,7 +1044,7 @@
         <div class="modal-body" id="track-switch-body">
           <p class="mb-2">עוברים למסלול <strong id="track-switch-name"></strong>?</p>
           <div class="switch-preview" id="track-switch-preview"></div>
-          <p class="switch-warning"><svg class="bi" aria-hidden="true"><use href="#exclamation-triangle"></use></svg><span>התשובות שלכם בתרגולים ובבדיקת ההבנה יימחקו, ותתחילו אותם מחדש במסלול החדש.</span></p>
+          <p class="switch-warning gap-2 fw-semibold"><svg class="bi" aria-hidden="true"><use href="#exclamation-triangle"></use></svg><span>התשובות שלכם בתרגולים ובבדיקת ההבנה יימחקו, ותתחילו אותם מחדש במסלול החדש.</span></p>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">נשארים במסלול הנוכחי</button>
@@ -1059,8 +1061,8 @@
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="סגירת המילון"></button>
     </div>
     <div class="offcanvas-body">
-      <p class="glossary__intro">חמש מילים שחוזרות ביחידה, בשפה פשוטה. אפשר לפתוח את המילון בכל רגע, ולחזור בדיוק לאותו מקום.</p>
-      <dl class="glossary__list" id="glossary-list"></dl>
+      <p class="glossary__intro mb-3">חמש מילים שחוזרות ביחידה, בשפה פשוטה. אפשר לפתוח את המילון בכל רגע, ולחזור בדיוק לאותו מקום.</p>
+      <dl class="glossary__list d-grid" id="glossary-list"></dl>
     </div>
   </div>
 
@@ -1069,7 +1071,7 @@
     <div class="container-xxl">
       <div class="row g-4">
         <div class="col-md-5">
-          <p class="d-flex align-items-center gap-2 site-footer__brand"><svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"></use></svg>צוללים לתוך פלאגין</p>
+          <p class="site-footer__brand d-flex align-items-center gap-2 fw-bold"><svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"></use></svg>צוללים לתוך פלאגין</p>
           <p>&copy; 2026 דן כהן ורומי מילר. קבוצה 12, קורס תכנות 3.</p>
           <p>מטלת אמצע: דוגמה לימודית ללקוח מדומה.</p>
         </div>
@@ -1085,7 +1087,7 @@
           </ul>
         </nav>
         <div class="col-md-4">
-          <p class="site-footer__brand">קרדיטים</p>
+          <p class="site-footer__brand fw-bold">קרדיטים</p>
           <ul class="list-unstyled">
             <li>שימוש ב־AI: הקוד, הטקסטים, תסריט הסרטון והבדיקות נכתבו בסיוע Claude של Anthropic, ונבדקו ונערכו על ידי הצוות.</li>
             <li>Bootstrap 5.3.8 ו־Bootstrap Icons, רישיון MIT</li>

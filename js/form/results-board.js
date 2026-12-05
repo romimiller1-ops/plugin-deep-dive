@@ -60,13 +60,13 @@ Dive.results = (function () {
       : passed
         ? "עברתם את ציון המעבר. אפשר לתקן את מה שנשאר, או להגיש."
         : "חסרות " + (pass - score) + " נקודות לציון המעבר. תקנו לפי המשוב ובדקו שוב.";
-    return '<div class="results__head">' + ui.status(level, word) +
+    return '<div class="results__head d-flex flex-wrap align-items-baseline">' + ui.status(level, word) +
       '<span class="results__num">' + score + "<small> מתוך 100</small></span>" +
-      '<span class="results__line">' + line + "</span></div>" +
-      '<div class="gauge" role="img" aria-label="' + score + " מתוך 100. ציון המעבר " + pass + '.">' +
-      '<span class="gauge__fill gauge__fill--' + level + '" style="--value: ' + score + '%"></span>' +
-      '<span class="gauge__pass" style="--pass: ' + pass + '%"></span></div>' +
-      '<p class="gauge__legend" style="--pass: ' + pass + '%" aria-hidden="true">' + pass + " = מעבר</p>";
+      '<span class="results__line fw-semibold">' + line + "</span></div>" +
+      '<div class="gauge position-relative mt-3" role="img" aria-label="' + score + " מתוך 100. ציון המעבר " + pass + '.">' +
+      '<span class="gauge__fill position-absolute gauge__fill--' + level + '" style="--value: ' + score + '%"></span>' +
+      '<span class="gauge__pass position-absolute" style="--pass: ' + pass + '%"></span></div>' +
+      '<p class="gauge__legend fw-bold" style="--pass: ' + pass + '%" aria-hidden="true">' + pass + " = מעבר</p>";
   }
 
   /* ---------- How many parts each question has (for "X of 5 right") ---------- */
@@ -78,7 +78,7 @@ Dive.results = (function () {
 
   /* ---------- One row per scored question ---------- */
   function row(status, title, detail, action) {
-    return '<li class="results__row">' + status + '<span class="results__what"><span class="results__title">' + title + "</span>" +
+    return '<li class="results__row d-grid align-items-center">' + status + '<span class="results__what d-grid"><span class="results__title fw-semibold">' + title + "</span>" +
       (detail ? '<span class="results__detail">' + detail + "</span>" : "") + "</span>" +
       (action || "") + "</li>";
   }
@@ -131,7 +131,7 @@ Dive.results = (function () {
       message = ui.status("partial", "השלמתם, אבל עם טעויות") + " <span>עברתם על כל הפעילויות, ונשארו כמה תשובות לא מדויקות. כדאי לחזור לחלקים שבקישורים, לתקן ולבדוק שוב לפני ההגשה.</span>";
     }
     var list = Dive.logbook.links(result, wreckValid ? wreckState.result.score : 6);
-    var links = list.length && !perfect ? '<p class="summary__links">כדאי לחזור אל: ' + list.join(" · ") + "</p>" : "";
+    var links = list.length && !perfect ? '<p class="summary__links fw-bold">כדאי לחזור אל: ' + list.join(" · ") + "</p>" : "";
     return lines + (message ? '<p class="summary__message ' + tone + '">' + message + "</p>" : "") + links;
   }
 
@@ -220,7 +220,7 @@ Dive.results = (function () {
 
   function resultHtml(outcome) {
     var passed = outcome.passed || outcome.keptPass;
-    var html = '<div class="results__head">' + ui.status(passed ? "ok" : "bad", passed ? "עבר" : "לא עבר") +
+    var html = '<div class="results__head d-flex flex-wrap align-items-baseline">' + ui.status(passed ? "ok" : "bad", passed ? "עבר" : "לא עבר") +
       '<span class="results__num">' + outcome.score + "<small> מתוך 100</small></span></div>";
     if (!passed) {
       var links = Dive.logbook.links(formState.result, wreckState.result && !wreckState.stale ? wreckState.result.score : 6);
@@ -271,9 +271,9 @@ Dive.results = (function () {
       return;
     }
     var layer = document.getElementById("surfacing");
-    var html = '<span class="surfacing__light"></span>';
+    var html = '<span class="surfacing__light position-absolute"></span>';
     for (var index = 0; index < 18; index += 1) {
-      html += '<span class="surfacing__bubble" style="--x: ' + Math.round(Math.random() * 100) + "%; --size: " +
+      html += '<span class="surfacing__bubble position-absolute rounded-circle" style="--x: ' + Math.round(Math.random() * 100) + "%; --size: " +
         (8 + Math.round(Math.random() * 22)) + "px; --delay: " + Math.round(Math.random() * 900) + 'ms"></span>';
     }
     layer.innerHTML = html;
@@ -293,7 +293,7 @@ Dive.results = (function () {
     document.getElementById("debrief-result").innerHTML = resultHtml(outcome);
     var quote = document.getElementById("divelog-quote");
     quote.hidden = !learned.trim();
-    quote.innerHTML = '<p class="divelog__quote-title">מה אני לוקח/ת איתי</p><p class="divelog__quote-text"></p>';
+    quote.innerHTML = '<p class="divelog__quote-title m-0 fw-bold">מה אני לוקח/ת איתי</p><p class="divelog__quote-text"></p>';
     quote.querySelector(".divelog__quote-text").textContent = learned.trim();
     /* The chain moves from the board into the log, whole and ready to light up. */
     var chain = document.getElementById("chain-block");

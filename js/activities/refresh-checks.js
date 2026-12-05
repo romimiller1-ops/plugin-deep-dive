@@ -15,10 +15,10 @@ Dive.quickchecks = (function () {
         '<label class="btn option-btn" for="' + id + '">' + ui.codeify(option.text) + "</label>";
     }).join("");
     /* One flex item for the number and one for the whole question, so a code word never splits the line. */
-    return '<fieldset class="lens-ring quick-check" data-ring="' + ring.id + '"><legend><span class="quick-check__n" aria-hidden="true">' + index + "</span>" +
+    return '<fieldset class="lens-ring quick-check" data-ring="' + ring.id + '"><legend><span class="quick-check__n num-badge" aria-hidden="true">' + index + "</span>" +
       '<span class="quick-check__q">' + ui.codeify(ring.legend) + "</span></legend>" +
-      '<p class="quick-check__hint">לחצו על התשובה הנכונה:</p>' +
-      '<div class="lens-ring__options">' + options + "</div>" +
+      '<p class="quick-check__hint fw-semibold">לחצו על התשובה הנכונה:</p>' +
+      '<div class="lens-ring__options flex-wrap">' + options + "</div>" +
       '<p class="choice-feedback" id="qc-fb-' + ring.id + '" aria-live="polite"></p></fieldset>';
   }
 
@@ -51,12 +51,12 @@ Dive.quickchecks = (function () {
     var root = document.getElementById("output-audit");
     root.innerHTML = data.outputAudit.map(function (item) {
       var flagged = Boolean(flags[item.id]);
-      return '<button type="button" class="output-card' + (flagged ? " is-flagged" : "") + '" data-output="' + item.id + '" aria-pressed="' + flagged + '">' +
+      return '<button type="button" class="output-card position-relative align-items-start gap-2 w-100' + (flagged ? " is-flagged" : "") + '" data-output="' + item.id + '" aria-pressed="' + flagged + '">' +
         '<span class="visually-hidden">סימון לתיקון: </span>' +
-        '<span class="output-card__lines">' + item.lines.map(function (line, index) {
-          return "<span" + (index === 0 ? ' class="output-card__q"' : "") + ">" + line + "</span>";
+        '<span class="output-card__lines d-grid">' + item.lines.map(function (line, index) {
+          return "<span" + (index === 0 ? ' class="output-card__q fw-bold"' : "") + ">" + line + "</span>";
         }).join("") + "</span>" +
-        '<span class="file-chip__flag output-card__flag" aria-hidden="true">' + ui.icon("exclamation-triangle") + "לתיקון</span></button>";
+        '<span class="file-chip__flag output-card__flag align-items-center gap-1 fw-bold" aria-hidden="true">' + ui.icon("exclamation-triangle") + "לתיקון</span></button>";
     }).join("");
   }
 
