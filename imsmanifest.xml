@@ -65,6 +65,7 @@
       <file href="js/activities/refresh-checks.js"/>
       <file href="js/activities/scratch-cards.js"/>
       <file href="js/activities/development-stages.js"/>
+      <file href="js/activities/file-audit.js"/>
       <file href="js/activities/file-sorting.js"/>
       <file href="js/motion/background-animation.js"/>
       <file href="js/motion/scroll-engine.js"/>
