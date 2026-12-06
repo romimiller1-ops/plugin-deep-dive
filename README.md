@@ -51,7 +51,12 @@
 index.html                            the page (one page, both tracks)
 imsmanifest.xml                       SCORM 1.2 manifest
 README.md                             this file
-css/main.css                          all styles (tokens in :root)
+css/main.css                          content styles: tokens (:root), texts, cards, navigation, layout
+css/animations.css                    transitions, keyframes, hover and press feedback, reduced motion
+css/characters.css                    the drawn characters and scenery
+css/activities.css                    the activities: folder dive, sorting, stages, scratch cards
+css/logbook.css                       the final form, results board and dive log
+css/print.css                         print layout
 js/app.js                             starts every module in order
 js/core/display-preferences.js        text size and motion, applied before the first paint
 js/core/lms-connection.js             SCORM adapter (the only place that talks to the LMS)
@@ -60,11 +65,15 @@ js/core/scoring.js                    pure scoring and validation
 js/core/learning-track.js             learning-track choice and switching
 js/data/learning-content.js           all texts, answers and feedback
 js/form/final-form.js                 final form (both tracks) and the closing summary
+js/form/quiz-first.js                 form questions of the first-experience track
+js/form/quiz-refresh.js               form questions of the refresh track
+js/form/matching-game.js              matching game (file to role) in the form
 js/form/lms-report.js                 builds the SCORM interaction records
 js/form/results-board.js              results board after a check, action bar, dive log after submitting
 js/activities/folder-exploration.js   activities in the opening and the folder dive
 js/activities/scratch-cards.js        scratch cards (with a button alternative)
-js/activities/file-sorting.js         sorting the files into folders (refresh: spot, then fix)
+js/activities/file-sorting.js         sorting the files into folders
+js/activities/file-audit.js           refresh track: spot the wrong placements, then fix
 js/activities/refresh-checks.js       refresh track: path, description and output checks
 js/activities/development-stages.js   the four development stages
 js/motion/scroll-engine.js            scroll position, depth gauge and current section
